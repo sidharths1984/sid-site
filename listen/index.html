@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Listen · Sid</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed: the "Ma" language, paper and air
+   IDEA a gallery wall of performances: a mosaic you watch in place, one at a time
+   PICTURE the mosaic itself; a slim strip of strings that rings while a video plays
+   COLOUR paper #f6f5f1, ink, cobalt only for what is playing; night #111214
+   TYPE Bodoni Moda display + Inter Tight text
+   LAYOUT 1120px column; 3-column mosaic with two large tiles and one wide; 2 columns at tablet; 1 on phone */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f1,#111214);--ink:light-dark(#1a1a1a,#e9e8e4);--mute:light-dark(#77756f,#8f8e8a);--line:light-dark(#e2e0da,#26272b);--acc:light-dark(#2337ff,#8190ff);--tile:light-dark(#ebe9e3,#1b1c20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+a{color:inherit;text-decoration:none}
+nav{display:flex;justify-content:space-between;align-items:center;padding-block:40px}
+.me{font:400 20px "Bodoni Moda",serif}
+.menu{display:flex;gap:22px}
+.menu a{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--mute);transition:color .3s}
+.menu a:hover,.menu a[aria-current]{color:var(--ink)}
+.ico{width:26px;height:26px;border-radius:6px;background:var(--tile);display:grid;place-items:center;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.menu a:hover .ico{transform:rotate(-6deg) scale(1.15)}
+.ico svg{width:18px;height:18px}
+header{padding-block:7vh 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:end}
+h1{font:400 clamp(40px,5vw,60px)/1.05 "Bodoni Moda",serif;letter-spacing:-.02em;margin:0;will-change:transform}
+.lede{color:var(--mute);max-width:34em;margin:16px 0 0}
+.filters{display:flex;flex-wrap:wrap;gap:4px}
+.filters button{border:0;background:none;font:inherit;font-size:14px;color:var(--mute);padding:6px 10px;border-radius:6px;cursor:pointer;transition:color .25s,background .25s}
+.filters button:hover{background:var(--tile)}
+.filters button[aria-pressed=true]{color:var(--ink);background:var(--tile)}
+.filters sup{font-size:10.5px;margin-left:2px}
+.strings{position:relative;height:64px;margin-top:5vh;cursor:crosshair;will-change:transform}
+.strings canvas{position:absolute;inset:0;width:100%;height:100%}
+.now{display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--mute);margin:8px 0 22px}
+.now b{font-weight:500;color:var(--acc)}
+.grid{--g:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:var(--rh,200px);grid-auto-flow:dense;gap:var(--g)}
+.t{position:relative;border-radius:10px;overflow:hidden;background:var(--tile);cursor:pointer;isolation:isolate}
+.t.big{grid-column:span 2;grid-row:span 2}
+.t.wide{grid-column:span 2}
+.grid.flat .t{grid-column:auto;grid-row:auto}
+.t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 1.1s cubic-bezier(.2,.7,.2,1),filter .6s}
+.t:hover img{transform:scale(1.07) translateX(-1.5%)}
+.t .ph{position:absolute;inset:0;display:none;place-items:center;padding:20px;text-align:center;font:italic 400 clamp(20px,2.4vw,30px)/1.2 "Bodoni Moda",serif;color:var(--mute)}
+.t.noimg .ph{display:grid}.t.noimg img{display:none}
+.lab{position:absolute;left:12px;bottom:12px;right:12px;display:flex;align-items:center;gap:10px;pointer-events:none;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.t:hover .lab{transform:translateX(6px)}
+.chip{background:var(--bg);color:var(--ink);border-radius:7px;padding:6px 11px 6px 9px;display:flex;align-items:center;gap:9px;max-width:100%;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.chip .pl{flex:none;width:20px;height:20px;border-radius:50%;background:var(--ink);display:grid;place-items:center;transition:background .3s}
+.chip .pl svg{width:7px;height:8px;fill:var(--bg);margin-left:1px}
+.t:hover .chip .pl{background:var(--acc)}
+.chip .nm{font:400 16px/1.2 "Bodoni Moda",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t.big .chip .nm{font-size:20px}
+.chip .du{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.t.on{cursor:default;box-shadow:0 0 0 1.5px var(--acc)}
+.t.on img,.t.on .lab,.t.on .ph{display:none}
+.t .pv{position:absolute;inset:0}
+.t .pv iframe{width:100%;height:100%;border:0;display:block}
+.t .msg{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;font-size:13.5px;color:var(--mute)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;padding-block:12vh 0}
+.notes h2{font:400 22px/1.2 "Bodoni Moda",serif;margin:0 0 8px}
+.notes p{margin:0;color:var(--mute);font-size:14px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:12vh 40px;font-size:13px;color:var(--mute)}
+footer .ch{display:flex;flex-wrap:wrap;gap:20px}footer a{color:var(--ink)}footer a:hover{color:var(--acc)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.t.wide{grid-column:auto}.notes{grid-template-columns:minmax(0,1fr);gap:24px}header{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr);--g:12px}.t.big{grid-column:auto;grid-row:auto}.menu{gap:12px}.menu .tx{display:none}.ico{width:34px;height:34px}nav{padding-block:26px}.now{flex-direction:column;gap:2px}}
+@media(prefers-reduced-motion:reduce){h1,.strings{transform:none!important}.t img,.lab{transition:none}}
+</style>
+</head>
+<body>
+<i id="accref" hidden style="color:var(--acc)"></i>
+<div class="wrap">
+<nav>
+  <a class="me" href="../">Sid</a>
+  <div class="menu">
+    <a href="../#work" aria-label="Work"><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 5h14M2 9h14M2 13h14"/></svg></span><span class="tx">Work</span></a>
+    <a href="./" aria-current="page" aria-label="Listen"><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 9c2-5 3 5 5 0s3-5 5 0 3 5 6 0"/><circle cx="9" cy="9" r="1.6" fill="var(--acc)" stroke="none"/></svg></span><span class="tx">Listen</span></a>
+    <a href="../#about" aria-label="About"><span class="ico"><svg viewBox="0 0 18 18" fill="currentColor"><circle cx="9" cy="6.5" r="2.6"/><path d="M3.5 15c.8-3 3-4.4 5.5-4.4s4.7 1.4 5.5 4.4z"/></svg></span><span class="tx">About</span></a>
+    <a href="../#contact" aria-label="Contact"><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.1"><rect x="2.5" y="4.5" width="13" height="9" rx="1.5"/><path d="M3 5l6 5 6-5"/></svg></span><span class="tx">Contact</span></a>
+  </div>
+</nav>
+
+<header>
+  <div>
+    <h1 id="title">Listen</h1>
+    <p class="lede">Chamber pieces from Juilliard, solos, and the tone experiments behind my first record. Press any tile to watch it here. Starting another stops the one before.</p>
+  </div>
+  <div class="filters" id="filters" role="group" aria-label="Filter videos"></div>
+</header>
+
+<div class="strings" id="strings" aria-hidden="true"><canvas id="cv"></canvas></div>
+<div class="now"><span id="now">Nothing playing</span><span>Run your cursor across the strings</span></div>
+
+<div class="grid" id="grid"></div>
+
+<div class="notes">
+  <div><h2>Pieces</h2><p>Heaven sets Patrick Phillips' poem, which I first read in the New York subway. Swansong was the last piece I wrote for my first class at Juilliard. Closer is a granular, stereo take on a piece by Juan Dhas.</p></div>
+  <div><h2>Solos</h2><p>Most are entries for Jamtrackcentral's Jam of the Month: one backing track, my own solo over it. The oldest is from 2016.</p></div>
+  <div><h2>Tone lab</h2><p>Amps, cabs and mics compared on camera while I dial in the sound for my first record.</p></div>
+</div>
+
+<footer>
+  <span>All videos from my two YouTube channels</span>
+  <span class="ch"><a href="https://www.youtube.com/@sid.daydreams">Sid Daydreams</a><a href="https://www.youtube.com/@SidSub">SidSub</a></span>
+</footer>
+</div>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* size: big = 2x2, wide = 2x1 on desktop. Order sets the mosaic. */
+const V=[
+ {id:'iqcOpeBk90Y',c:'p',t:'Heaven',dur:'5:33',y:2019,z:'big'},
+ {id:'UCl38TlvJSQ',c:'p',t:'Swansong',dur:'3:22',y:2019},
+ {id:'dkFvXds6bP0',c:'t',t:'Bogner Pandora tone test',dur:'0:49',y:2026},
+ {id:'X7uGXtS7E-U',c:'p',t:'Closer',dur:'1:33',y:2026,z:'wide'},
+ {id:'qvrPQ5kA1xg',c:'s',t:'Never Look Back',dur:'1:13',y:2021},
+ {id:'3RZzKgJLq4w',c:'s',t:'Solo on a PRS McCarty 594',dur:'0:51',y:2025,z:'big'},
+ {id:'4JrHbEjq0AE',c:'t',t:'Riffs & Rigs, episode 1',dur:'0:51',y:2026},
+ {id:'kcTWC-EB718',c:'s',t:'Jam of the Month, June ’22',dur:'0:37',y:2022},
+ {id:'UzBNOIX0WD8',c:'t',t:'Two cabs, one riff',dur:'1:01',y:2025},
+ {id:'YnryVz_YFDk',c:'s',t:'Shredemption Solo Challenge',dur:'0:34',y:2021},
+ {id:'tvlC4g32x1g',c:'s',t:'Folky Claus',dur:'1:04',y:2023},
+ {id:'2wQDQ66Od1s',c:'s',t:'Winner Takes All',dur:'1:10',y:2021},
+ {id:'exswXU77LoE',c:'s',t:'Kiesel Solo Contest',dur:'0:54',y:2016},
+ {id:'BYttpBqarXE',c:'s',t:'Tornado of Souls',dur:'4:42',y:2016}
+];
+const CATS=[['all','All'],['p','Pieces'],['s','Solos'],['t','Tone lab']];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const grid=document.getElementById('grid'),nowEl=document.getElementById('now');
+const tileHTML=v=>`<img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><div class="ph">${esc(v.t)}</div><div class="lab"><span class="chip"><span class="pl"><svg viewBox="0 0 7 8"><path d="M0 0l7 4-7 4z"/></svg></span><span class="nm">${esc(v.t)}</span><span class="du">${v.dur}</span></span></div>`;
+grid.innerHTML=V.map((v,i)=>`<div class="t ${v.z||''}" data-i="${i}" data-c="${v.c}" role="button" tabindex="0" aria-label="Play ${esc(v.t)}, ${v.dur}">${tileHTML(v)}</div>`).join('');
+const tiles=[...grid.children];
+
+/* row height keeps every tile 16:9 at any width */
+function rows(){const cols=getComputedStyle(grid).gridTemplateColumns.split(' ').length,g=parseFloat(getComputedStyle(grid).columnGap)||14;grid.style.setProperty('--rh',((grid.clientWidth-g*(cols-1))/cols*9/16).toFixed(1)+'px')}
+const rg=new ResizeObserver(rows);rg.observe(grid);
+
+/* filters */
+const fl=document.getElementById('filters');
+fl.innerHTML=CATS.map(([k,l])=>`<button data-k="${k}" aria-pressed="${k==='all'}">${l}<sup>${k==='all'?V.length:V.filter(v=>v.c===k).length}</sup></button>`).join('');
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
+ [...fl.children].forEach(x=>x.setAttribute('aria-pressed',x===b));
+ tiles.forEach(t=>t.hidden=k!=='all'&&t.dataset.c!==k);grid.classList.toggle('flat',k!=='all')});
+
+/* one player at a time, via the YouTube IFrame API */
+let cur=null,player=null,ytReady=false,pending=null;
+window.onYouTubeIframeAPIReady=()=>{ytReady=true;if(pending!==null){const p=pending;pending=null;play(p)}};
+const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{ytReady=false;s.failed=true};document.head.append(s);
+function stop(){if(cur===null)return;try{player&&player.destroy()}catch(e){}player=null;const t=tiles[cur];t.classList.remove('on');t.innerHTML=tileHTML(V[cur]);cur=null;ringing=false;nowEl.textContent='Nothing playing'}
+function play(i){if(cur===i)return;stop();const v=V[i],t=tiles[i];cur=i;t.classList.add('on');
+ nowEl.innerHTML='';const b=document.createElement('b');b.textContent='Now playing';nowEl.append(b,' · '+v.t+' · '+v.dur);
+ if(!ytReady){if(s.failed){t.insertAdjacentHTML('beforeend','<div class="msg">This preview can’t load YouTube. On the live site the video plays right here.</div>');return}pending=i;return}
+ const host=document.createElement('div');host.className='pv';const el=document.createElement('div');host.append(el);t.append(host);
+ player=new YT.Player(el,{videoId:v.id,playerVars:{autoplay:1,rel:0,playsinline:1,modestbranding:1},
+  events:{onReady:e=>e.target.playVideo(),onStateChange:e=>{ringing=e.data===1;if(e.data===0)stop()}}});
+ if(innerWidth<600)t.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})}
+grid.addEventListener('click',e=>{const t=e.target.closest('.t');if(t&&!t.classList.contains('on'))play(+t.dataset.i)});
+grid.addEventListener('keydown',e=>{const t=e.target.closest('.t');if(t&&(e.key==='Enter'||e.key===' ')&&!t.classList.contains('on')){e.preventDefault();play(+t.dataset.i)}});
+
+/* strings: pluck with the cursor; they ring softly while a video plays */
+const box=document.getElementById('strings'),cv=document.getElementById('cv'),cx=cv.getContext('2d');
+const N=6,S=Array.from({length:N},(_,i)=>({a:0,ph:0,x:.5,w:.5+i*.2}));let W=0,H=0,last=null,ink='#1a1a1a',acc='#2337ff',ringing=false;
+function colours(){ink=getComputedStyle(document.body).color;acc=getComputedStyle(document.getElementById('accref')).color}
+function size(){const d=Math.min(devicePixelRatio||1,2);W=box.clientWidth;H=box.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);colours()}
+const rs=new ResizeObserver(size);rs.observe(box);
+const yOf=i=>H*(.1+i*.16);
+function draw(t){cx.clearRect(0,0,W,H);
+ if(ringing&&!reduce&&Math.random()<.04){const s=S[Math.floor(Math.random()*N)];if(s.a<1){s.a=1.6+Math.random()*1.4;s.x=.2+Math.random()*.6;s.ph=Math.random()*6}}
+ S.forEach((s,i)=>{const y0=yOf(i);cx.beginPath();cx.lineWidth=s.w;cx.strokeStyle=s.a>.4?acc:ink;cx.globalAlpha=s.a>.4?1:.5;
+  for(let x=0;x<=W;x+=5){const u=x/W,env=Math.sin(Math.PI*u)*(u<s.x?u/s.x:(1-u)/(1-s.x))**.6,y=y0+s.a*env*Math.sin(t*.03*(1+i*.15)+s.ph);x?cx.lineTo(x,y):cx.moveTo(x,y)}
+  cx.stroke();s.a*=.965});cx.globalAlpha=1;requestAnimationFrame(draw)}
+box.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect(),p={x:e.clientX-r.left,y:e.clientY-r.top};
+ if(last)S.forEach((s,i)=>{const y=yOf(i);if((last.y-y)*(p.y-y)<=0){s.a=Math.min(5,2+Math.abs(p.y-last.y)*.3);s.x=Math.max(.1,Math.min(.9,p.x/W));s.ph=Math.random()*6}});last=p});
+box.addEventListener('pointerleave',()=>last=null);
+setTimeout(()=>S.forEach((s,i)=>setTimeout(()=>{s.a=3;s.x=.25+i*.1},i*110)),500);
+requestAnimationFrame(draw);
+
+/* counter-motion: title drifts left, strings drift right */
+const title=document.getElementById('title');
+addEventListener('scroll',()=>{if(reduce)return;const y=Math.min(scrollY,500);title.style.transform=`translateX(${-y*.08}px)`;box.style.transform=`translateX(${y*.06}px)`},{passive:true});
+new MutationObserver(colours).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',colours);
+}
+</script>
+</body>
+</html>
