@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>How I build</title>
-<meta name="description" content="How Sidharth builds products with AI agents: the stack, the design patterns, the rules, and how far along he is.">
+<meta name="description" content="How Sidharth Subramanian builds: he sets the vision and decides; teams of AI agents in Claude write the specs, the code and the tests; a CI gate on GitHub that no one can skip.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,98 +13,852 @@
 </head>
 <body>
 <div class="wrap">
-<nav class="top" aria-label="Main"><a class="me" href="./">Sidharth Subramanian</a><div class="menu"><a href="how-i-build.html" aria-label="How I build" aria-current=page><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1"><rect x="1.5" y="6.5" width="4" height="5" rx="1"/><rect x="7" y="6.5" width="4" height="5" rx="1"/><rect x="12.5" y="6.5" width="4" height="5" rx="1"/><path d="M5.5 9H7M11 9h1.5" stroke="var(--acc)"/></svg></span><span class="t">How I build</span></a><a href="dashboard.html" aria-label="Dashboard"><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1"><path d="M2.5 15.5h13"/><rect x="3.5" y="9" width="2.6" height="6" rx=".6"/><rect x="7.7" y="5.5" width="2.6" height="9.5" rx=".6" fill="var(--acc)" stroke="none"/><rect x="11.9" y="3" width="2.6" height="12" rx=".6"/></svg></span><span class="t">Dashboard</span></a><a href="fretlands.html" aria-label="Fretlands"><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 5h14M2 9h14M2 13h14M7 3v12M12 3v12"/><circle cx="9.5" cy="9" r="1.7" fill="var(--acc)" stroke="none"/></svg></span><span class="t">Fretlands</span></a><a href="listen/" aria-label="Music"><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 9c2-5 3 5 5 0s3-5 5 0 3 5 6 0"/><circle cx="11" cy="9" r="1.3" fill="var(--acc)" stroke="none"/></svg></span><span class="t">Music</span></a><a href="about.html" aria-label="About"><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M9 2.5c3.6 0 6 1.6 6 4.4 0 3.4-3.4 7.6-6 8.6-2.6-1-6-5.2-6-8.6 0-2.8 2.4-4.4 6-4.4z"/><circle cx="9" cy="7.5" r="1.3" fill="var(--acc)" stroke="none"/></svg></span><span class="t">About</span></a></div></nav>
-<header class="hero">
-  <p class="lbl">How I build</p>
-  <h1 data-drift="-0.04">I'm a product manager who ships. My team is AI agents, and my job is to make their work trustworthy.</h1>
-  <p class="lede">The stack, the patterns and the rules I use on every project, including this site. Plus an honest account of how far along I am.</p>
+<header class="bar"><nav class="icons l" aria-label="Main"><a class="ico" href="./#work" aria-label="Work" title="Work"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><em>Work</em></a><a class="ico" href="about.html" aria-label="About" title="About"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg><em>About</em></a></nav><div class="who"><a class="name" href="./">Sidharth Subramanian</a></div><nav class="icons r" aria-label="Elsewhere"><a class="ico" href="listen/" aria-label="Music" title="Music"><svg viewBox="0 0 24 24"><path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><em>Music</em></a><a class="ico" href="https://open.spotify.com/artist/7jlBKhXTypmTMFX7qmgPsJ" aria-label="Spotify" title="Spotify"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M7.6 9.6c3-.9 6.3-.6 8.9.9M8.2 12.5c2.4-.7 5-.4 7.1.8M8.8 15.2c1.9-.5 3.8-.3 5.4.6"/></svg><em>Spotify</em></a><a class="ico" href="https://linkedin.com/in/sid-sub" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.6v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1.9 2.1 2.6V16"/></svg><em>LinkedIn</em></a><a class="ico" href="mailto:sidharth.subramanian@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg><em>Email</em></a></nav></header><a class="back" href="./" onclick="try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){history.back();return false}}catch(e){}"><span aria-hidden="true">←</span> Back</a>
+<header class="phead">
+  <h1 class="title">How I build</h1>
 </header>
 
-<section class="essay" style="padding-top:10vh">
-  <p class="lbl">The philosophy</p>
-  <div class="duo">
-    <div>
-      <p>For thirteen years I led products the usual way: write the brief, set the bar, say yes or no. Since March 2026 I've done the same job with agents doing the building. The job didn't go away. It moved, from checking every piece of work to designing the system that checks it.</p>
-      <p>I don't read the code. I own three things: <b>intent</b> (what gets built and why), <b>rules</b> (what must always be true) and <b>acceptance</b> (whether it's good enough, which I judge by using it).</p>
+<section class="org" aria-label="How the work flows, from me to the agent teams in Claude and back">
+  <div class="me-card">
+    <span class="av">SS</span>
+    <div><b>Sidharth</b><p class="hats2">Ideation <i></i> Vision &amp; Strategy <i></i> Decision <i></i> Review</p></div>
+  </div>
+
+  <div class="links" aria-hidden="true">
+    <div class="lk down"><i class="tk"></i><span>briefs · decisions</span></div>
+    <div class="lk up"><i class="tk"></i><span>specs, for my review</span></div>
+    <div class="lk up c4"><i class="tk"></i><span>tested builds, for my review</span></div>
+    <div class="lk up c4b"><i class="tk"></i><span>dashboards, always visible</span></div>
+  </div>
+
+  <div class="claude">
+    <p class="claude-lbl"><span class="dot"></span>Claude</p>
+    <div class="team t-prod">
+      <h3>Product team</h3><p class="sub2">Business analyst agents · stories and specs</p>
+      <ul class="bots"><li style="--c:var(--lilac);--d:-0.0s"><svg class="bot" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v3"/><circle cx="12" cy="2.4" r="1.2" class="ant"/><rect x="4" y="6" width="16" height="13" rx="5" class="hd"/><circle cx="9.2" cy="12.3" r="1.6" class="ey"/><circle cx="14.8" cy="12.3" r="1.6" class="ey"/><path d="M2.5 11v3M21.5 11v3"/></svg><span>Bea</span><i class="code" aria-hidden="true"></i></li><li style="--c:var(--lilac);--d:-0.5s"><svg class="bot" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v3"/><circle cx="12" cy="2.4" r="1.2" class="ant"/><rect x="4" y="6" width="16" height="13" rx="5" class="hd"/><circle cx="9.2" cy="12.3" r="1.6" class="ey"/><circle cx="14.8" cy="12.3" r="1.6" class="ey"/><path d="M2.5 11v3M21.5 11v3"/></svg><span>Kai</span><i class="code" aria-hidden="true"></i></li><li style="--c:var(--lilac);--d:-1.0s"><svg class="bot" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v3"/><circle cx="12" cy="2.4" r="1.2" class="ant"/><rect x="4" y="6" width="16" height="13" rx="5" class="hd"/><circle cx="9.2" cy="12.3" r="1.6" class="ey"/><circle cx="14.8" cy="12.3" r="1.6" class="ey"/><path d="M2.5 11v3M21.5 11v3"/></svg><span>Lin</span><i class="code" aria-hidden="true"></i></li></ul>
     </div>
-    <div>
-      <blockquote>An instruction is a request. Structure is a guarantee.</blockquote>
-      <p>So every rule I care about, I try to turn into something a machine enforces. Where I can't yet, I say so, on the <a href="dashboard.html">dashboard</a> and on each project page.</p>
+    <div class="team t-dash">
+      <h3>Dashboards</h3><p class="sub2">Results from every test, live</p>
+      <span class="spark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
     </div>
-  </div>
-</section>
-
-<section id="stack">
-  <p class="lbl">The stack</p>
-  <h2>Four tools, each with one job.</h2>
-  <div class="stack4">
-    <div style="--t:var(--lilac)"><span class="role">The product office</span><h3>Claude</h3><p>Briefs, specs, research, company docs and decks. Each project has a coordinator that hands work to parallel threads.</p></div>
-    <div style="--t:var(--mint)"><span class="role">The engineering team</span><h3>Claude Code</h3><p>Builders on parallel branches, an integrator and a tester, running in the cloud while I'm away.</p></div>
-    <div style="--t:var(--peach)"><span class="role">The desk</span><h3>Cowork</h3><p>Works with files on my own computer, only in the folders I approve.</p></div>
-    <div style="--t:var(--sky)"><span class="role">The control room</span><h3>Dashboards</h3><p>Pages where I check what shipped, what QA found and what's waiting on me. <a href="dashboard.html">See one</a>.</p></div>
-  </div>
-</section>
-
-<section id="patterns">
-  <p class="lbl">Design patterns</p>
-  <h2>Ten patterns I use on every build.</h2>
-  <div class="patterns">
-    <div style="--t:var(--lilac)"><h3>Spec before code</h3><p>A written story with rows that pass or fail, before any code.</p><p class="why">Why: an agent that can check its own work does better work.</p></div>
-    <div style="--t:var(--mint)"><h3>Parallel builders, one integrator</h3><p>Up to eight builders, each on its own branch. One agent joins their work and runs every test.</p><p class="why">Why: speed, without agents overwriting each other's work.</p></div>
-    <div style="--t:var(--peach)"><h3>A blind tester plays the customer</h3><p>It sees only the spec and the finished app, tests on phone and computer sizes, and says ready or not ready.</p><p class="why">Why: a fresh pair of eyes isn't biased toward work it just did.</p></div>
-    <div style="--t:var(--sky)"><h3>A UX council argues first</h3><p>Four seats (product, UI craft, usability evidence, player advocate) debate a design on the record. A facilitator ranks the verdict.</p><p class="why">Why: design mistakes are cheapest before the build.</p></div>
-    <div style="--t:var(--butter)"><h3>Models split by role</h3><p>Big work on one model, small tasks on another; the tester can run on a third.</p><p class="why">Why: match each job's difficulty to its cost.</p></div>
-    <div style="--t:var(--lilac)"><h3>Rules outrank specs</h3><p>A standing rules file overrides any spec, and tests guard the rules. If a guard test fails, the change is wrong, not the test.</p><p class="why">Why: it came from a real failure that every check missed.</p></div>
-    <div style="--t:var(--mint)"><h3>Park, don't block</h3><p>Questions an agent mustn't settle go on a "needs me" list. The build carries on.</p><p class="why">Why: I can be away for hours without stalling the team.</p></div>
-    <div style="--t:var(--peach)"><h3>Least privilege</h3><p>Each agent sees only what its task needs. The agent that built this site could read one folder of documents, not the code.</p><p class="why">Why: what an agent can't reach, it can't break or leak.</p></div>
-    <div style="--t:var(--butter)"><h3>A machine holds the gate</h3><p>Every change arrives as a pull request. A build server that no agent controls runs the required checks; only a green change merges, and nobody can bypass it.</p><p class="why">Why: an instruction is a request, and structure is a guarantee. On its first day the gate caught 5 failures the agents had not seen.</p></div>
-    <div style="--t:var(--sky)"><h3>Everything leaves a trail</h3><p>A tag and a ledger row for every green merge, the model named on each change, every spec and test report kept.</p><p class="why">Why: so I can answer "who did this, and why" for any change.</p></div>
-  </div>
-</section>
-
-<section id="levels">
-  <p class="lbl">How far along: five levels</p>
-  <h2>My scale ranks AI building by one question: who checks the work?</h2>
-  <ol class="ladder">
-    <li class="met"><span class="num">1</span><div><b>Vibe coding</b><br><span class="mute">You talk, the AI builds, you try it. Nothing written down.</span></div><span class="who">You, by trying it</span></li>
-    <li class="met"><span class="num">2</span><div><b>Spec-driven</b><br><span class="mute">A written story with pass or fail rows before any code.</span></div><span class="who">You, against rows written first</span></li>
-    <li class="met"><span class="num">3</span><div><b>Orchestrated team</b> <span class="tag">where every project starts</span><br><span class="mute">Agents in roles. One tests without seeing the builders' notes. Work runs while you're away.</span></div><span class="who">Another agent that didn't build it</span></li>
-    <li class="here"><span class="num">4</span><div><b>Engineered system</b> <span class="tag">Fretlands: core live since 3 Dec</span><br><span class="mute">A build server tests every change; permissions block bad actions.</span></div><span class="who">A machine that can't be skipped</span></li>
-    <li><span class="num">5</span><div><b>Closed loop</b> <span class="tag">once real users arrive</span><br><span class="mute">Real users' behaviour feeds the backlog; you audit samples.</span></div><span class="who">Real use, with you auditing samples</span></li>
-  </ol>
-  <div class="duo" style="margin-top:30px">
-    <p style="margin:0">Level 3 is the floor: no project of mine runs without a team and a blind tester. I push to level 4 wherever a rule can become a check a machine enforces, and to level 5 as soon as there are real users to learn from.</p>
-    <p class="small mute" style="margin:0">Where Fretlands stands on 3 December: level 3 in full, and the core of level 4 live (a build server as the gate, a protected main line, tags and a ledger). Two level 4 pieces remain, including making the tester's verdict a required check. Tester personas now look at the app through several customers' eyes, but they stand in for customers; they can't tell me what real players want. That is level 5, and it starts with real user research. <a href="fretlands.html#levels">The evidence →</a></p>
-  </div>
-</section>
-
-<section id="this-site">
-  <p class="lbl">This site, built the same way</p>
-  <h2>An agent planned, wrote, built and checked these pages from my brief and one folder of documents.</h2>
-  <ol class="flow" aria-label="How this site was built">
-    <li class="h"><b>Brief</b><span>The goal and the hard rules</span></li>
-    <li class="i"><b>Coordinator</b><span>Turns my messages into tasks, keeps the project's memory</span></li>
-    <li class="i"><b>Design rounds</b><span>Four rounds of concepts, my feedback after each</span></li>
-    <li class="i"><b>Builder</b><span>Reads only the folder I shared; writes copy and code</span></li>
-    <li class="i"><b>Checks</b><span>Every claim traced to a source; phone and desktop screenshots</span></li>
-    <li class="h"><b>My review</b><span>A private preview first</span></li>
-    <li class="i"><b>Publish</b><span>Only after my yes</span></li>
-  </ol>
-  <div class="legend"><span><i class="h"></i>I decide</span><span><i class="i"></i>An agent, following an instruction</span></div>
-  <div class="duo" style="margin-top:34px">
-    <div class="prose">
-      <h3>The rules every page had to pass</h3>
-      <p>Never invent a number: if it isn't measured, say so and give the plan. Explain every technical term in one plain line. No confidential detail from past employers. Ask before anything irreversible.</p>
-    </div>
-    <div class="prose">
-      <h3>What the checks caught</h3>
-      <p>The claims pass caught four overclaims in the first draft. One said every change was written by an agent; the history showed all but one. A screenshot pass fixed six layout faults on phones. The full log is kept with the code.</p>
+    <div class="spec-down" aria-hidden="true"><i class="tk"></i><span>specs</span></div>
+    <div class="team t-eng">
+      <h3>Engineering and QA <small>Claude Code</small></h3>
+      <ol class="line">
+        <li class="stn s-dev"><b>Development agents</b><em>coding in parallel</em><ul class="bots"><li style="--c:var(--sky);--d:-0.0s"><svg class="bot" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v3"/><circle cx="12" cy="2.4" r="1.2" class="ant"/><rect x="4" y="6" width="16" height="13" rx="5" class="hd"/><circle cx="9.2" cy="12.3" r="1.6" class="ey"/><circle cx="14.8" cy="12.3" r="1.6" class="ey"/><path d="M2.5 11v3M21.5 11v3"/></svg><span>Ada</span><i class="code" aria-hidden="true"></i></li><li style="--c:var(--sky);--d:-0.35s"><svg class="bot" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v3"/><circle cx="12" cy="2.4" r="1.2" class="ant"/><rect x="4" y="6" width="16" height="13" rx="5" class="hd"/><circle cx="9.2" cy="12.3" r="1.6" class="ey"/><circle cx="14.8" cy="12.3" r="1.6" class="ey"/><path d="M2.5 11v3M21.5 11v3"/></svg><span>Bix</span><i class="code" aria-hidden="true"></i></li><li style="--c:var(--sky);--d:-0.7s"><svg class="bot" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v3"/><circle cx="12" cy="2.4" r="1.2" class="ant"/><rect x="4" y="6" width="16" height="13" rx="5" class="hd"/><circle cx="9.2" cy="12.3" r="1.6" class="ey"/><circle cx="14.8" cy="12.3" r="1.6" class="ey"/><path d="M2.5 11v3M21.5 11v3"/></svg><span>Cy</span><i class="code" aria-hidden="true"></i></li><li style="--c:var(--sky);--d:-1.0499999999999998s"><svg class="bot" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v3"/><circle cx="12" cy="2.4" r="1.2" class="ant"/><rect x="4" y="6" width="16" height="13" rx="5" class="hd"/><circle cx="9.2" cy="12.3" r="1.6" class="ey"/><circle cx="14.8" cy="12.3" r="1.6" class="ey"/><path d="M2.5 11v3M21.5 11v3"/></svg><span>Dot</span><i class="code" aria-hidden="true"></i></li><li style="--c:var(--sky);--d:-1.4s"><svg class="bot" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v3"/><circle cx="12" cy="2.4" r="1.2" class="ant"/><rect x="4" y="6" width="16" height="13" rx="5" class="hd"/><circle cx="9.2" cy="12.3" r="1.6" class="ey"/><circle cx="14.8" cy="12.3" r="1.6" class="ey"/><path d="M2.5 11v3M21.5 11v3"/></svg><span>Eko</span><i class="code" aria-hidden="true"></i></li></ul></li>
+        <li class="arr" aria-hidden="true"><i class="tk"></i></li>
+        <li class="stn"><b>Unit and white-box testing</b><em>sees the code</em><ul class="bots"><li style="--c:var(--mint);--d:0s"><svg class="bot" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v3"/><circle cx="12" cy="2.4" r="1.2" class="ant"/><rect x="4" y="6" width="16" height="13" rx="5" class="hd"/><circle cx="9.2" cy="12.3" r="1.6" class="ey"/><circle cx="14.8" cy="12.3" r="1.6" class="ey"/><path d="M2.5 11v3M21.5 11v3"/></svg><span>Wren</span><i class="code" aria-hidden="true"></i></li></ul></li>
+        <li class="arr" aria-hidden="true"><i class="tk"></i></li>
+        <li class="stn"><b>Black-box testing</b><em>sees only the spec and the app</em><ul class="bots"><li style="--c:var(--mint);--d:-0.6s"><svg class="bot" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v3"/><circle cx="12" cy="2.4" r="1.2" class="ant"/><rect x="4" y="6" width="16" height="13" rx="5" class="hd"/><circle cx="9.2" cy="12.3" r="1.6" class="ey"/><circle cx="14.8" cy="12.3" r="1.6" class="ey"/><path d="M2.5 11v3M21.5 11v3"/></svg><span>Vee</span><i class="code" aria-hidden="true"></i></li></ul></li>
+        <li class="arr" aria-hidden="true"><i class="tk"></i></li>
+        <li class="stn"><b>User testing</b><em>five AI guitarists</em><ul class="personas"><li style="--c:var(--lilac)" title="Maya">M</li><li style="--c:var(--mint)" title="Daniel">D</li><li style="--c:var(--peach)" title="Chris">C</li><li style="--c:var(--sky)" title="Priya">P</li><li style="--c:var(--butter)" title="Erik">E</li></ul></li>
+      </ol>
+      <div class="gh">
+        <svg class="ghi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8a9.2 9.2 0 0 0-2.9 17.9c.5.1.6-.2.6-.4v-1.6c-2.6.6-3.1-1.1-3.1-1.1-.4-1.1-1-1.4-1-1.4-.8-.6.1-.6.1-.6.9.1 1.4 1 1.4 1 .8 1.4 2.2 1 2.7.8.1-.6.3-1 .6-1.2-2-.2-4.2-1-4.2-4.6 0-1 .4-1.8.9-2.5-.1-.2-.4-1.2.1-2.5 0 0 .8-.2 2.5.9a8.6 8.6 0 0 1 4.6 0c1.7-1.1 2.5-.9 2.5-.9.5 1.3.2 2.3.1 2.5.6.7.9 1.5.9 2.5 0 3.6-2.2 4.4-4.2 4.6.3.3.6.8.6 1.6v2.4c0 .2.1.5.6.4A9.2 9.2 0 0 0 12 2.8z"/></svg>
+        <b>GitHub</b>
+        <ol class="gh-flow"><li>pull request</li><li class="gate">CI gate <em>evals are the rules · red never merges</em></li><li>protected main</li><li>tagged and logged</li></ol>
+        <i class="tk" aria-hidden="true"></i>
+      </div>
     </div>
   </div>
-  <div class="plan" style="margin-top:22px"><p><span class="tbd">Not yet measured</span> <b>What this site cost to build.</b></p><p class="mute small">Plan: record each session's token use and price it at published rates.</p></div>
 </section>
 
-<footer><span>Sidharth Subramanian · planned, written and built with AI agents, checked by me</span><span style="display:flex;gap:18px"><a href="how-i-build.html">How I build</a></span></footer>
+<section id="dash" class="dash-wrap">
+  <p class="kicker">The dashboard</p>
+  <div class="dash" data-dash>
+    <div class="dash-top"><b>Fretlands · build</b><span data-k="window"></span></div>
+    <ul class="dash-kpis" data-k="kpis"></ul>
+
+    <div class="dash-sec"><h4>Functional testing <span data-k="qa1title"></span></h4></div>
+    <div class="dash-row r3">
+      <div class="dash-card"><h5>Tickets by severity</h5><ul class="sev" data-k="sev"></ul><p class="cap2" data-k="fixed"></p></div>
+      <div class="dash-card"><h5>Functions tested, by area <em data-k="fn"></em></h5><div class="hbars" data-k="cov"></div></div>
+      <div class="dash-card"><h5>Where the tickets were <em>top five areas</em></h5><div class="hbars warm" data-k="tix"></div></div>
+    </div>
+
+    <div class="dash-sec"><h4>User testing <span data-k="ptitle"></span></h4></div>
+    <div class="dash-row r2w">
+      <div class="dash-card"><h5>Findings by tester <span class="key"><i class="b"></i>Broken<i class="c"></i>Confusing<i class="o"></i>Opinion</span></h5><ul class="ptab" data-k="prows"></ul><p class="cap2" data-k="pnote"></p></div>
+      <div class="dash-card"><h5>By device</h5><ul class="ptab dev" data-k="devs"></ul></div>
+    </div>
+
+    <div class="dash-row">
+      <div class="dash-card"><h5>Testing layers <em>criteria for every layer set by me</em></h5><ol class="pyr" data-k="pyr"></ol></div>
+      <div class="dash-card"><h5>Tester verdicts, by version</h5><ul class="verdicts" data-k="verdicts"></ul></div>
+    </div>
+
+    <div class="dash-sec"><h4>Development</h4></div>
+    <ul class="dash-kpis dev" data-k="dev"></ul>
+    <div class="dash-row r3">
+      <div class="dash-card"><h5>Unit tests in CI</h5><div class="growth" data-k="growth"></div></div>
+      <div class="dash-card"><h5>Platforms <em>one codebase</em></h5><ul class="plat" data-k="plat"></ul></div>
+      <div class="dash-card"><h5>Work by model</h5><div class="routing" data-k="routing"></div><ul class="rkey" data-k="rkey"></ul></div>
+    </div>
+
+    <!-- Forecast (alpha · beta · GA) hidden until the scope of each phase is set -->
+    <p class="dash-src" data-k="src"></p>
+  </div>
+</section>
+<script type="application/json" class="dash-data">{
+ "_readme": "Every figure on the dashboard page comes from this file. Swap values here and run build.py. Keep 'source' honest; set a value to null to show it as not yet measured.",
+ "project": "Fretlands",
+ "window": "18 October to 3 December 2026",
+ "asOf": "3 December 2026",
+ "source": "Fretlands repository, CI ledger, QA reports and the 3 Dec persona bug bash; earlier rows from the 30 Nov build scorecard",
+ "kpis": [
+  {
+   "value": "3 h 14 m",
+   "label": "brief to live",
+   "note": "Learn the changes, 28 Nov",
+   "tone": "lilac"
+  },
+  {
+   "value": "135 of 172",
+   "label": "bugs fixed in one night",
+   "note": "black-box run, 1 Dec",
+   "tone": "mint"
+  },
+  {
+   "value": "5",
+   "label": "failures caught by CI on day one",
+   "note": "the agents' own run said green",
+   "tone": "peach"
+  },
+  {
+   "value": "13",
+   "label": "broken flows found by persona testers",
+   "note": "19 of 19 missions, 3 Dec",
+   "tone": "sky"
+  },
+  {
+   "value": "2 of 7",
+   "label": "early builds sent back by the tester",
+   "note": "November",
+   "tone": "butter"
+  },
+  {
+   "value": "4,934",
+   "label": "unit tests, all passing in CI",
+   "note": "plus 496 browser tests, 16 min",
+   "tone": "lilac"
+  }
+ ],
+ "unitTests": [
+  {
+   "label": "18 Oct",
+   "v": 185
+  },
+  {
+   "label": "V50 · 12 Nov",
+   "v": 2529
+  },
+  {
+   "label": "V59 · 20 Nov",
+   "v": 3677
+  },
+  {
+   "label": "V60 · 21 Nov",
+   "v": 3955
+  },
+  {
+   "label": "V62 · 25 Nov",
+   "v": 4145
+  },
+  {
+   "label": "V64 · 28 Nov",
+   "v": 4300
+  },
+  {
+   "label": "V65 · 29 Nov",
+   "v": 4621
+  },
+  {
+   "label": "Gate · 3 Dec",
+   "v": 4934
+  }
+ ],
+ "browserTests": "Run by CI on every pull request since 3 Dec, with 496 browser tests. The next build, on staging, has 5,059.",
+ "functionalQA": [
+  {
+   "build": "Version 47",
+   "verdict": "Not ready",
+   "blockers": 1,
+   "shouldFix": 8,
+   "minor": null,
+   "rows": "13 passed, 3 failed",
+   "chip": "1 blocker",
+   "what": ""
+  },
+  {
+   "build": "Version 49",
+   "verdict": "Ready",
+   "blockers": 0,
+   "shouldFix": 6,
+   "minor": 12,
+   "rows": null,
+   "chip": "0 blockers",
+   "what": ""
+  },
+  {
+   "build": "Version 50",
+   "verdict": "Not ready",
+   "blockers": 2,
+   "shouldFix": null,
+   "minor": null,
+   "rows": null,
+   "chip": "2 blockers",
+   "what": "The daily loop"
+  },
+  {
+   "build": "Version 57, wave 2B",
+   "verdict": "Ready",
+   "blockers": 0,
+   "shouldFix": null,
+   "minor": null,
+   "rows": null,
+   "chip": "0 blockers",
+   "what": ""
+  },
+  {
+   "build": "Version 59, wave 3A",
+   "verdict": "Ready",
+   "blockers": 0,
+   "shouldFix": null,
+   "minor": null,
+   "rows": "50 passed, 0 failed, 13 could not test",
+   "chip": "0 blockers",
+   "what": "The overnight run, 28 agents"
+  },
+  {
+   "build": "Version 60",
+   "verdict": "Ready",
+   "blockers": 0,
+   "shouldFix": 3,
+   "minor": 8,
+   "rows": null,
+   "chip": "0 blockers",
+   "what": "The reorganization"
+  },
+  {
+   "build": "Version 64",
+   "verdict": "Ready",
+   "blockers": 0,
+   "shouldFix": null,
+   "minor": null,
+   "rows": "12 findings, all fixed in one pass",
+   "chip": "0 blockers",
+   "what": "Learn the changes"
+  },
+  {
+   "build": "Black-box run, 1 Dec",
+   "verdict": "Fixed overnight",
+   "blockers": 2,
+   "shouldFix": 36,
+   "minor": 97,
+   "rows": "172 tickets, including 37 polish; blockers and majors re-tested in two rounds",
+   "chip": "172 tickets",
+   "what": "Every function, Version 67"
+  },
+  {
+   "build": "Persona bug bash, 69",
+   "verdict": "Not ready",
+   "blockers": 13,
+   "shouldFix": null,
+   "minor": null,
+   "rows": "13 broken, 55 confusing, 24 opinion",
+   "chip": "13 broken",
+   "what": "Memorize a scale"
+  }
+ ],
+ "timeline": {
+  "_note": "Hours on a 24-hour clock, same day. Each row is one piece of work, start to finish. Add rows as the ledger records them.",
+  "start": 1.5,
+  "end": 8.5,
+  "rows": [
+   {
+    "name": "Black-box fix pass",
+    "date": "1 Dec",
+    "segments": [
+     {
+      "from": 1.75,
+      "to": 6.0,
+      "kind": "qa",
+      "label": "Five fixers in parallel, 1:45 → 6:00; both blockers and most majors fixed, then re-tested"
+     }
+    ]
+   },
+   {
+    "name": "Learn the changes (V64)",
+    "date": "28 Nov",
+    "segments": [
+     {
+      "from": 3.6,
+      "to": 6.83,
+      "kind": "build",
+      "label": "Brief 3:36 → live 6:50"
+     },
+     {
+      "from": 6.83,
+      "to": 7.98,
+      "kind": "qa",
+      "label": "Functional QA and fix pass, live 7:59"
+     }
+    ]
+   },
+   {
+    "name": "Changes, part two (V64.1)",
+    "date": "29 Nov",
+    "segments": [
+     {
+      "from": 4.6,
+      "to": 6.25,
+      "kind": "build",
+      "label": "Go-ahead 4:36 → live about 6:15"
+     },
+     {
+      "from": 6.25,
+      "to": 6.25,
+      "kind": "skipped",
+      "label": "No functional QA run"
+     }
+    ]
+   }
+  ]
+ },
+ "cadence": [
+  {
+   "day": 1,
+   "label": "Rebuild starts",
+   "date": "18 Oct"
+  },
+  {
+   "day": 12,
+   "label": "First UX council",
+   "date": "29 Oct"
+  },
+  {
+   "day": 18,
+   "label": "Private repo",
+   "date": "4 Nov"
+  },
+  {
+   "day": 26,
+   "label": "Daily loop",
+   "date": "12 Nov"
+  },
+  {
+   "day": 28,
+   "label": "Phone builds",
+   "date": "14 Nov"
+  },
+  {
+   "day": 30,
+   "label": "8 stories in a day",
+   "date": "16 Nov"
+  },
+  {
+   "day": 34,
+   "label": "28 agents overnight",
+   "date": "20 Nov"
+  },
+  {
+   "day": 35,
+   "label": "Reorganization",
+   "date": "21 Nov"
+  },
+  {
+   "day": 39,
+   "label": "One practice page",
+   "date": "25 Nov"
+  },
+  {
+   "day": 42,
+   "label": "Learn the changes",
+   "date": "28 Nov"
+  },
+  {
+   "day": 44,
+   "label": "Band; CI starts",
+   "date": "30 Nov"
+  },
+  {
+   "day": 45,
+   "label": "172-ticket test run",
+   "date": "1 Dec"
+  },
+  {
+   "day": 46,
+   "label": "Main line protected",
+   "date": "2 Dec"
+  },
+  {
+   "day": 47,
+   "label": "The gate goes live",
+   "date": "3 Dec"
+  }
+ ],
+ "routing": [
+  {
+   "model": "Opus 5.5",
+   "n": 306,
+   "tone": "lilac"
+  },
+  {
+   "model": "Fable 5.2",
+   "n": 291,
+   "tone": "mint"
+  },
+  {
+   "model": "Fable 5.1",
+   "n": 15,
+   "tone": "sky"
+  },
+  {
+   "model": "Sonnet 5.5",
+   "n": 1,
+   "tone": "peach"
+  }
+ ],
+ "notYet": "Cost per build, my minutes per build, escaped bugs and rework rate. The CI ledger already has cost and minutes columns.",
+ "cadenceAxis": [
+  {
+   "day": 1,
+   "label": "18 Oct"
+  },
+  {
+   "day": 15,
+   "label": "1 Nov"
+  },
+  {
+   "day": 29,
+   "label": "15 Nov"
+  },
+  {
+   "day": 47,
+   "label": "3 Dec"
+  }
+ ],
+ "cadenceDays": 47,
+ "qaNote": "1 Dec run: 2 blockers, 36 major, 97 minor, 37 polish. Persona bug bash: five AI testers, one persona each.",
+ "shipped": [
+  [
+   "60",
+   "The reorganization",
+   "Goal, routine, skill; nothing removed",
+   "Live"
+  ],
+  [
+   "62",
+   "One practice page",
+   "Every exercise on one page shape",
+   "Live"
+  ],
+  [
+   "64",
+   "Learn the changes",
+   "Learn one progression: chords, scales, the change coming",
+   "Live"
+  ],
+  [
+   "64.2",
+   "Recorded instruments and the band",
+   "Real instrument sounds, four band styles",
+   "Live"
+  ],
+  [
+   "65",
+   "Ear, rhythm, phrasing",
+   "Every skill uses the one page",
+   "Live"
+  ],
+  [
+   "66",
+   "Session voicings",
+   "The band plays richer chords",
+   "Live"
+  ],
+  [
+   "67",
+   "Riffs",
+   "Record a riff, get tab, theory and a Guitar Pro file",
+   "Live"
+  ],
+  [
+   "67.1",
+   "Every page fits",
+   "The page measures itself and changes view",
+   "On main"
+  ],
+  [
+   "68",
+   "QA fix pass",
+   "135 of 172 bugs fixed in one night",
+   "On main"
+  ],
+  [
+   "69",
+   "Memorize a scale",
+   "Memorize any scale or change",
+   "Staging"
+  ]
+ ],
+ "layers": [
+  {
+   "n": 8,
+   "name": "Real players",
+   "who": "None yet",
+   "blocks": "—",
+   "s": "no"
+  },
+  {
+   "n": 7,
+   "name": "Real phone and by ear",
+   "who": "Me, 10-minute checklist per release",
+   "blocks": "Not yet on record",
+   "s": "no"
+  },
+  {
+   "n": 6,
+   "name": "Persona bug bash",
+   "who": "Five guitarist agents",
+   "blocks": "Broken findings block, by rule",
+   "s": "mid"
+  },
+  {
+   "n": 5,
+   "name": "Whole-app sweep and music oracle",
+   "who": "1,179 music states checked against formulas",
+   "blocks": "On demand",
+   "s": "mid"
+  },
+  {
+   "n": 4,
+   "name": "Spec tester, black box",
+   "who": "An agent with only the story and the page",
+   "blocks": "By rule; required check next",
+   "s": "mid"
+  },
+  {
+   "n": 3,
+   "name": "Layout checks",
+   "who": "Every page at many window sizes",
+   "blocks": "Reports only",
+   "s": "mid"
+  },
+  {
+   "n": 2,
+   "name": "Browser tests",
+   "who": "496, in CI",
+   "blocks": "Blocks",
+   "s": "ok"
+  },
+  {
+   "n": 1,
+   "name": "Unit tests",
+   "who": "4,934, in CI, every pull request",
+   "blocks": "Blocks",
+   "s": "ok"
+  }
+ ],
+ "qa1": {
+  "title": "Black-box run on Version 67, 1 Dec 2026",
+  "functions": 141,
+  "deep": 86,
+  "twoWays": 55,
+  "openedOnly": 0,
+  "severity": [
+   [
+    "Blocker",
+    2,
+    "peach"
+   ],
+   [
+    "Major",
+    36,
+    "butter"
+   ],
+   [
+    "Minor",
+    97,
+    "sky"
+   ],
+   [
+    "Polish",
+    37,
+    "lilac"
+   ]
+  ],
+  "coverage": [
+   [
+    "Scale mastery",
+    38
+   ],
+   [
+    "Tools inside skills",
+    27
+   ],
+   [
+    "App screens",
+    17
+   ],
+   [
+    "Chord mastery",
+    12
+   ],
+   [
+    "Games",
+    10
+   ],
+   [
+    "Rhythm",
+    10
+   ],
+   [
+    "Visualization",
+    8
+   ],
+   [
+    "Key tools",
+    6
+   ],
+   [
+    "Phrasing",
+    6
+   ],
+   [
+    "Ear training",
+    4
+   ],
+   [
+    "Changes",
+    3
+   ]
+  ],
+  "ticketsTop": [
+   [
+    "Older tools",
+    34
+   ],
+   [
+    "Scale mastery",
+    16
+   ],
+   [
+    "Routines",
+    11
+   ],
+   [
+    "Own routines",
+    7
+   ],
+   [
+    "Log",
+    5
+   ]
+  ],
+  "fixed": "135 of 172 fixed overnight by five fixers in parallel; blockers and majors re-tested in two rounds"
+ },
+ "personas": {
+  "title": "Five AI guitarists on 69 · Memorize a scale, 3 Dec 2026",
+  "missions": "19 of 19",
+  "rows": [
+   [
+    "Maya",
+    "Working pro",
+    "Phone",
+    3,
+    10,
+    5
+   ],
+   [
+    "Daniel",
+    "Music-school student",
+    "Laptop",
+    2,
+    7,
+    4
+   ],
+   [
+    "Chris",
+    "Self-taught, on a plateau",
+    "Phone",
+    1,
+    16,
+    4
+   ],
+   [
+    "Priya",
+    "Jazz improviser",
+    "Tablet",
+    5,
+    12,
+    5
+   ],
+   [
+    "Erik",
+    "Metal, 7-string",
+    "Desktop",
+    2,
+    10,
+    6
+   ]
+  ],
+  "note": "Every broken finding reproduced twice from a fresh start. None of the 13 is in the new page; all are in parts already live."
+ },
+ "pyramid": [
+  {
+   "name": "Me",
+   "what": "Final check: real phone, by ear",
+   "who": "Sidharth",
+   "n": "10 steps per release"
+  },
+  {
+   "name": "User testing",
+   "what": "Five AI guitarist personas",
+   "who": "Agents",
+   "n": "19 missions"
+  },
+  {
+   "name": "Bug bash",
+   "what": "Black-box functional run",
+   "who": "Agents",
+   "n": "141 functions"
+  },
+  {
+   "name": "Functional, in the browser",
+   "what": "Browser tests in CI",
+   "who": "Agents write, CI runs",
+   "n": "496"
+  },
+  {
+   "name": "Unit tests",
+   "what": "Every pull request, in CI",
+   "who": "Agents write, CI runs",
+   "n": "4,934"
+  }
+ ],
+ "dev": [
+  [
+   "951",
+   "changes on the main line"
+  ],
+  [
+   "153",
+   "branches"
+  ],
+  [
+   "21",
+   "versions in 27 days"
+  ],
+  [
+   "146",
+   "changes on the busiest day"
+  ],
+  [
+   "43 · 81 · 17",
+   "tools · exercises · screens"
+  ],
+  [
+   "220 + 235",
+   "unit and browser test files"
+  ],
+  [
+   "343",
+   "specs, briefs and design files"
+  ],
+  [
+   "11",
+   "decision records"
+  ]
+ ],
+ "platforms": [
+  [
+   "web",
+   "Web",
+   "Working, private",
+   "ok"
+  ],
+  [
+   "play",
+   "Google Play",
+   "Android app built on CI, 14 Nov. Not listed yet",
+   "mid"
+  ],
+  [
+   "appstore",
+   "App Store",
+   "iPhone and iPad app opens in the simulator, 14 Nov. Not listed yet",
+   "mid"
+  ],
+  [
+   "mac",
+   "Mac and PC",
+   "Installable web app, planned",
+   "no"
+  ]
+ ],
+ "forecast": {
+  "inputs": [
+   [
+    "21",
+    "versions in 27 days"
+   ],
+   [
+    "146",
+    "changes on the busiest day"
+   ],
+   [
+    "3 h 14 m",
+    "fastest brief to live"
+   ]
+  ],
+  "missing": [
+   "What is in alpha, beta and GA: the stories for each",
+   "Your definition of done for each phase"
+  ]
+ }
+}</script>
+<script>
+(() => {
+  const root = document.querySelector('[data-dash]'); if (!root) return;
+  const d = JSON.parse(document.querySelector('.dash-data').textContent);
+  const $ = k => root.querySelector(`[data-k="${k}"]`), set = (k, h) => { const e = $(k); if (e) e.innerHTML = h; };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const bars = (rows, mx) => rows.map(([n, v]) => `<div class="hb"><span>${esc(n)}</span><i style="--w:${(v / mx * 100).toFixed(1)}%"></i><b>${v}</b></div>`).join('');
+  set('window', esc(d.window));
+  set('kpis', d.kpis.map(k => `<li style="--c:var(--${k.tone})"><b>${esc(k.value)}</b><span>${esc(k.label)}</span></li>`).join(''));
+  const q = d.qa1;
+  set('qa1title', esc(q.title)); set('fn', q.functions + ' functions');
+  set('sev', q.severity.map(([n, v, t]) => `<li style="--c:var(--${t})"><b>${v}</b><span>${n}</span></li>`).join(''));
+  set('fixed', esc(q.fixed));
+  set('cov', bars(q.coverage, Math.max(...q.coverage.map(r => r[1]))));
+  set('tix', bars(q.ticketsTop, Math.max(...q.ticketsTop.map(r => r[1]))));
+  const P = d.personas, mxp = Math.max(...P.rows.map(r => r[3] + r[4] + r[5]));
+  const stack = (b, c, o, mx) => `<span class="stk" style="--t:${((b + c + o) / mx * 100).toFixed(1)}%"><i class="b" style="flex:${b}">${b}</i><i class="c" style="flex:${c}">${c}</i><i class="o" style="flex:${o}">${o}</i></span>`;
+  set('ptitle', esc(P.title));
+  set('prows', P.rows.map(([n, r, dv, b, c, o]) => `<li><span class="who"><b>${n}</b><em>${esc(r)} · ${dv}</em></span>${stack(b, c, o, mxp)}<span class="vd">Not ready</span></li>`).join(''));
+  set('pnote', esc(P.missions + ' missions done. ' + P.note));
+  const dev = {}; P.rows.forEach(([, , dv, b, c, o]) => { const k = dv === 'Laptop' || dv === 'Desktop' ? 'Laptop and desktop' : dv; dev[k] = dev[k] || [0, 0, 0]; dev[k][0] += b; dev[k][1] += c; dev[k][2] += o; });
+  const mxd = Math.max(...Object.values(dev).map(a => a[0] + a[1] + a[2]));
+  set('devs', Object.entries(dev).map(([k, [b, c, o]]) => `<li><span class="who"><b>${k}</b></span>${stack(b, c, o, mxd)}</li>`).join(''));
+  set('pyr', d.pyramid.map((l, i) => `<li style="--i:${i}" class="${l.who === 'Sidharth' ? 'mine' : ''}"><div><b>${esc(l.name)}</b><span>${esc(l.what)} · ${esc(l.n)}</span></div><em>${esc(l.who)}</em></li>`).join(''));
+  set('verdicts', d.functionalQA.map(v => `<li class="${/not/i.test(v.verdict) ? 'no' : 'ok'}"><span>${esc(v.build)}${v.what ? `<em>${esc(v.what)}</em>` : ''}</span><b>${esc(v.verdict)}</b></li>`).join(''));
+  set('dev', d.dev.map(([v, l]) => `<li><b>${esc(v)}</b><span>${esc(l)}</span></li>`).join(''));
+  const mx = Math.max(...d.unitTests.map(u => u.v));
+  set('growth', d.unitTests.map(u => `<div class="gb" title="${esc(u.label)}: ${u.v.toLocaleString('en')}"><i style="--h:${(u.v / mx * 100).toFixed(1)}%"></i><span>${esc(u.label.split(' · ').pop())}</span></div>`).join(''));
+  const ICO = {web:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/>',play:'<path d="M6 3.8v16.4L20 12z"/><path d="M6 3.8l9.3 10.6M6 20.2l9.3-10.6"/>',appstore:'<rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><path d="M9.6 16.6l4.6-9.4M14.6 16.6L10 7.2M7.4 13.6h9.2"/>',mac:'<path class="fill" d="M16.4 12.6c0-2.2 1.8-3.2 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.8-.8-1.5 0-2.8.9-3.6 2.2-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.2s1.5-.7 2.8-.7 1.7.7 2.8.7c1.2 0 1.9-1.1 2.6-2.1.8-1.2 1.2-2.4 1.2-2.4s-2.2-.9-2.2-3.5zM14.2 6.1c.6-.7 1-1.7.9-2.6-.9 0-1.9.6-2.5 1.3-.6.6-1 1.6-.9 2.5.9.1 1.9-.5 2.5-1.2z"/>'};
+  set('plat', d.platforms.map(([k, n, s, st]) => `<li class="${st}"><svg viewBox="0 0 24 24">${ICO[k]}</svg><span><b>${esc(n)}</b><em>${esc(s)}</em></span></li>`).join(''));
+  const tot = d.routing.reduce((a, r) => a + r.n, 0);
+  set('routing', d.routing.map(r => `<i style="flex:${r.n};background:var(--${r.tone})" title="${esc(r.model)}: ${r.n}"></i>`).join(''));
+  set('rkey', d.routing.map(r => `<li><i style="background:var(--${r.tone})"></i>${esc(r.model)} <b>${r.n / tot < .005 ? '&lt;1' : Math.round(r.n / tot * 100)}%</b></li>`).join(''));
+  set('fcin', d.forecast.inputs.map(([v, l]) => `<li><b>${esc(v)}</b><span>${esc(l)}</span></li>`).join(''));
+  set('fcmiss', d.forecast.missing.map(esc).join('. ') + '.');
+  set('src', 'As of ' + esc(d.asOf) + '. Source: ' + esc(d.source) + '; QA1 coverage and tickets; persona bug bash 1. Lines of code and story counts are not measured yet.');
+})();
+</script>
+
+
+<footer><span class="contact"><a href="https://linkedin.com/in/sid-sub">LinkedIn</a><a href="mailto:sidharth.subramanian@gmail.com">Email</a></span><span>© 2026 Sidharth Subramanian</span></footer>
 </div>
 <script src="site.js"></script>
 </body>

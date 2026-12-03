@@ -37,7 +37,7 @@ h1{font:400 clamp(40px,5vw,60px)/1.05 "Bodoni Moda",serif;letter-spacing:-.02em;
 .filters button[aria-pressed=true]{color:var(--ink);background:var(--tile)}
 .filters button i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
 .filters sup{font-size:10.5px;margin-left:2px}
-.strings{position:relative;height:64px;margin-top:5vh;cursor:crosshair;will-change:transform}
+.strings{position:relative;height:64px;margin-top:5vh;cursor:pointer;will-change:transform}
 .strings canvas{position:absolute;inset:0;width:100%;height:100%}
 .now{display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--mute);margin:8px 0 22px}
 .now b{font-weight:500;color:var(--acc-text)}
@@ -45,6 +45,13 @@ h1{font:400 clamp(40px,5vw,60px)/1.05 "Bodoni Moda",serif;letter-spacing:-.02em;
 .t{position:relative;border-radius:10px;overflow:hidden;background:var(--tile);cursor:pointer;isolation:isolate}
 .t.big{grid-column:span 2;grid-row:span 2}
 .t.wide{grid-column:span 2}
+.t.tall{grid-row:span 2}
+.sec{padding-top:9vh}.sec:first-child{padding-top:2vh}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px 40px;align-items:baseline;margin-bottom:22px}
+.sh h2{font:400 clamp(26px,3vw,36px)/1.1 "Bodoni Moda",serif;letter-spacing:-.01em;margin:0}
+.sh p{margin:0;color:var(--mute);font-size:14px;max-width:36em}
+.spot-slot{position:relative;border-radius:12px;overflow:hidden;background:var(--tile);min-height:152px}.spot-slot iframe{display:block;position:relative;z-index:1;border:0}.spot-fb{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:var(--mute)}
+@media(max-width:600px){.sh{grid-template-columns:minmax(0,1fr)}.t.tall{grid-row:auto}}
 .grid.flat .t{grid-column:auto;grid-row:auto}
 .t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 1.1s cubic-bezier(.2,.7,.2,1),filter .6s}
 .t:hover img{transform:scale(1.07) translateX(-1.5%)}
@@ -64,6 +71,7 @@ h1{font:400 clamp(40px,5vw,60px)/1.05 "Bodoni Moda",serif;letter-spacing:-.02em;
 .t.big .chip .nm{font-size:20px}
 .chip .du{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
 .t.on{cursor:default;box-shadow:0 0 0 1.5px var(--acc)}
+.t.next:not(.on){box-shadow:0 0 0 1.5px color-mix(in srgb,var(--acc) 55%,transparent)}
 .t.on img,.t.on .lab,.t.on .ph{display:none}
 .t .pv{position:absolute;inset:0}
 .t .pv iframe{width:100%;height:100%;border:0;display:block}
@@ -76,96 +84,130 @@ footer .ch{display:flex;flex-wrap:wrap;gap:20px}footer a{color:var(--ink)}footer
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.t.wide{grid-column:auto}.notes{grid-template-columns:minmax(0,1fr);gap:24px}header{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.me{font-size:17px;white-space:nowrap}.grid{grid-template-columns:minmax(0,1fr);--g:12px}.t.big{grid-column:auto;grid-row:auto}.menu{gap:12px}.menu .tx{display:none}.ico{width:34px;height:34px}nav{padding-block:26px}.now{flex-direction:column;gap:2px}}
 @media(prefers-reduced-motion:reduce){h1,.strings{transform:none!important}.t img,.lab{transition:none}}
-nav.top{gap:16px}.menu{flex-wrap:wrap;justify-content:flex-end;gap:20px}.menu a[aria-current=page] .ico{box-shadow:inset 0 0 0 1px var(--acc)}.ico{width:28px;height:28px;border-radius:7px}.ico svg{width:19px;height:19px}@media(max-width:600px){.menu{gap:10px}.ico{width:36px;height:36px}}
+.g{grid-template-columns:repeat(24,minmax(0,1fr))!important;grid-auto-rows:var(--rh,20px)!important;row-gap:var(--g);grid-auto-flow:row!important}
+.g .t{grid-column:var(--gc);grid-row:var(--gr)}
+.g .t.big .chip .nm{font-size:20px}
+.np-wrap{margin:10px 0 26px}
+@media(max-width:600px){.g{grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto!important}.g .t{grid-column:auto;grid-row:auto;aspect-ratio:16/9}}
+/* header: icon pills left and right, the name in the middle (two26 layout, Ma manners) */
+header.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:16px;padding-block:22px 0}
+header.bar nav.icons{display:flex;justify-content:flex-start;align-items:center;padding:0}
+header.bar .icons{display:flex;gap:8px}
+header.bar nav.icons.r{justify-content:flex-end}
+.ico{position:relative;display:grid;place-items:center;width:38px;height:38px;border-radius:999px;background:#fff;border:1px solid var(--line,#e3e3e8);color:var(--ink,#18181b);text-decoration:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s}
+.ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ico em{position:absolute;top:calc(100% + 7px);left:50%;transform:translate(-50%,-4px);font:500 11px/1 var(--text,system-ui);font-style:normal;letter-spacing:.02em;color:var(--mute,#6b6b73);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+a.ico:hover{transform:translateY(-2px);border-color:var(--ink,#18181b)}
+a.ico:hover em,a.ico:focus-visible em{opacity:1;transform:translate(-50%,0)}
+.ico.need{border-style:dashed;color:var(--mute,#6b6b73);background:transparent}
+.ico.need:hover em{opacity:1;transform:translate(-50%,0)}
+.ico.need em::after{content:" · to add"}
+header.bar .who{text-align:center;padding-top:7px}
+header.bar .name{display:inline-block;margin:0;font:500 17px/1.2 var(--text,system-ui);letter-spacing:-.01em;color:var(--ink,#18181b);text-decoration:none;white-space:nowrap}
+header.bar.is-home .name{font-size:19px}
+.roles{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 11px;margin:9px 0 0;font:400 12.5px/1.5 var(--text,system-ui);letter-spacing:.02em;color:var(--mute,#6b6b73)}
+.roles i{display:inline-block;width:1px;height:.95em;background:currentColor;opacity:.45}
+@media(max-width:640px){
+  header.bar{gap:0;grid-template-columns:1fr 1fr;grid-template-areas:"l r" "who who";row-gap:18px;padding-top:16px}
+  header.bar .icons.l{grid-area:l}header.bar .icons.r{grid-area:r}header.bar .who{grid-area:who;padding-top:0}
+  .ico{width:36px;height:36px}
+  .ico em{display:none}
+  .roles{font-size:12px;gap:0 9px}
+}
+.back{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font:400 13px var(--text,system-ui);color:var(--mute,#6b6b73);text-decoration:none}
+.back:hover{color:var(--ink,#18181b)}
+
+/* now-playing bar (player.js): visualizer, song, Louder / Softer / Music off */
+.np{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font:400 13px/1.3 var(--text,"Inter Tight",system-ui);color:var(--mute,#6b6b73)}
+.np .viz{display:inline-flex;align-items:flex-end;gap:2.5px;height:16px;width:22px;flex:none}
+.np .viz i{flex:1;height:3px;border-radius:1px;background:var(--acc,#4f6bff);opacity:.45;transition:height .3s}
+.np.on .viz i{opacity:1;animation:npv .9s ease-in-out infinite alternate}
+.np.on .viz i:nth-child(2){animation-delay:-.5s;animation-duration:.7s}.np.on .viz i:nth-child(3){animation-delay:-.2s;animation-duration:1.1s}
+.np.on .viz i:nth-child(4){animation-delay:-.7s;animation-duration:.8s}.np.on .viz i:nth-child(5){animation-delay:-.35s;animation-duration:1s}
+@keyframes npv{0%{height:3px}100%{height:16px}}
+.np .np-t{display:flex;align-items:baseline;gap:10px;min-width:0;flex:1 1 auto}
+.np .np-t b{font:italic 400 17px/1.2 "Bodoni Moda",serif;color:var(--ink,#18181b);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .22s,transform .22s}
+.np .np-t b.swap{opacity:0;transform:translateY(4px)}
+.np .np-t em{font-style:normal;white-space:nowrap}
+.np .np-c{display:flex;gap:6px;flex:none}
+.np button{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px 0 9px;border-radius:999px;border:1px solid var(--line,#e3e3e8);background:#fff;color:var(--ink,#18181b);font:500 12px/1 var(--text,"Inter Tight",system-ui);cursor:pointer;transition:border-color .25s,background .25s,color .25s}
+.np button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.np button:hover{border-color:var(--ink,#18181b)}
+.np button[aria-pressed=true]{background:var(--ink,#18181b);border-color:var(--ink,#18181b);color:#fff}
+.np-msg{position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;font-size:13px;color:var(--mute,#6b6b73);background:rgba(255,255,255,.85)}
+@media(max-width:600px){.np{gap:10px}.np .np-t{flex-basis:calc(100% - 36px)}.np button span{display:none}.np button{width:36px;padding:0;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.np.on .viz i{animation:none;height:10px}}
+
 </style>
 </head>
 <body>
 <i id="accref" hidden style="color:var(--acc)"></i>
 <div class="wrap">
-<nav class="top" aria-label="Main"><a class="me" href="../">Sidharth Subramanian</a><div class="menu"><a href="../how-i-build.html" aria-label="How I build"><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1"><rect x="1.5" y="6.5" width="4" height="5" rx="1"/><rect x="7" y="6.5" width="4" height="5" rx="1"/><rect x="12.5" y="6.5" width="4" height="5" rx="1"/><path d="M5.5 9H7M11 9h1.5" stroke="var(--acc)"/></svg></span><span class="tx">How I build</span></a><a href="../dashboard.html" aria-label="Dashboard"><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1"><path d="M2.5 15.5h13"/><rect x="3.5" y="9" width="2.6" height="6" rx=".6"/><rect x="7.7" y="5.5" width="2.6" height="9.5" rx=".6" fill="var(--acc)" stroke="none"/><rect x="11.9" y="3" width="2.6" height="12" rx=".6"/></svg></span><span class="tx">Dashboard</span></a><a href="../fretlands.html" aria-label="Fretlands"><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 5h14M2 9h14M2 13h14M7 3v12M12 3v12"/><circle cx="9.5" cy="9" r="1.7" fill="var(--acc)" stroke="none"/></svg></span><span class="tx">Fretlands</span></a><a href="../listen/" aria-label="Music" aria-current=page><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 9c2-5 3 5 5 0s3-5 5 0 3 5 6 0"/><circle cx="11" cy="9" r="1.3" fill="var(--acc)" stroke="none"/></svg></span><span class="tx">Music</span></a><a href="../about.html" aria-label="About"><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M9 2.5c3.6 0 6 1.6 6 4.4 0 3.4-3.4 7.6-6 8.6-2.6-1-6-5.2-6-8.6 0-2.8 2.4-4.4 6-4.4z"/><circle cx="9" cy="7.5" r="1.3" fill="var(--acc)" stroke="none"/></svg></span><span class="tx">About</span></a></div></nav>
+<header class="bar"><nav class="icons l" aria-label="Main"><a class="ico" href="../#work" aria-label="Work" title="Work"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><em>Work</em></a><a class="ico" href="../about.html" aria-label="About" title="About"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg><em>About</em></a></nav><div class="who"><a class="name" href="../">Sidharth Subramanian</a></div><nav class="icons r" aria-label="Elsewhere"><a class="ico" href="../listen/" aria-label="Music" title="Music"><svg viewBox="0 0 24 24"><path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><em>Music</em></a><a class="ico" href="https://open.spotify.com/artist/7jlBKhXTypmTMFX7qmgPsJ" aria-label="Spotify" title="Spotify"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M7.6 9.6c3-.9 6.3-.6 8.9.9M8.2 12.5c2.4-.7 5-.4 7.1.8M8.8 15.2c1.9-.5 3.8-.3 5.4.6"/></svg><em>Spotify</em></a><a class="ico" href="https://linkedin.com/in/sid-sub" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.6v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1.9 2.1 2.6V16"/></svg><em>LinkedIn</em></a><a class="ico" href="mailto:sidharth.subramanian@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg><em>Email</em></a></nav></header><a class="back" href="../" onclick="try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){history.back();return false}}catch(e){}"><span aria-hidden="true">←</span> Back</a>
 
 <header>
   <div>
     <h1 id="title">Listen</h1>
-    <p class="lede">Chamber pieces from Juilliard, solos, and the tone experiments behind my first record. Press any tile to watch it here. Starting another stops the one before.</p>
   </div>
-  <div class="filters" id="filters" role="group" aria-label="Filter videos"></div>
 </header>
 
-<div class="strings" id="strings" aria-hidden="true"><canvas id="cv"></canvas></div>
-<div class="now"><span id="now">Nothing playing</span><span>Run your cursor across the strings</span></div>
+<div class="strings" id="strings" title="Pluck to play" aria-hidden="true"><canvas id="cv"></canvas></div>
+<div class="np-wrap" id="np"></div>
 
-<div class="grid" id="grid"></div>
+<div id="grid"></div>
 
-<div class="notes">
-  <div><h2>Pieces</h2><p>Heaven sets Patrick Phillips' poem, which I first read in the New York subway. Swansong was the last piece I wrote for my first class at Juilliard. Closer is a granular, stereo take on a piece by Juan Dhas.</p></div>
-  <div><h2>Solos</h2><p>Most are entries for Jamtrackcentral's Jam of the Month: one backing track, my own solo over it. The oldest is from 2016.</p></div>
-  <div><h2>Tone lab</h2><p>Amps, cabs and mics compared on camera while I dial in the sound for my first record.</p></div>
-</div>
+<section class="sec spot" aria-labelledby="sp-h"><div class="sh"><h2 id="sp-h">Spotify</h2></div><div class="spot-slot"><iframe title="Sidharth Subramanian on Spotify" src="https://open.spotify.com/embed/artist/7jlBKhXTypmTMFX7qmgPsJ?utm_source=generator&amp;theme=0" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><a class="spot-fb" href="https://open.spotify.com/artist/7jlBKhXTypmTMFX7qmgPsJ">Open on Spotify</a></div></section>
+
 
 <footer>
-  <span>All videos from my two YouTube channels</span>
-  <span class="ch"><a href="https://www.youtube.com/@sid.daydreams">Sid Daydreams</a><a href="https://www.youtube.com/@SidSub">SidSub</a></span>
+  <span class="ch"><a href="https://www.youtube.com/@sid.daydreams">YouTube · Sid Daydreams</a><a href="https://www.youtube.com/@SidSub">YouTube · SidSub</a><a href="https://open.spotify.com/artist/7jlBKhXTypmTMFX7qmgPsJ">Spotify</a></span>
 </footer>
 </div>
 
+<script src="../player.js"></script>
 <script>
 {
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* size: big = 2x2, wide = 2x1 on desktop. Order sets the mosaic. */
+const L='../assets/solos/',Y=id=>`https://i.ytimg.com/vi/${id}/`;
 const V=[
- {id:'iqcOpeBk90Y',c:'p',t:'Heaven',dur:'5:33',y:2019,z:'big'},
- {id:'UCl38TlvJSQ',c:'p',t:'Swansong',dur:'3:22',y:2019},
- {id:'dkFvXds6bP0',c:'t',t:'Bogner Pandora tone test',dur:'0:49',y:2026},
- {id:'X7uGXtS7E-U',c:'p',t:'Closer',dur:'1:33',y:2026,z:'wide'},
- {id:'qvrPQ5kA1xg',c:'s',t:'Never Look Back',dur:'1:13',y:2021},
- {id:'3RZzKgJLq4w',c:'s',t:'Solo on a PRS McCarty 594',dur:'0:51',y:2025,z:'big'},
- {id:'4JrHbEjq0AE',c:'t',t:'Riffs & Rigs, episode 1',dur:'0:51',y:2026},
- {id:'kcTWC-EB718',c:'s',t:'Jam of the Month, June ’22',dur:'0:37',y:2022},
- {id:'UzBNOIX0WD8',c:'t',t:'Two cabs, one riff',dur:'1:01',y:2025},
- {id:'YnryVz_YFDk',c:'s',t:'Shredemption Solo Challenge',dur:'0:34',y:2021},
- {id:'tvlC4g32x1g',c:'s',t:'Folky Claus',dur:'1:04',y:2023},
- {id:'2wQDQ66Od1s',c:'s',t:'Winner Takes All',dur:'1:10',y:2021},
- {id:'exswXU77LoE',c:'s',t:'Kiesel Solo Contest',dur:'0:54',y:2016},
- {id:'BYttpBqarXE',c:'s',t:'Tornado of Souls',dur:'4:42',y:2016}
+ {id:'iqcOpeBk90Y',c:'p',t:'Heaven',dur:'5:33',img:Y('iqcOpeBk90Y')+'maxresdefault.jpg',g:[0,0,12]},
+ {id:'UCl38TlvJSQ',c:'p',t:'Swansong',dur:'3:22',img:Y('UCl38TlvJSQ')+'sddefault.jpg',g:[12,0,12]},
+ {id:'qvrPQ5kA1xg',c:'s',t:'Never Look Back',dur:'1:13',img:L+'never-look-back.jpg',g:[0,0,9]},
+ {id:'kcTWC-EB718',c:'s',t:'Jam of the Month, June ’22',dur:'0:37',img:L+'jam-june-22.jpg',g:[9,0,9]},
+ {id:'X7uGXtS7E-U',c:'s',t:'Closer',dur:'1:33',img:L+'closer.jpg',g:[0,9,9]},
+ {id:'2wQDQ66Od1s',c:'s',t:'Winner Takes All',dur:'1:10',img:L+'winner-takes-all.jpg',g:[9,9,9]},
+ {id:'tvlC4g32x1g',c:'s',t:'Folky Claus',dur:'1:04',img:L+'folky-claus.jpg',g:[18,0,6]},
+ {id:'3RZzKgJLq4w',c:'s',t:'Solo on a PRS McCarty 594',dur:'0:51',img:L+'prs-mccarty.jpg',g:[18,6,6]},
+ {id:'YnryVz_YFDk',c:'s',t:'Shredemption',dur:'0:34',img:L+'shredemption.jpg',g:[18,12,6]}
 ];
-const CATS=[['all','All'],['p','Pieces'],['s','Solos'],['t','Tone lab']];
+const SECT=[['p','Juilliard compositions'],['s','Guitar solos']];
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const grid=document.getElementById('grid'),nowEl=document.getElementById('now');
-const tileHTML=v=>`<img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><div class="ph">${esc(v.t)}</div><div class="lab"><span class="chip"><span class="pl"><svg viewBox="0 0 7 8"><path d="M0 0l7 4-7 4z"/></svg></span><span class="nm">${esc(v.t)}</span><span class="du">${v.dur}</span></span></div>`;
-grid.innerHTML=V.map((v,i)=>`<div class="t ${v.z||''}" data-i="${i}" data-c="${v.c}" role="button" tabindex="0" aria-label="Play ${esc(v.t)}, ${v.dur}">${tileHTML(v)}</div>`).join('');
-const tiles=[...grid.children];
+const grid=document.getElementById('grid');
+const tileHTML=v=>`<img src="${v.img}" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><div class="ph">${esc(v.t)}</div><div class="lab"><span class="chip"><span class="pl"><svg viewBox="0 0 7 8"><path d="M0 0l7 4-7 4z"/></svg></span><span class="nm">${esc(v.t)}</span><span class="du">${v.dur}</span></span></div>`;
+grid.innerHTML=SECT.map(([k,l])=>`<section class="sec"><div class="sh"><h2>${l}</h2></div><div class="grid g">${V.map((v,i)=>v.c!==k?'':`<div class="t${v.g[2]>=9?' big':''}" style="--gc:${v.g[0]+1} / span ${v.g[2]};--gr:${v.g[1]+1} / span ${v.g[2]}" data-i="${i}" data-c="${v.c}" role="button" tabindex="0" aria-label="Play ${esc(v.t)}, ${v.dur}">${tileHTML(v)}</div>`).join('')}</div></section>`).join('');
+const tiles=[...grid.querySelectorAll('.t')];
 
 /* row height keeps every tile 16:9 at any width */
-function rows(){const cols=getComputedStyle(grid).gridTemplateColumns.split(' ').length,g=parseFloat(getComputedStyle(grid).columnGap)||14;grid.style.setProperty('--rh',((grid.clientWidth-g*(cols-1))/cols*9/16).toFixed(1)+'px')}
-const rg=new ResizeObserver(rows);rg.observe(grid);
+const gs=[...grid.querySelectorAll('.g')];
+function rows(){gs.forEach(el=>{const g=parseFloat(getComputedStyle(el).columnGap)||14,cw=(el.clientWidth-g*23)/24;el.style.setProperty('--rh',(cw*9/16-g*.39).toFixed(2)+'px')})}
+const rg=new ResizeObserver(rows);gs.forEach(el=>rg.observe(el));
 
-/* filters */
-const fl=document.getElementById('filters');
-const DOT={p:'var(--lilac)',s:'var(--peach)',t:'var(--mint)'};
-fl.innerHTML=CATS.map(([k,l])=>`<button data-k="${k}" aria-pressed="${k==='all'}">${DOT[k]?`<i style="background:${DOT[k]}"></i>`:''}${l}<sup>${k==='all'?V.length:V.filter(v=>v.c===k).length}</sup></button>`).join('');
-fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
- [...fl.children].forEach(x=>x.setAttribute('aria-pressed',x===b));
- tiles.forEach(t=>t.hidden=k!=='all'&&t.dataset.c!==k);grid.classList.toggle('flat',k!=='all')});
 
-/* one player at a time, via the YouTube IFrame API */
-let cur=null,player=null,ytReady=false,pending=null;
-window.onYouTubeIframeAPIReady=()=>{ytReady=true;if(pending!==null){const p=pending;pending=null;play(p)}};
-const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{ytReady=false;s.failed=true};document.head.append(s);
-function stop(){if(cur===null)return;try{player&&player.destroy()}catch(e){}player=null;const t=tiles[cur];t.classList.remove('on');t.innerHTML=tileHTML(V[cur]);cur=null;ringing=false;nowEl.textContent='Nothing playing'}
-function play(i){if(cur===i)return;stop();const v=V[i],t=tiles[i];cur=i;t.classList.add('on');
- nowEl.innerHTML='';const b=document.createElement('b');b.textContent='Now playing';nowEl.append(b,' · '+v.t+' · '+v.dur);
- if(!ytReady){if(s.failed){t.insertAdjacentHTML('beforeend','<div class="msg">This preview can’t load YouTube. On the live site the video plays right here.</div>');return}pending=i;return}
- const host=document.createElement('div');host.className='pv';const el=document.createElement('div');host.append(el);t.append(host);
- player=new YT.Player(el,{videoId:v.id,playerVars:{autoplay:1,rel:0,playsinline:1,modestbranding:1},
-  events:{onReady:e=>e.target.playVideo(),onStateChange:e=>{ringing=e.data===1;if(e.data===0)stop()}}});
- if(innerWidth<600)t.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})}
-grid.addEventListener('click',e=>{const t=e.target.closest('.t');if(t&&!t.classList.contains('on'))play(+t.dataset.i)});
-grid.addEventListener('keydown',e=>{const t=e.target.closest('.t');if(t&&(e.key==='Enter'||e.key===' ')&&!t.classList.contains('on')){e.preventDefault();play(+t.dataset.i)}});
+/* one player at a time, in its tile; the bar under the strings shows what plays and sets the volume */
+const solos=V.map((v,i)=>v.c==='s'?i:-1).filter(i=>i>=0);
+const music=SiteMusic({list:V,bar:document.getElementById('np'),start:solos[0],cycle:solos,cycleIdle:true,loop:true,
+ hint:'Pluck a string to play',
+ host:i=>{const t=tiles[i];t.classList.add('on');const h=document.createElement('div');h.className='pv';t.append(h);if(innerWidth<600)t.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});return h},
+ release:i=>{const t=tiles[i];t.classList.remove('on');t.innerHTML=tileHTML(V[i])},
+ onState:p=>{ringing=p},
+ onShow:i=>tiles.forEach((t,k)=>t.classList.toggle('next',k===i))});
+grid.addEventListener('click',e=>{const t=e.target.closest('.t');if(t&&!t.classList.contains('on'))music.play(+t.dataset.i)});
+grid.addEventListener('keydown',e=>{const t=e.target.closest('.t');if(t&&(e.key==='Enter'||e.key===' ')&&!t.classList.contains('on')){e.preventDefault();music.play(+t.dataset.i)}});
 
 /* strings: pluck with the cursor; they ring softly while a video plays */
 const box=document.getElementById('strings'),cv=document.getElementById('cv'),cx=cv.getContext('2d');
-const N=6,S=Array.from({length:N},(_,i)=>({a:0,ph:0,x:.5,w:.5+i*.2}));let W=0,H=0,last=null,ink='#1a1a1a',acc='#2337ff',ringing=false;
+let ringing=false;const N=6,S=Array.from({length:N},(_,i)=>({a:0,ph:0,x:.5,w:.5+i*.2}));let W=0,H=0,last=null,ink='#1a1a1a',acc='#2337ff';
 const PAL=['#c8b4ff','#8fcbff','#7fe0bd','#ffe17a','#ffb894','#4f6bff'];
 function colours(){ink=getComputedStyle(document.body).color;acc=getComputedStyle(document.getElementById('accref')).color}
 function size(){const d=Math.min(devicePixelRatio||1,2);W=box.clientWidth;H=box.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);colours()}
@@ -179,6 +221,7 @@ function draw(t){cx.clearRect(0,0,W,H);
 box.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect(),p={x:e.clientX-r.left,y:e.clientY-r.top};
  if(last)S.forEach((s,i)=>{const y=yOf(i);if((last.y-y)*(p.y-y)<=0){s.a=Math.min(5,2+Math.abs(p.y-last.y)*.3);s.x=Math.max(.1,Math.min(.9,p.x/W));s.ph=Math.random()*6}});last=p});
 box.addEventListener('pointerleave',()=>last=null);
+box.addEventListener('click',e=>{const r=box.getBoundingClientRect();S.forEach((s,i)=>{s.a=3.5;s.x=Math.max(.1,Math.min(.9,(e.clientX-r.left)/W))});if(music.playing===null)music.play()});
 setTimeout(()=>S.forEach((s,i)=>setTimeout(()=>{s.a=3;s.x=.25+i*.1},i*110)),500);
 requestAnimationFrame(draw);
 

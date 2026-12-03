@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Fretlands case study</title>
-<meta name="description" content="Fretlands: a multi-platform guitar practice app built by a team of AI agents that Sidharth runs like a product team. How it is built, who checks the work, and what it shipped in 46 days.">
+<title>Fretlands</title>
+<meta name="description" content="Fretlands, a guitar practice app built by a team of AI agents directed by Sidharth Subramanian.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,728 +13,875 @@
 </head>
 <body>
 <div class="wrap">
-<nav class="top" aria-label="Main"><a class="me" href="./">Sidharth Subramanian</a><div class="menu"><a href="how-i-build.html" aria-label="How I build"><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1"><rect x="1.5" y="6.5" width="4" height="5" rx="1"/><rect x="7" y="6.5" width="4" height="5" rx="1"/><rect x="12.5" y="6.5" width="4" height="5" rx="1"/><path d="M5.5 9H7M11 9h1.5" stroke="var(--acc)"/></svg></span><span class="t">How I build</span></a><a href="dashboard.html" aria-label="Dashboard"><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1"><path d="M2.5 15.5h13"/><rect x="3.5" y="9" width="2.6" height="6" rx=".6"/><rect x="7.7" y="5.5" width="2.6" height="9.5" rx=".6" fill="var(--acc)" stroke="none"/><rect x="11.9" y="3" width="2.6" height="12" rx=".6"/></svg></span><span class="t">Dashboard</span></a><a href="fretlands.html" aria-label="Fretlands" aria-current=page><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 5h14M2 9h14M2 13h14M7 3v12M12 3v12"/><circle cx="9.5" cy="9" r="1.7" fill="var(--acc)" stroke="none"/></svg></span><span class="t">Fretlands</span></a><a href="listen/" aria-label="Music"><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 9c2-5 3 5 5 0s3-5 5 0 3 5 6 0"/><circle cx="11" cy="9" r="1.3" fill="var(--acc)" stroke="none"/></svg></span><span class="t">Music</span></a><a href="about.html" aria-label="About"><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M9 2.5c3.6 0 6 1.6 6 4.4 0 3.4-3.4 7.6-6 8.6-2.6-1-6-5.2-6-8.6 0-2.8 2.4-4.4 6-4.4z"/><circle cx="9" cy="7.5" r="1.3" fill="var(--acc)" stroke="none"/></svg></span><span class="t">About</span></a></div></nav>
-<header class="hero">
-  <p class="lbl">Case study</p>
-  <h1 data-drift="-0.04">Fretlands: a guitar practice app, built by a team of AI agents that I run like a product team.</h1>
-  <p class="lede">I didn't write the code. I wrote the briefs, set the rules, judged every build, and designed the system that checks the agents' work. In 46 days that system shipped 951 changes, 43 tools and 81 practice exercises, with 4,934 fast tests passing on a build server no agent controls.</p>
-  <div class="strings short" id="strings" data-drift="0.06" aria-label="Six guitar strings"><canvas></canvas></div>
-  <div class="cap"><span>18 October to 3 December 2026</span><span id="strnote">E A D G B E</span></div>
+<header class="bar"><nav class="icons l" aria-label="Main"><a class="ico" href="./#work" aria-label="Work" title="Work"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><em>Work</em></a><a class="ico" href="about.html" aria-label="About" title="About"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg><em>About</em></a></nav><div class="who"><a class="name" href="./">Sidharth Subramanian</a></div><nav class="icons r" aria-label="Elsewhere"><a class="ico" href="listen/" aria-label="Music" title="Music"><svg viewBox="0 0 24 24"><path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><em>Music</em></a><a class="ico" href="https://open.spotify.com/artist/7jlBKhXTypmTMFX7qmgPsJ" aria-label="Spotify" title="Spotify"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M7.6 9.6c3-.9 6.3-.6 8.9.9M8.2 12.5c2.4-.7 5-.4 7.1.8M8.8 15.2c1.9-.5 3.8-.3 5.4.6"/></svg><em>Spotify</em></a><a class="ico" href="https://linkedin.com/in/sid-sub" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.6v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1.9 2.1 2.6V16"/></svg><em>LinkedIn</em></a><a class="ico" href="mailto:sidharth.subramanian@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg><em>Email</em></a></nav></header><a class="back" href="./" onclick="try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){history.back();return false}}catch(e){}"><span aria-hidden="true">←</span> Back</a>
+<header class="phead">
+  <h1 class="title">Fretlands</h1>
+  <p class="sub">A guitar practice app, built by a team of AI agents I direct.</p>
+  <dl class="facts">
+    <div><dt>Role</dt><dd>Ideation, strategy, decisions, review</dd></div>
+    <div><dt>Team</dt><dd>AI agents in roles</dd></div>
+    <div><dt>For</dt><dd>Intermediate to advanced guitarists</dd></div>
+    <div><dt>Period</dt><dd>18 Oct – 3 Dec 2026</dd></div>
+    <div><dt>Status</dt><dd>In private testing</dd></div>
+  </dl>
 </header>
 
-<section id="story" style="padding-top:8vh">
-  <div class="duo">
-    <ul class="four">
-      <li>Thirteen years in product, and eight before that as a software tester. I play guitar seriously.</li>
-      <li>Fretlands is the app I wanted for my own practice, for players stuck between knowing shapes and really playing.</li>
-      <li>A team of AI agents writes it. I run them the way I'd run a product team: intent, standards, acceptance.</li>
-      <li>The interesting part is the system around the agents: who checks the work, and how that moved from "I try it" to "a machine that can't be skipped".</li>
-    </ul>
-    <ul class="figs">
-      <li><b>951</b><span>changes on the main line in 46 days</span></li>
-      <li><b>4,934</b><span>fast tests, all passing on an independent build server</span></li>
-      <li><b>43 · 81</b><span>tools and practice exercises, on 17 screens</span></li>
-      <li><b>0</b><span>public users yet: I'm the only player</span></li>
-    </ul>
+<figure class="hero-img"><img src="assets/shots/scales.jpg" alt="Learn the changes: the 16 bars of Blue Bossa, the scale for the current chord on the neck, and the band controls" width="1600" height="1000"></figure>
+
+<section class="statement">
+  <p class="lbl">About</p>
+  <div>
+    <p>Fretlands is the place a serious guitarist practises every day. Seven skills, from ear training to playing over chord changes, each worked three ways: see it, hear it, play it.</p>
+    <p>I wrote no code. I wrote the briefs, set the rules and judged every build. Agents wrote the specs, built in parallel and tested each other's work. Since 2 December, nothing reaches the main line unless CI passes it.</p>
   </div>
 </section>
 
-<nav class="toc" aria-label="On this page"><ol>
-  <li><a href="#levels">1 · Who checks</a></li>
-  <li><a href="#loop">2 · The loop</a></li>
-  <li><a href="#pm">3 · PM skills</a></li>
-  <li><a href="#team">4 · The team</a></li>
-  <li><a href="#structure">5 · Structure</a></li>
-  <li><a href="#numbers">6 · Numbers</a></li>
-  <li><a href="#product">7 · Product</a></li>
-  <li><a href="#timeline">8 · Timeline</a></li>
-  <li><a href="#next">9 · Next</a></li>
-</ol></nav>
-
-<!-- 1. WHO CHECKS -->
-<section id="levels">
-  <p class="lbl">1 · Who checks the work</p>
-  <div class="duo">
-    <div>
-      <h2>At each level of building with AI, what changes is who checks the work.</h2>
-      <p class="mute">My own five levels run from "you, by trying it" to "real use, with you auditing samples". The step from 3 to 4 matters most to a company: the checks stop being instructions an agent can skip and become structure a machine enforces.</p>
-      <blockquote>An instruction is a request, and structure is a guarantee.</blockquote>
-      <p><b>Where Fretlands stands on 3 December:</b> level 3 in full. The core of level 4 has been live since that morning: an independent build server as the gate, a protected main line, release tags and a ledger. Two level 4 pieces remain. Level 5 hasn't started, because it needs real players.</p>
-      <p class="small mute">Also on 3 December, a kit of five tester personas was added, so testing can look at the app through several customers' eyes. Personas are a stand-in, not a substitute: real user research comes next. <a href="how-i-build.html#levels">More on the levels →</a></p>
-    </div>
-    <figure class="flfig"><svg id="svg-fretlands-five-levels" class="flsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 864" width="100%" role="img" aria-labelledby="svg-fretlands-five-levels-t svg-fretlands-five-levels-d" style="max-width:720px;height:auto" xmlns:c2pa="http://c2pa.org/manifest">
-<title id="svg-fretlands-five-levels-t">Five levels of building with AI</title>
-<desc id="svg-fretlands-five-levels-d">A five-step staircase from vibe coding to closed loop. What changes at each level is who checks the work. Fretlands has levels 1 to 3 in full and the core of level 4 since 3 December 2026. Level 5 has not started.</desc>
-<defs><style>#svg-fretlands-five-levels .bg{fill:var(--fl-bg,#faf8f3)}
-#svg-fretlands-five-levels .panel{fill:var(--fl-panel,#ffffff);stroke:var(--fl-line,#d6cfbf);stroke-width:1.5}
-#svg-fretlands-five-levels .soft{fill:var(--fl-bg,#faf8f3);stroke:var(--fl-line,#d6cfbf);stroke-width:1.5}
-#svg-fretlands-five-levels .dash{fill:none;stroke:var(--fl-muted,#6b675f);stroke-width:1.5;stroke-dasharray:6 6}
-#svg-fretlands-five-levels .hot{fill:var(--fl-accent,#e2b33c);stroke:var(--fl-ink,#1c1b19);stroke-width:1.5}
-#svg-fretlands-five-levels .dark{fill:var(--fl-ink,#1c1b19)}
-#svg-fretlands-five-levels .ink{fill:var(--fl-ink,#1c1b19)}
-#svg-fretlands-five-levels .muted{fill:var(--fl-muted,#6b675f)}
-#svg-fretlands-five-levels .onhot{fill:#1c1b19}
-#svg-fretlands-five-levels .ondark{fill:var(--fl-bg,#faf8f3)}
-#svg-fretlands-five-levels .line{stroke:var(--fl-ink,#1c1b19);stroke-width:2;fill:none}
-#svg-fretlands-five-levels .thin{stroke:var(--fl-line,#d6cfbf);stroke-width:1.5;fill:none}
-#svg-fretlands-five-levels .acc{stroke:var(--fl-accent,#e2b33c);stroke-width:4;fill:none}
-#svg-fretlands-five-levels .accfill{fill:var(--fl-accent,#e2b33c)}
-#svg-fretlands-five-levels text{font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
-#svg-fretlands-five-levels .h{font-size:30px;font-weight:700}
-#svg-fretlands-five-levels .t{font-size:23px;font-weight:650}
-#svg-fretlands-five-levels .s{font-size:19px}
-#svg-fretlands-five-levels .k{font-size:15px;font-weight:700;letter-spacing:1.2px}
-#svg-fretlands-five-levels .n{font-size:22px;font-weight:700}</style><marker id="svg-fretlands-five-levels-ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--fl-ink,#1c1b19)"/></marker></defs>
-<rect class="bg" x="0" y="0" width="720" height="864" rx="18"/>
-<text class="h ink" x="36" y="58" text-anchor="start">Who checks the work?</text>
-<text class="s muted" x="36" y="90" text-anchor="start">Five levels of building with AI</text>
-<rect class="dash" x="172" y="124" width="512" height="118" rx="12"/>
-<circle cx="216" cy="183.0" r="24" class="dash"/>
-<text class="n ink" x="216" y="191.0" text-anchor="middle">5</text>
-<text class="t ink" x="256" y="164" text-anchor="start">Closed loop</text>
-<text class="s muted" x="256" y="192" text-anchor="start">Real use. You audit samples.</text>
-<rect class="soft" x="256" y="204" width="142" height="28" rx="14.0"/>
-<text class="k ink" x="327.0" y="223.5" text-anchor="middle">NOT STARTED</text>
-<rect class="hot" x="138" y="258" width="546" height="118" rx="12"/>
-<circle cx="182" cy="317.0" r="24" class="dark"/>
-<text class="n ondark" x="182" y="325.0" text-anchor="middle">4</text>
-<text class="t onhot" x="222" y="298" text-anchor="start">Engineered system</text>
-<text class="s onhot" x="222" y="326" text-anchor="start">A machine that cannot be skipped.</text>
-<rect class="dark" x="222" y="338" width="259" height="28" rx="14.0"/>
-<text class="k ondark" x="351.5" y="357.5" text-anchor="middle">CORE LIVE · 3 DEC 2026</text>
-<rect class="panel" x="104" y="392" width="580" height="118" rx="12"/>
-<circle cx="148" cy="451.0" r="24" class="dark"/>
-<text class="n ondark" x="148" y="459.0" text-anchor="middle">3</text>
-<text class="t ink" x="188" y="432" text-anchor="start">Orchestrated team</text>
-<text class="s muted" x="188" y="460" text-anchor="start">Another agent that did not build it.</text>
-<rect class="dark" x="188" y="472" width="100" height="28" rx="14.0"/>
-<text class="k ondark" x="238.0" y="491.5" text-anchor="middle">IN FULL</text>
-<rect class="panel" x="70" y="526" width="614" height="118" rx="12"/>
-<circle cx="114" cy="585.0" r="24" class="dark"/>
-<text class="n ondark" x="114" y="593.0" text-anchor="middle">2</text>
-<text class="t ink" x="154" y="566" text-anchor="start">Spec-driven</text>
-<text class="s muted" x="154" y="594" text-anchor="start">You, against pass or fail rows.</text>
-<rect class="dark" x="154" y="606" width="100" height="28" rx="14.0"/>
-<text class="k ondark" x="204.0" y="625.5" text-anchor="middle">IN FULL</text>
-<rect class="panel" x="36" y="660" width="648" height="118" rx="12"/>
-<circle cx="80" cy="719.0" r="24" class="dark"/>
-<text class="n ondark" x="80" y="727.0" text-anchor="middle">1</text>
-<text class="t ink" x="120" y="700" text-anchor="start">Vibe coding</text>
-<text class="s muted" x="120" y="728" text-anchor="start">You, by trying it.</text>
-<rect class="dark" x="120" y="740" width="89" height="28" rx="14.0"/>
-<text class="k ondark" x="164.5" y="759.5" text-anchor="middle">PASSED</text>
-<path class="acc" d="M20 258 L20 510"/>
-<rect class="accfill" x="36" y="796" width="6" height="34" rx="3"/>
-<text class="s ink" x="54" y="812" text-anchor="start">Fretlands today: level 3 in full, the core of level 4 in place.</text>
-<text class="s muted" x="54" y="837" text-anchor="start">"An instruction is a request, and structure is a guarantee."</text>
-<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTphN2Q2ZmM3ZC02N2E0LTQyNjQtOWQ1MS00ZDUxODc4NTA1YjkAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaOh9oI7Pjdwo6690+2ruj28AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo4NGY5YzVkOC1jZGFlLTQ3OWUtYjBlZi1jYWU5MGZkNTRiYTZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNof3pop2OujkGvNimE+Yq1nAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggQ+S2QRlPXrUifRIV/7jzObYyR0fKjYmKMIuGJ3DrZk+kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaMWwtVw7r+jE4U3uaShep58AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIISnvk9n78zIyj7Zl4PEJqNoek4Sn1KS7HbSSJi3T2rkZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GRNiZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmE3ZDZmYzdkLTY3YTQtNDI2NC05ZDUxLTRkNTE4Nzg1MDViOS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmQ1YjczNWY4LTNkODktNGVlZi04NGIxLTVhMTM0ZGY3ZDAzNHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBD5LZBGU9etSJ9EhX/uPM5tjJHR8qNiYowi4YncOtmT6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg6ZaDWwn82xbwe2B6wq9sUKdBip9vTeFo9sisetyR+EaiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg5npHAVnWLByjxksPwrbxRmnd6utWTzXEiIN2MEIKgPp0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQED3R/qkiHTFICtYqih0Q9RoslxvGdrncoBmf8ZFdYHW4QmnSxn1wya3OD9/qdLvx697S9SfEqqn/YRmJSoe2g8=</c2pa:manifest></metadata></svg><figcaption>Five levels of building with AI. What changes is who checks the work.</figcaption></figure>
-  </div>
+<section>
+  <p class="lbl">One codebase, every platform</p>
+  <ul class="platforms"><li class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/></svg><b>Web</b><span><i class="st-dot"></i>Working, private</span></li><li class="mid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8v16.4L20 12z"/><path d="M6 3.8l9.3 10.6M6 20.2l9.3-10.6"/></svg><b>Google Play</b><span><i class="st-dot"></i>Android app built, not listed yet</span></li><li class="mid"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><path d="M9.6 16.6l4.6-9.4M14.6 16.6L10 7.2M7.4 13.6h9.2"/></svg><b>App Store</b><span><i class="st-dot"></i>iPhone and iPad app built, not listed yet</span></li><li class="no"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M16.4 12.6c0-2.2 1.8-3.2 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.8-.8-1.5 0-2.8.9-3.6 2.2-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.2s1.5-.7 2.8-.7 1.7.7 2.8.7c1.2 0 1.9-1.1 2.6-2.1.8-1.2 1.2-2.4 1.2-2.4s-2.2-.9-2.2-3.5zM14.2 6.1c.6-.7 1-1.7.9-2.6-.9 0-1.9.6-2.5 1.3-.6.6-1 1.6-.9 2.5.9.1 1.9-.5 2.5-1.2z"/></svg><b>Mac and PC</b><span><i class="st-dot"></i>Planned</span></li></ul>
 </section>
 
-<!-- 2. THE LOOP -->
-<section id="loop">
-  <p class="lbl">2 · The loop</p>
-  <div class="duo">
-    <figure class="flfig"><svg id="svg-fretlands-build-loop" class="flsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1378" width="100%" role="img" aria-labelledby="svg-fretlands-build-loop-t svg-fretlands-build-loop-d" style="max-width:720px;height:auto" xmlns:c2pa="http://c2pa.org/manifest">
-<title id="svg-fretlands-build-loop-t">The loop every Fretlands change goes through</title>
-<desc id="svg-fretlands-build-loop-d">A flow of eleven steps: brief, spec, design council, parallel builders, integrator, independent tester, fix pass and re-test, pull request, the gate, tag and ledger row, publish and use. Feedback from use becomes the next brief. Sid owns the first and last steps, agents the middle, and a build server the gate and the record.</desc>
-<defs><style>#svg-fretlands-build-loop .bg{fill:var(--fl-bg,#faf8f3)}
-#svg-fretlands-build-loop .panel{fill:var(--fl-panel,#ffffff);stroke:var(--fl-line,#d6cfbf);stroke-width:1.5}
-#svg-fretlands-build-loop .soft{fill:var(--fl-bg,#faf8f3);stroke:var(--fl-line,#d6cfbf);stroke-width:1.5}
-#svg-fretlands-build-loop .dash{fill:none;stroke:var(--fl-muted,#6b675f);stroke-width:1.5;stroke-dasharray:6 6}
-#svg-fretlands-build-loop .hot{fill:var(--fl-accent,#e2b33c);stroke:var(--fl-ink,#1c1b19);stroke-width:1.5}
-#svg-fretlands-build-loop .dark{fill:var(--fl-ink,#1c1b19)}
-#svg-fretlands-build-loop .ink{fill:var(--fl-ink,#1c1b19)}
-#svg-fretlands-build-loop .muted{fill:var(--fl-muted,#6b675f)}
-#svg-fretlands-build-loop .onhot{fill:#1c1b19}
-#svg-fretlands-build-loop .ondark{fill:var(--fl-bg,#faf8f3)}
-#svg-fretlands-build-loop .line{stroke:var(--fl-ink,#1c1b19);stroke-width:2;fill:none}
-#svg-fretlands-build-loop .thin{stroke:var(--fl-line,#d6cfbf);stroke-width:1.5;fill:none}
-#svg-fretlands-build-loop .acc{stroke:var(--fl-accent,#e2b33c);stroke-width:4;fill:none}
-#svg-fretlands-build-loop .accfill{fill:var(--fl-accent,#e2b33c)}
-#svg-fretlands-build-loop text{font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
-#svg-fretlands-build-loop .h{font-size:30px;font-weight:700}
-#svg-fretlands-build-loop .t{font-size:23px;font-weight:650}
-#svg-fretlands-build-loop .s{font-size:19px}
-#svg-fretlands-build-loop .k{font-size:15px;font-weight:700;letter-spacing:1.2px}
-#svg-fretlands-build-loop .n{font-size:22px;font-weight:700}</style><marker id="svg-fretlands-build-loop-ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--fl-ink,#1c1b19)"/></marker></defs>
-<rect class="bg" x="0" y="0" width="720" height="1378" rx="18"/>
-<text class="h ink" x="36" y="58" text-anchor="start">The loop every change goes through</text>
-<text class="s muted" x="36" y="90" text-anchor="start">A person decides. Agents build. A machine checks.</text>
-<rect class="panel" x="84" y="118" width="600" height="84" rx="12"/>
-<text class="t ink" x="106" y="154" text-anchor="start">1. Brief</text>
-<text class="s muted" x="106" y="181" text-anchor="start">What Sid wants, by voice or by hand.</text>
-<rect class="dark" x="611" y="132" width="57" height="28" rx="14.0"/>
-<text class="k ondark" x="639.5" y="151.5" text-anchor="middle">SID</text>
-<path class="line" d="M384.0 205 L384.0 228" marker-end="url(#svg-fretlands-build-loop-ah)"/>
-<rect class="panel" x="84" y="232" width="600" height="84" rx="12"/>
-<text class="t ink" x="106" y="268" text-anchor="start">2. Spec</text>
-<text class="s muted" x="106" y="295" text-anchor="start">Pass or fail rows, before any code.</text>
-<rect class="soft" x="589" y="246" width="79" height="28" rx="14.0"/>
-<text class="k ink" x="628.5" y="265.5" text-anchor="middle">AGENT</text>
-<path class="line" d="M384.0 319 L384.0 342" marker-end="url(#svg-fretlands-build-loop-ah)"/>
-<rect class="panel" x="84" y="346" width="600" height="84" rx="12"/>
-<text class="t ink" x="106" y="382" text-anchor="start">3. Design council</text>
-<text class="s muted" x="106" y="409" text-anchor="start">Four seats argue big design changes.</text>
-<rect class="soft" x="579" y="360" width="89" height="28" rx="14.0"/>
-<text class="k ink" x="623.5" y="379.5" text-anchor="middle">AGENTS</text>
-<path class="line" d="M384.0 433 L384.0 456" marker-end="url(#svg-fretlands-build-loop-ah)"/>
-<rect class="panel" x="84" y="460" width="600" height="84" rx="12"/>
-<text class="t ink" x="106" y="496" text-anchor="start">4. Parallel builders</text>
-<text class="s muted" x="106" y="523" text-anchor="start">Each on its own branch. Up to eight.</text>
-<rect class="soft" x="579" y="474" width="89" height="28" rx="14.0"/>
-<text class="k ink" x="623.5" y="493.5" text-anchor="middle">AGENTS</text>
-<path class="line" d="M384.0 547 L384.0 570" marker-end="url(#svg-fretlands-build-loop-ah)"/>
-<rect class="panel" x="84" y="574" width="600" height="84" rx="12"/>
-<text class="t ink" x="106" y="610" text-anchor="start">5. Integrator</text>
-<text class="s muted" x="106" y="637" text-anchor="start">Joins the branches, runs every test.</text>
-<rect class="soft" x="589" y="588" width="79" height="28" rx="14.0"/>
-<text class="k ink" x="628.5" y="607.5" text-anchor="middle">AGENT</text>
-<path class="line" d="M384.0 661 L384.0 684" marker-end="url(#svg-fretlands-build-loop-ah)"/>
-<rect class="panel" x="84" y="688" width="600" height="84" rx="12"/>
-<text class="t ink" x="106" y="724" text-anchor="start">6. Independent tester</text>
-<text class="s muted" x="106" y="751" text-anchor="start">Sees the spec and the app. Nothing else.</text>
-<rect class="soft" x="589" y="702" width="79" height="28" rx="14.0"/>
-<text class="k ink" x="628.5" y="721.5" text-anchor="middle">AGENT</text>
-<path class="line" d="M384.0 775 L384.0 798" marker-end="url(#svg-fretlands-build-loop-ah)"/>
-<rect class="panel" x="84" y="802" width="600" height="84" rx="12"/>
-<text class="t ink" x="106" y="838" text-anchor="start">7. Fix pass and re-test</text>
-<text class="s muted" x="106" y="865" text-anchor="start">One ticket per change.</text>
-<rect class="soft" x="579" y="816" width="89" height="28" rx="14.0"/>
-<text class="k ink" x="623.5" y="835.5" text-anchor="middle">AGENTS</text>
-<path class="line" d="M384.0 889 L384.0 912" marker-end="url(#svg-fretlands-build-loop-ah)"/>
-<rect class="panel" x="84" y="916" width="600" height="84" rx="12"/>
-<text class="t ink" x="106" y="952" text-anchor="start">8. Pull request</text>
-<text class="s muted" x="106" y="979" text-anchor="start">The only way into the main line.</text>
-<rect class="soft" x="589" y="930" width="79" height="28" rx="14.0"/>
-<text class="k ink" x="628.5" y="949.5" text-anchor="middle">AGENT</text>
-<path class="line" d="M384.0 1003 L384.0 1026" marker-end="url(#svg-fretlands-build-loop-ah)"/>
-<rect class="hot" x="84" y="1030" width="600" height="84" rx="12"/>
-<text class="t onhot" x="106" y="1066" text-anchor="start">9. The gate</text>
-<text class="s onhot" x="106" y="1093" text-anchor="start">Two required checks. Cannot be skipped.</text>
-<rect class="dark" x="568" y="1044" width="100" height="28" rx="14.0"/>
-<text class="k ondark" x="618.0" y="1063.5" text-anchor="middle">MACHINE</text>
-<path class="line" d="M384.0 1117 L384.0 1140" marker-end="url(#svg-fretlands-build-loop-ah)"/>
-<rect class="hot" x="84" y="1144" width="600" height="84" rx="12"/>
-<text class="t onhot" x="106" y="1180" text-anchor="start">10. Tag and ledger row</text>
-<text class="s onhot" x="106" y="1207" text-anchor="start">What merged, test counts, minutes.</text>
-<rect class="dark" x="568" y="1158" width="100" height="28" rx="14.0"/>
-<text class="k ondark" x="618.0" y="1177.5" text-anchor="middle">MACHINE</text>
-<path class="line" d="M384.0 1231 L384.0 1254" marker-end="url(#svg-fretlands-build-loop-ah)"/>
-<rect class="panel" x="84" y="1258" width="600" height="84" rx="12"/>
-<text class="t ink" x="106" y="1294" text-anchor="start">11. Publish and use</text>
-<text class="s muted" x="106" y="1321" text-anchor="start">Sid practises with it and reacts.</text>
-<rect class="dark" x="611" y="1272" width="57" height="28" rx="14.0"/>
-<text class="k ondark" x="639.5" y="1291.5" text-anchor="middle">SID</text>
-<path class="line" d="M80 1300.0 L44 1300.0 L44 160.0 L78 160.0" marker-end="url(#svg-fretlands-build-loop-ah)"/>
-<text class="s muted" text-anchor="middle" transform="translate(30 730.0) rotate(-90)">feedback is the next brief</text>
-<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplY2VjNzI4ZS04ODY1LTQxZDAtYjVkMS1hODkxZTU5M2ExNDIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaJYfin9GKsaWy/Qee+WDcRIAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo5ZWU3MmEyZi00MDUzLTQyODMtOGJkNC05OTJhMDdhYWYwYzVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo1yjF+feUmDrQpapdN4jinwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggTk6sgvY0JmfEyzkmUcQRu5t8h9F5u7hZPWeCAZjLjgGkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaIvhe0trDNnusS8agO9v2sUAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYINGvCcB5mqROQxGiN7Ktdo75H07QalWSRbvyMkn9uNM4ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GR0ZZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmVjZWM3MjhlLTg4NjUtNDFkMC1iNWQxLWE4OTFlNTkzYTE0Mi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmZlNDdhNTc3LWE5OWEtNDlmNS1iOWFmLTUyYjZiZTAyNTA2ZnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBOTqyC9jQmZ8TLOSZRxBG7m3yH0Xm7uFk9Z4IBmMuOAaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggv02NdLIgNo7D284hl7NBAf1sOHFjp5ITt90133GDs0aiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggT3h6S0xnxSzd113xgGVT/MpknYH/tdG5A9lTogRoieh0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHLld2is38/wtYXPIwxZxNf7KC0wbkATV3DzeV+4Sr5zGIIZtYp7pCMEqZuCNqb4JR6Ppl9vo6d0+m0BH8D14Bk=</c2pa:manifest></metadata></svg><figcaption>The loop every change goes through.</figcaption></figure>
-    <div>
-      <h2>Every change goes through the same eleven steps. I own the first and the last.</h2>
-      <ol class="steps">
-        <li><b>Brief.</b> I say what I want, usually by voice or on handwritten pages (62 of them in November). I decide intent; I don't read code.</li>
-        <li><b>Spec.</b> A coordinating agent turns it into a written spec with acceptance rows that pass or fail, before any code. 343 spec, brief and design files were on record by 30 November.</li>
-        <li><b>Design review.</b> For big changes, a council of four agent "seats" argues the design on the record and a facilitator rules.</li>
-        <li><b>Parallel builders.</b> Up to eight on one version, each in its own copy of the code. 28 agents in one overnight run.</li>
-        <li><b>Integrator.</b> One agent joins the branches and runs the whole test suite.</li>
-        <li><b>Independent tester.</b> Sees only the spec and the built app, never the builders' notes. Files tickets by severity.</li>
-        <li><b>Fix pass,</b> then a re-test of the fixes.</li>
-        <li><b>Pull request.</b> Since 2 December, the only way into the main line.</li>
-        <li><b>The gate.</b> A build server, not the agents, runs two required checks.</li>
-        <li><b>Record.</b> Every green merge is tagged and gets one ledger row: what merged, test counts, minutes.</li>
-        <li><b>Publish, then use.</b> I use the build on my own devices. My feedback is the next brief.</li>
-      </ol>
-      <p class="small mute">Work runs while I sleep. "Learn the changes" was asked for at 3:36 AM on 28 November and was live at 6:50 AM: 3 hours 14 minutes from brief to a build I could practise with.</p>
-    </div>
-  </div>
+<section class="pair" aria-label="Screens">
+  <figure><img src="assets/shots/home.jpg" alt="Home screen" width="420" height="840"><figcaption>Home</figcaption></figure>
+  <figure><img src="assets/shots/practice.jpg" alt="Seven skills in three levels" width="420" height="840"><figcaption>Practice</figcaption></figure>
+  <figure><img src="assets/shots/memorize.jpg" alt="Memorize a scale" width="420" height="840"><figcaption>Memorize a scale</figcaption></figure>
+  <figure><img src="assets/shots/finder.jpg" alt="Finder, chord names and shapes" width="420" height="840"><figcaption>Finder</figcaption></figure>
 </section>
 
-<!-- 3. PM SKILLS -->
-<section id="pm">
-  <p class="lbl">3 · PM skills at work</p>
-  <h2>Every product skill I have, pointed at a team that happens to be agents.</h2>
-  <div class="scroll"><table class="stack">
-    <thead><tr><th>PM practice</th><th>How it shows up in Fretlands</th></tr></thead>
-    <tbody>
-      <tr><td data-l="Practice">Stories with acceptance criteria</td><td data-l="In Fretlands">Every story has Given/When/Then rows, a demo, inputs and outputs, a user journey and the devices it must work on</td></tr>
-      <tr><td data-l="Practice">Backlog and prioritisation</td><td data-l="In Fretlands">A written backlog: "80/20 core first, then the path to full coverage". Ideas become story drafts the day I have them</td></tr>
-      <tr><td data-l="Practice">Design reviews</td><td data-l="In Fretlands">The four-seat UX council, with rounds of rebuttal on the record</td></tr>
-      <tr><td data-l="Practice">QA discipline</td><td data-l="In Fretlands">My tester years: black-box testing with equivalence classes, decision tables and combination testing, beyond the story's own rows. One run filed 172 tickets (2 blockers, 36 major)</td></tr>
-      <tr><td data-l="Practice">Roadmap</td><td data-l="In Fretlands">Seven stages, from "solid ground" to a teacher marketplace, each with outcomes, cost and what must be true first</td></tr>
-      <tr><td data-l="Practice">Decision records</td><td data-l="In Fretlands">11 architecture decision records: one web codebase, phone wrappers, sign-in, sync, payments and more</td></tr>
-      <tr><td data-l="Practice">Metrics</td><td data-l="In Fretlands">A build scorecard for evals, unit economics and governance. Every number has a source, or the row says "not yet measured" with the steps to measure it</td></tr>
-      <tr><td data-l="Practice">Company documents</td><td data-l="In Fretlands">20 documents and 11 decision records, about 50,000 words: vision, target architecture, gap analysis, platforms, payments, legal, operations, risks</td></tr>
-      <tr><td data-l="Practice">Naming things for people</td><td data-l="In Fretlands">Every change has a name, not a number: "69 · Memorize a scale". The build server flags a pull request without one</td></tr>
-    </tbody>
-  </table></div>
-  <p class="small mute"><b>Black-box testing</b>: testing what a product does from the outside, without looking at how it's built. <b>Architecture decision record</b>: a short note of one technical decision, the options considered and why one won.</p>
-</section>
-
-<!-- 4. THE TEAM -->
-<section id="team">
-  <p class="lbl">4 · The team</p>
-  <div class="duo">
-    <div>
-      <h2>One person, agents in roles, and a build server none of them controls.</h2>
-      <div class="scroll"><table class="stack">
-        <thead><tr><th>Role</th><th>What it does</th><th>Model</th></tr></thead>
-        <tbody>
-          <tr><td data-l="Role">Me</td><td data-l="Does">Intent, standing rules, taste, acceptance, spend</td><td data-l="Model">Human</td></tr>
-          <tr><td data-l="Role">Coordinator</td><td data-l="Does">Spec, design, splits the work, merges, writes the hand-off</td><td data-l="Model">Fable</td></tr>
-          <tr><td data-l="Role">Builders</td><td data-l="Does">Build to the spec, in parallel</td><td data-l="Model">Opus for specified work, Fable for the hard parts</td></tr>
-          <tr><td data-l="Role">Integrator</td><td data-l="Does">Joins branches, runs every test</td><td data-l="Model">Opus or Fable</td></tr>
-          <tr><td data-l="Role">Independent tester</td><td data-l="Does">Tests the built app from the spec alone</td><td data-l="Model">Sonnet at first; Opus since 30 Nov</td></tr>
-          <tr><td data-l="Role">Fixers</td><td data-l="Does">One ticket per change</td><td data-l="Model">Opus</td></tr>
-          <tr><td data-l="Role">Build server</td><td data-l="Does">Runs the gate, tags, writes the ledger</td><td data-l="Model">No AI</td></tr>
-        </tbody>
-      </table></div>
-      <p class="small mute">Of 613 changes that name their model (3 to 29 November), 306 name Opus, 306 name Fable and 1 names Sonnet. My rule: the hardest work on the strongest model, balanced so neither allowance runs out. <b>Model routing</b>: sending each job to the model that fits its size and cost.</p>
-    </div>
-    <figure class="flfig"><svg id="svg-fretlands-agent-team" class="flsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1056" width="100%" role="img" aria-labelledby="svg-fretlands-agent-team-t svg-fretlands-agent-team-d" style="max-width:720px;height:auto" xmlns:c2pa="http://c2pa.org/manifest">
-<title id="svg-fretlands-agent-team-t">The Fretlands team</title>
-<desc id="svg-fretlands-agent-team-d">Sid at the top decides intent, rules, taste and acceptance. Below him a coordinator agent, parallel builder agents, an integrator, an independent tester and fixers. Standing apart is the build server, which runs the gate, tags and the ledger, and which no agent controls.</desc>
-<defs><style>#svg-fretlands-agent-team .bg{fill:var(--fl-bg,#faf8f3)}
-#svg-fretlands-agent-team .panel{fill:var(--fl-panel,#ffffff);stroke:var(--fl-line,#d6cfbf);stroke-width:1.5}
-#svg-fretlands-agent-team .soft{fill:var(--fl-bg,#faf8f3);stroke:var(--fl-line,#d6cfbf);stroke-width:1.5}
-#svg-fretlands-agent-team .dash{fill:none;stroke:var(--fl-muted,#6b675f);stroke-width:1.5;stroke-dasharray:6 6}
-#svg-fretlands-agent-team .hot{fill:var(--fl-accent,#e2b33c);stroke:var(--fl-ink,#1c1b19);stroke-width:1.5}
-#svg-fretlands-agent-team .dark{fill:var(--fl-ink,#1c1b19)}
-#svg-fretlands-agent-team .ink{fill:var(--fl-ink,#1c1b19)}
-#svg-fretlands-agent-team .muted{fill:var(--fl-muted,#6b675f)}
-#svg-fretlands-agent-team .onhot{fill:#1c1b19}
-#svg-fretlands-agent-team .ondark{fill:var(--fl-bg,#faf8f3)}
-#svg-fretlands-agent-team .line{stroke:var(--fl-ink,#1c1b19);stroke-width:2;fill:none}
-#svg-fretlands-agent-team .thin{stroke:var(--fl-line,#d6cfbf);stroke-width:1.5;fill:none}
-#svg-fretlands-agent-team .acc{stroke:var(--fl-accent,#e2b33c);stroke-width:4;fill:none}
-#svg-fretlands-agent-team .accfill{fill:var(--fl-accent,#e2b33c)}
-#svg-fretlands-agent-team text{font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
-#svg-fretlands-agent-team .h{font-size:30px;font-weight:700}
-#svg-fretlands-agent-team .t{font-size:23px;font-weight:650}
-#svg-fretlands-agent-team .s{font-size:19px}
-#svg-fretlands-agent-team .k{font-size:15px;font-weight:700;letter-spacing:1.2px}
-#svg-fretlands-agent-team .n{font-size:22px;font-weight:700}</style><marker id="svg-fretlands-agent-team-ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--fl-ink,#1c1b19)"/></marker></defs>
-<rect class="bg" x="0" y="0" width="720" height="1056" rx="18"/>
-<text class="h ink" x="36" y="58" text-anchor="start">One person, agents in roles, one machine</text>
-<text class="s muted" x="36" y="90" text-anchor="start">The team that builds Fretlands</text>
-<rect class="dark" x="36" y="118" width="648" height="96" rx="12"/>
-<text class="t ondark" x="60" y="158" text-anchor="start">Sid · product manager</text>
-<text class="s ondark" x="60" y="188" text-anchor="start">Intent, standing rules, taste, acceptance, spend. Reads no code.</text>
-<path class="line" d="M360.0 217 L360.0 240" marker-end="url(#svg-fretlands-agent-team-ah)"/>
-<rect class="panel" x="36" y="244" width="648" height="96" rx="12"/>
-<text class="t ink" x="60" y="284" text-anchor="start">Coordinator</text>
-<text class="s muted" x="60" y="314" text-anchor="start">Writes the spec, splits the work, merges, hands off.</text>
-<rect class="soft" x="586" y="258" width="79" height="28" rx="14.0"/>
-<text class="k ink" x="625.5" y="277.5" text-anchor="middle">AGENT</text>
-<path class="line" d="M360.0 343 L360.0 366" marker-end="url(#svg-fretlands-agent-team-ah)"/>
-<rect class="panel" x="36" y="370" width="648" height="150" rx="12"/>
-<text class="t ink" x="60" y="410" text-anchor="start">Builders, in parallel</text>
-<rect class="soft" x="576" y="384" width="89" height="28" rx="14.0"/>
-<text class="k ink" x="620.5" y="403.5" text-anchor="middle">AGENTS</text>
-<rect class="soft" x="60" y="432" width="132" height="62" rx="10"/>
-<text class="s ink" x="126.0" y="470" text-anchor="middle">Builder A</text>
-<rect class="soft" x="214" y="432" width="132" height="62" rx="10"/>
-<text class="s ink" x="280.0" y="470" text-anchor="middle">Builder B</text>
-<rect class="soft" x="368" y="432" width="132" height="62" rx="10"/>
-<text class="s ink" x="434.0" y="470" text-anchor="middle">Builder C</text>
-<rect class="dash" x="522" y="432" width="132" height="62" rx="10"/>
-<text class="s muted" x="588.0" y="470" text-anchor="middle">up to eight</text>
-<path class="line" d="M360.0 523 L360.0 546" marker-end="url(#svg-fretlands-agent-team-ah)"/>
-<rect class="panel" x="36" y="550" width="314.0" height="124" rx="12"/>
-<text class="t ink" x="60" y="590" text-anchor="start">Integrator</text>
-<text class="s muted" x="60" y="620" text-anchor="start">Joins the branches,</text>
-<text class="s muted" x="60" y="645" text-anchor="start">runs every test.</text>
-<rect class="panel" x="370.0" y="550" width="314.0" height="124" rx="12"/>
-<text class="t ink" x="394.0" y="590" text-anchor="start">Fixers</text>
-<text class="s muted" x="394.0" y="620" text-anchor="start">One ticket</text>
-<text class="s muted" x="394.0" y="645" text-anchor="start">per change.</text>
-<path class="line" d="M360.0 677 L360.0 700" marker-end="url(#svg-fretlands-agent-team-ah)"/>
-<rect class="panel" x="36" y="704" width="648" height="124" rx="12"/>
-<text class="t ink" x="60" y="744" text-anchor="start">Independent tester</text>
-<text class="s muted" x="60" y="774" text-anchor="start">Sees only the spec and the built app.</text>
-<text class="s muted" x="60" y="799" text-anchor="start">Never the builders’ notes.</text>
-<rect class="soft" x="586" y="718" width="79" height="28" rx="14.0"/>
-<text class="k ink" x="625.5" y="737.5" text-anchor="middle">AGENT</text>
-<path class="line" d="M360.0 831 L360.0 860" marker-end="url(#svg-fretlands-agent-team-ah)"/>
-<rect class="hot" x="36" y="864" width="648" height="132" rx="12"/>
-<text class="t onhot" x="60" y="904" text-anchor="start">Build server</text>
-<text class="s onhot" x="60" y="934" text-anchor="start">Runs the gate, tags each merge, writes the ledger.</text>
-<text class="s onhot" x="60" y="959" text-anchor="start">No AI. No agent can skip it or change its verdict.</text>
-<rect class="dark" x="562" y="878" width="100" height="28" rx="14.0"/>
-<text class="k ondark" x="612.0" y="897.5" text-anchor="middle">MACHINE</text>
-<text class="s muted" x="36" y="1032" text-anchor="start">Hard work goes to the strongest model; specified work to a faster one.</text>
-<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTowNThjOTU4Ni01NGVjLTRhOGItODk5ZC05YTk1ZmViMjg2ZGQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaH624CWir+6LbVcEP6Jp6DYAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo5ODI5ZmQ3MC1iYTI4LTRlMTAtYWE5MC0xODI3MWU2ZGU2MzZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNopcFWyVe0z7lptI/H3IP9aQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggA3q7EcEt29riCpOgC7/9w2m5+balbzdk3gc3azFryJSkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaNnMZDaY1nKbQywZdYKf/CIAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYII2C93FF6lTL4/yvS7x9IeQVuPkw2Yzs4ETFJV2j0niDZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GRaLZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjA1OGM5NTg2LTU0ZWMtNGE4Yi04OTlkLTlhOTVmZWIyODZkZC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjRhOThlNzU4LWU5MjctNGQ0MS05NzgyLWY2OGY1OGY1YjkxMXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCADersRwS3b2uIKk6ALv/3Dabn5tqVvN2TeBzdrMWvIlKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggCQb3Kmfi48adtXYLRqeWifjhrO4r/9XCfqzjCFfbzQGiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggM/bSE0Ne++dBT84+bsbYPsaidEqFS7E9cN+Szu2aFNp0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQOpVUbY+T1etVrZzf1AK7h3QCqvBnXkRBCesnonqxYl3Y1ZoGpBakvT8Cc88WDQt2pT8gDNVrgqaI/K0aEYb4Kg=</c2pa:manifest></metadata></svg><figcaption>The team: one person, agents in roles, and a build server that none of them controls.</figcaption></figure>
-  </div>
-</section>
-
-<!-- 5. STRUCTURE OVER INSTRUCTION -->
-<section id="structure">
-  <p class="lbl">5 · Structure over instruction</p>
-  <div class="duo">
-    <figure class="flfig"><svg id="svg-fretlands-gate-before-after" class="flsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1130" width="100%" role="img" aria-labelledby="svg-fretlands-gate-before-after-t svg-fretlands-gate-before-after-d" style="max-width:720px;height:auto" xmlns:c2pa="http://c2pa.org/manifest">
-<title id="svg-fretlands-gate-before-after-t">Before and after 2 December 2026</title>
-<desc id="svg-fretlands-gate-before-after-d">Two panels. Before: agents built a change, ran their own tests, wrote the result in a hand-off and pushed straight to the main line. After: every change arrives as a pull request, a build server runs two required checks, and only a green change merges; the server then tags it and writes a ledger row.</desc>
-<defs><style>#svg-fretlands-gate-before-after .bg{fill:var(--fl-bg,#faf8f3)}
-#svg-fretlands-gate-before-after .panel{fill:var(--fl-panel,#ffffff);stroke:var(--fl-line,#d6cfbf);stroke-width:1.5}
-#svg-fretlands-gate-before-after .soft{fill:var(--fl-bg,#faf8f3);stroke:var(--fl-line,#d6cfbf);stroke-width:1.5}
-#svg-fretlands-gate-before-after .dash{fill:none;stroke:var(--fl-muted,#6b675f);stroke-width:1.5;stroke-dasharray:6 6}
-#svg-fretlands-gate-before-after .hot{fill:var(--fl-accent,#e2b33c);stroke:var(--fl-ink,#1c1b19);stroke-width:1.5}
-#svg-fretlands-gate-before-after .dark{fill:var(--fl-ink,#1c1b19)}
-#svg-fretlands-gate-before-after .ink{fill:var(--fl-ink,#1c1b19)}
-#svg-fretlands-gate-before-after .muted{fill:var(--fl-muted,#6b675f)}
-#svg-fretlands-gate-before-after .onhot{fill:#1c1b19}
-#svg-fretlands-gate-before-after .ondark{fill:var(--fl-bg,#faf8f3)}
-#svg-fretlands-gate-before-after .line{stroke:var(--fl-ink,#1c1b19);stroke-width:2;fill:none}
-#svg-fretlands-gate-before-after .thin{stroke:var(--fl-line,#d6cfbf);stroke-width:1.5;fill:none}
-#svg-fretlands-gate-before-after .acc{stroke:var(--fl-accent,#e2b33c);stroke-width:4;fill:none}
-#svg-fretlands-gate-before-after .accfill{fill:var(--fl-accent,#e2b33c)}
-#svg-fretlands-gate-before-after text{font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
-#svg-fretlands-gate-before-after .h{font-size:30px;font-weight:700}
-#svg-fretlands-gate-before-after .t{font-size:23px;font-weight:650}
-#svg-fretlands-gate-before-after .s{font-size:19px}
-#svg-fretlands-gate-before-after .k{font-size:15px;font-weight:700;letter-spacing:1.2px}
-#svg-fretlands-gate-before-after .n{font-size:22px;font-weight:700}</style><marker id="svg-fretlands-gate-before-after-ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--fl-ink,#1c1b19)"/></marker></defs>
-<rect class="bg" x="0" y="0" width="720" height="1130" rx="18"/>
-<text class="h ink" x="36" y="58" text-anchor="start">An instruction became a structure</text>
-<text class="s muted" x="36" y="90" text-anchor="start">Before and after 2 December 2026</text>
-<rect class="soft" x="36" y="118" width="648" height="386" rx="16"/>
-<text class="t ink" x="60" y="162" text-anchor="start">Before</text>
-<rect class="dark" x="522" y="138" width="142" height="28" rx="14.0"/>
-<text class="k ondark" x="593.0" y="157.5" text-anchor="middle">INSTRUCTION</text>
-<rect class="panel" x="60" y="188" width="600" height="66" rx="10"/>
-<text class="s ink" x="80" y="217" text-anchor="start">Agents build a change</text>
-<text class="s muted" x="80" y="241" text-anchor="start">on a side branch</text>
-<path class="line" d="M360.0 257 L360.0 276" marker-end="url(#svg-fretlands-gate-before-after-ah)"/>
-<rect class="panel" x="60" y="280" width="600" height="66" rx="10"/>
-<text class="s ink" x="80" y="309" text-anchor="start">The same agents run the tests</text>
-<text class="s muted" x="80" y="333" text-anchor="start">and write "green" in a hand-off note</text>
-<path class="line" d="M360.0 349 L360.0 368" marker-end="url(#svg-fretlands-gate-before-after-ah)"/>
-<rect class="panel" x="60" y="372" width="600" height="66" rx="10"/>
-<text class="s ink" x="80" y="401" text-anchor="start">They push straight to the main line</text>
-<text class="s muted" x="80" y="425" text-anchor="start">nothing can refuse it</text>
-<text class="s ink" x="60" y="486" text-anchor="start">"Run the tests before you publish."</text>
-<rect class="soft" x="36" y="530" width="648" height="570" rx="16"/>
-<text class="t ink" x="60" y="574" text-anchor="start">After</text>
-<rect class="dark" x="543" y="550" width="121" height="28" rx="14.0"/>
-<text class="k ondark" x="603.5" y="569.5" text-anchor="middle">STRUCTURE</text>
-<rect class="panel" x="60" y="600" width="600" height="66" rx="10"/>
-<text class="s ink" x="80" y="629" text-anchor="start">Agents build a change</text>
-<text class="s muted" x="80" y="653" text-anchor="start">on a short branch</text>
-<path class="line" d="M360.0 669 L360.0 688" marker-end="url(#svg-fretlands-gate-before-after-ah)"/>
-<rect class="panel" x="60" y="692" width="600" height="66" rx="10"/>
-<text class="s ink" x="80" y="721" text-anchor="start">Pull request</text>
-<text class="s muted" x="80" y="745" text-anchor="start">the only way into the main line</text>
-<path class="line" d="M360.0 761 L360.0 780" marker-end="url(#svg-fretlands-gate-before-after-ah)"/>
-<rect class="hot" x="60" y="784" width="600" height="66" rx="10"/>
-<text class="s onhot" x="80" y="813" text-anchor="start">Build server: two required checks</text>
-<text class="s onhot" x="80" y="837" text-anchor="start">types, build, unit tests · existing use cases in a browser</text>
-<path class="line" d="M360.0 853 L360.0 872" marker-end="url(#svg-fretlands-gate-before-after-ah)"/>
-<rect class="hot" x="60" y="876" width="600" height="66" rx="10"/>
-<text class="s onhot" x="80" y="905" text-anchor="start">Green merges. Red cannot.</text>
-<text class="s onhot" x="80" y="929" text-anchor="start">no bypass, for Sid or for any agent</text>
-<path class="line" d="M360.0 945 L360.0 964" marker-end="url(#svg-fretlands-gate-before-after-ah)"/>
-<rect class="panel" x="60" y="968" width="600" height="66" rx="10"/>
-<text class="s ink" x="80" y="997" text-anchor="start">Tag and a ledger row</text>
-<text class="s muted" x="80" y="1021" text-anchor="start">written by the server, not by hand</text>
-<text class="s ink" x="60" y="1082" text-anchor="start">First day: it caught 5 failing browser tests the agents had not seen.</text>
-<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo0YWQzYjAwNS0wNGEyLTQ1NDgtYWEyOS1mMTVkZmNmOWVjNTUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaKuv2Kt1iZpFe0/fiLVI4z8AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDphMGFmNWI1ZC05MGQzLTRhYzEtYTY2OC03ZmRkMjQ5NGEwN2NscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo/xlV9rQZbG+dv8ffsVgtgAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggW3DHSxFeDNY5oit7nVvgsYT5xBnh3O92OXCOvXRtZFOkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaPzYWXQ9Cu168aGxJmUZphkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIDA6M5oDYiCkNDNph/cxdc5fx7txRE+bRjMSPUAgFBVEZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GRUAZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjRhZDNiMDA1LTA0YTItNDU0OC1hYTI5LWYxNWRmY2Y5ZWM1NS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjdkNzZkNDllLTRjMDgtNGViMS1hOGMyLTE2ZTc0YzAzM2U3N3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBbcMdLEV4M1jmiK3udW+CxhPnEGeHc73Y5cI69dG1kU6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggQzETn8xAVmxaWes5HJwWS/C8yXc6ueyrWBGb/WohjESiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg26qh/Wq2Lrvy6CVLPQWnAZsthtMxBeY5NZwV8A3euGt0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQDB9gogzcm01FDZEVhQN4wXkRR31ENBlDgxdQQTRL56p8reKWCghwUm3qhrkX0JAMVu+GZLmHY91BzmQYdVa6f8=</c2pa:manifest></metadata></svg><figcaption>Before and after 2 December: an instruction became a structure.</figcaption></figure>
-    <div>
-      <h2>On 2 December an instruction became a structure. It caught a real problem on day one.</h2>
-      <p>The first pull request through the gate failed 5 browser tests on the build server, though it passed on the agents' own machine. The cause was fonts: the two machines drew text at different widths, so the page chose a different layout. The fix went in through the gate as the fourth pull request.</p>
-      <p class="mute">Before the gate, a hand-off note saying "green" would have been the only record.</p>
-      <div class="card" style="margin-top:26px">
-        <h3>Rules that are tests, not requests</h3>
-        <ul class="ticks">
-          <li><b>No real person's or product's name in the app.</b> A test checks every word against an allowed list.</li>
-          <li><b>Music is judged against the formula, not the app.</b> Standing rules name the tests that guard them: "If one of these fails after your change, your change is wrong, not the test."</li>
-          <li><b>Every page fits its window, measured.</b> A sweep test checks 8 exercise pages at 19 window sizes.</li>
-          <li><b>Private material stays out of the public build.</b> Leak tests check it.</li>
-          <li><b>A failure becomes a rule.</b> When a scale's "fingerprint" was once borrowed from the wrong scale, the fix shipped with a rule and guard tests so it can't return.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <h3 style="margin-top:50px">Six gaps on 30 November, and where they stood three days later</h3>
-  <div class="scroll"><table class="stack">
-    <thead><tr><th>Gap on 30 Nov</th><th>Status on 3 Dec</th><th>Evidence</th></tr></thead>
-    <tbody>
-      <tr><td data-l="Gap">The build server covered 0 changes; agents ran their own tests</td><td data-l="Status"><span class="pill ok">Closed</span> Runs on every pull request and every change to the main line</td><td data-l="Evidence">Ledger, 3 Dec: 4,934 of 4,934 fast tests, 496 browser tests, 0 failed, 16 minutes</td></tr>
-      <tr><td data-l="Gap">The main line was unprotected</td><td data-l="Status"><span class="pill ok">Closed</span> Pull requests only, two required checks, nobody can bypass</td><td data-l="Evidence">An active protection rule since 2 Dec</td></tr>
-      <tr><td data-l="Gap">No release tags, no ledger, no cost tracking</td><td data-l="Status"><span class="pill mid">Mostly closed</span> Every green merge tagged with a ledger row; cost columns still empty</td><td data-l="Evidence">First tag on 3 Dec</td></tr>
-      <tr><td data-l="Gap">The independent tester is an instruction and can be skipped</td><td data-l="Status"><span class="pill no">Open</span> A required tester verdict is designed, not built. Five-persona test kit added 3 Dec</td><td data-l="Evidence">Release process doc; build log</td></tr>
-      <tr><td data-l="Gap">No real-phone or by-ear checks on record</td><td data-l="Status"><span class="pill mid">Partly</span> A ten-minute phone and by-ear check ships with every release; none completed yet</td><td data-l="Evidence">Phone check doc</td></tr>
-      <tr><td data-l="Gap">No real users, no usage data</td><td data-l="Status"><span class="pill no">Open</span> The biggest gap</td><td data-l="Evidence">No public build</td></tr>
-    </tbody>
-  </table></div>
-  <p class="small mute"><b>Pull request</b>: a proposed change that has to pass checks before it can join the main code. <b>Main line</b>: the one copy of the code that gets released.</p>
-</section>
-
-<!-- 6. NUMBERS -->
-<section id="numbers">
-  <p class="lbl">6 · The numbers</p>
-  <div class="duo">
-    <div>
-      <h2>From 185 tests on day one to 4,934 on the build server.</h2>
-      <p class="mute">Every version adds tests for what it changed. <b>Fast tests</b>: small automatic checks that each piece of code still does what it should, run in seconds on every change.</p>
-    </div>
-    <div class="fig" id="growth" data-points='[{"label":"18 Oct","v":185},{"label":"12 Nov","v":2529},{"label":"20 Nov","v":3677},{"label":"29 Nov","v":4621},{"label":"3 Dec","v":4934}]'></div>
-  </div>
-  <ul class="figs" style="margin-top:34px">
-    <li><b>172</b><span>tickets from one black-box run on 1 Dec: 2 blockers, 36 major, 97 minor, 37 polish</span></li>
-    <li><b>4 h 15 m</b><span>for five fixers in parallel to clear both blockers and most majors overnight, then re-test</span></li>
-    <li><b>2 of 7</b><span>early builds the independent tester sent back as not ready</span></li>
-    <li><b>146</b><span>changes on the busiest day, 20 November</span></li>
+<section class="impact">
+  <div><p class="big">3 h 14 m</p><p>From my brief to a live feature, overnight.</p></div>
+  <ul class="outcomes">
+    <li><b>135 of 172</b><span>bugs from one test run, fixed in a night</span></li>
+    <li><b>5</b><span>failures caught by CI on its first day</span></li>
+    <li><b>13</b><span>broken flows found by five persona testers</span></li>
+    <li><b>4,934</b><span>unit tests, all passing</span></li>
   </ul>
-  <p class="src">Read from the repository, the build ledger and dated project documents on 3 December 2026. <a href="dashboard.html">See the build dashboard →</a></p>
-
-  <h3 style="margin-top:44px">Unit economics</h3>
-  <div class="duo">
-    <p style="margin:0">About <b>$9 a version step</b> on a $200 a month plan, as a rough upper bound: it charges the whole plan to Fretlands, and the plan is used for other work too.</p>
-    <div>
-      <div class="plan"><p><span class="tbd">Not yet measured</span> <b>Cost per build at API prices, and my minutes per build.</b></p><p class="mute small">Plan: the ledger already has cost and owner-minute columns; they get filled from each session's token use and my time log.</p></div>
-      <div class="plan"><p><span class="tbd">Not yet measured</span> <b>The share of bugs that reached me, and the rework rate.</b></p><p class="mute small">Plan: tag my feedback as bug, design or new idea; count changes that redo a merged change.</p></div>
-    </div>
-  </div>
 </section>
 
-<!-- 7. PRODUCT -->
-<section id="product">
-  <p class="lbl">7 · The product</p>
-  <h2>The place a guitarist practises every day, built around mastering the fundamentals to an advanced degree.</h2>
-  <div class="duo">
-    <div class="prose">
-      <h3>How it's organised</h3>
-      <p>Goal (why), then routine (how), then skill (what), then ways of working on it: <b>see it, hear it, play it</b>, each first by learning and then by recall. Seven skills in three levels, from visualization, rhythm and ear training up to phrasing and playing over chord changes. Five goals by genre (rock, blues, fusion, jazz, metal) and three ranks.</p>
-      <h3>What's in it today</h3>
-      <p>17 screens, 43 tools and 81 exercises on one practice page. A finder, metronome, tuner, diagrams, progressions and a riff recorder that turns a riff into tab. A changes trainer that shows what leaves and what arrives before each chord. A band that plays any progression with recorded piano, bass and drums. Six colour themes.</p>
-      <p class="small mute">Design rules the tests enforce: every screen works on phone, tablet and computer; the fretboard always runs lengthwise; touch targets at least 44 px; explanations behind an info button. How the app listens, keeps time and teaches stays private. It's the part worth protecting.</p>
-    </div>
-    <figure class="flfig"><svg id="svg-fretlands-platforms" class="flsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 898" width="100%" role="img" aria-labelledby="svg-fretlands-platforms-t svg-fretlands-platforms-d" style="max-width:720px;height:auto" xmlns:c2pa="http://c2pa.org/manifest">
-<title id="svg-fretlands-platforms-t">One codebase, five places</title>
-<desc id="svg-fretlands-platforms-d">One codebase feeds five places. Browser: working, used daily. Android: an installable debug app was built on the build server on 14 November 2026. iPhone and iPad: opened in the simulator on the build server on 14 November 2026. Mac and PC: planned as an installed web app.</desc>
-<defs><style>#svg-fretlands-platforms .bg{fill:var(--fl-bg,#faf8f3)}
-#svg-fretlands-platforms .panel{fill:var(--fl-panel,#ffffff);stroke:var(--fl-line,#d6cfbf);stroke-width:1.5}
-#svg-fretlands-platforms .soft{fill:var(--fl-bg,#faf8f3);stroke:var(--fl-line,#d6cfbf);stroke-width:1.5}
-#svg-fretlands-platforms .dash{fill:none;stroke:var(--fl-muted,#6b675f);stroke-width:1.5;stroke-dasharray:6 6}
-#svg-fretlands-platforms .hot{fill:var(--fl-accent,#e2b33c);stroke:var(--fl-ink,#1c1b19);stroke-width:1.5}
-#svg-fretlands-platforms .dark{fill:var(--fl-ink,#1c1b19)}
-#svg-fretlands-platforms .ink{fill:var(--fl-ink,#1c1b19)}
-#svg-fretlands-platforms .muted{fill:var(--fl-muted,#6b675f)}
-#svg-fretlands-platforms .onhot{fill:#1c1b19}
-#svg-fretlands-platforms .ondark{fill:var(--fl-bg,#faf8f3)}
-#svg-fretlands-platforms .line{stroke:var(--fl-ink,#1c1b19);stroke-width:2;fill:none}
-#svg-fretlands-platforms .thin{stroke:var(--fl-line,#d6cfbf);stroke-width:1.5;fill:none}
-#svg-fretlands-platforms .acc{stroke:var(--fl-accent,#e2b33c);stroke-width:4;fill:none}
-#svg-fretlands-platforms .accfill{fill:var(--fl-accent,#e2b33c)}
-#svg-fretlands-platforms text{font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
-#svg-fretlands-platforms .h{font-size:30px;font-weight:700}
-#svg-fretlands-platforms .t{font-size:23px;font-weight:650}
-#svg-fretlands-platforms .s{font-size:19px}
-#svg-fretlands-platforms .k{font-size:15px;font-weight:700;letter-spacing:1.2px}
-#svg-fretlands-platforms .n{font-size:22px;font-weight:700}</style><marker id="svg-fretlands-platforms-ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--fl-ink,#1c1b19)"/></marker></defs>
-<rect class="bg" x="0" y="0" width="720" height="898" rx="18"/>
-<text class="h ink" x="36" y="58" text-anchor="start">One codebase, five places</text>
-<text class="s muted" x="36" y="90" text-anchor="start">Status on 3 December 2026</text>
-<rect class="dark" x="36" y="118" width="648" height="96" rx="12"/>
-<text class="t ondark" x="60" y="158" text-anchor="start">One codebase</text>
-<text class="s ondark" x="60" y="188" text-anchor="start">One web app. Builds to a single page.</text>
-<rect class="hot" x="106" y="240" width="578" height="104" rx="12"/>
-<text class="t onhot" x="128" y="276" text-anchor="start">Browser</text>
-<text class="s onhot" x="128" y="302" text-anchor="start">The web app. Used daily as a private page.</text>
-<rect class="dark" x="128" y="310" width="100" height="28" rx="14.0"/>
-<text class="k ondark" x="178.0" y="329.5" text-anchor="middle">WORKING</text>
-<path class="line" d="M66 292.0 L102 292.0" marker-end="url(#svg-fretlands-platforms-ah)"/>
-<rect class="panel" x="106" y="362" width="578" height="104" rx="12"/>
-<text class="t ink" x="128" y="398" text-anchor="start">Android</text>
-<text class="s muted" x="128" y="424" text-anchor="start">Installable debug app built on the build server, 14 Nov.</text>
-<rect class="dark" x="128" y="432" width="238" height="28" rx="14.0"/>
-<text class="k ondark" x="247.0" y="451.5" text-anchor="middle">BUILT · NOT RELEASED</text>
-<path class="line" d="M66 414.0 L102 414.0" marker-end="url(#svg-fretlands-platforms-ah)"/>
-<rect class="panel" x="106" y="484" width="578" height="104" rx="12"/>
-<text class="t ink" x="128" y="520" text-anchor="start">iPhone and iPad</text>
-<text class="s muted" x="128" y="546" text-anchor="start">Opened in the simulator on the build server, 14 Nov.</text>
-<rect class="dark" x="128" y="554" width="238" height="28" rx="14.0"/>
-<text class="k ondark" x="247.0" y="573.5" text-anchor="middle">BUILT · NOT RELEASED</text>
-<path class="line" d="M66 536.0 L102 536.0" marker-end="url(#svg-fretlands-platforms-ah)"/>
-<rect class="dash" x="106" y="606" width="578" height="104" rx="12"/>
-<text class="t ink" x="128" y="642" text-anchor="start">Mac</text>
-<text class="s muted" x="128" y="668" text-anchor="start">Installed web app, once there is a public address.</text>
-<rect class="soft" x="128" y="676" width="100" height="28" rx="14.0"/>
-<text class="k ink" x="178.0" y="695.5" text-anchor="middle">PLANNED</text>
-<path class="line" d="M66 658.0 L102 658.0" marker-end="url(#svg-fretlands-platforms-ah)"/>
-<rect class="dash" x="106" y="728" width="578" height="104" rx="12"/>
-<text class="t ink" x="128" y="764" text-anchor="start">PC</text>
-<text class="s muted" x="128" y="790" text-anchor="start">Installed web app, once there is a public address.</text>
-<rect class="soft" x="128" y="798" width="100" height="28" rx="14.0"/>
-<text class="k ink" x="178.0" y="817.5" text-anchor="middle">PLANNED</text>
-<path class="line" d="M66 780.0 L102 780.0" marker-end="url(#svg-fretlands-platforms-ah)"/>
-<path class="line" d="M66 214 L66 780.0"/>
-<text class="s muted" x="36" y="872" text-anchor="start">The phone apps wrap the same page. Nothing is in a store yet.</text>
-<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo2NmVhNzMyMy0wNmU4LTQ2YTQtOTMxNi03ZWU3MTFkMjFkM2QAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaABp6g9p4NnrDyScn01CIZ0AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDphZjhmZGMyMS1mOWQ0LTQ0ZmUtOTM3Yi05MGM5MWU2OWMyNzZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoEd33CloaQaO3rr/pFSiYWQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggMeyAlHo5vGuF8UNk6ftackBRTdHFCaIndz4/vr9/XsekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaMhecJQ3S1bi1pWlqg+fbxsAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIGXZOpdBgcx3x/h5cJtnp/8IUnx+U00qQQjGFD4EjQTMZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GRMdZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjY2ZWE3MzIzLTA2ZTgtNDZhNC05MzE2LTdlZTcxMWQyMWQzZC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjU0MWJlMzYwLTdjMTctNDgzYS04OTdlLTU0MjNlYjVkZWYwZnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAx7ICUejm8a4XxQ2Tp+1pyQFFN0cUJoid3Pj++v39ex6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggO+6AxN4GUS65Wob0Lpw8ddUrFjyHdWl2tIsROFk+q5iiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg9W4B/UEhvZYtqPzV53ig/Z8vuXtfL2TGtX3hOXlKwTp0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQOfiJaxJvcpv8uarEDDM/fLEph0v8tnuaa67wNzp+u4V0MwdK/H+8DPsW4o+ufr09uMLz7nbMV855iZ803oNSCM=</c2pa:manifest></metadata></svg><figcaption>One codebase, five places.</figcaption></figure>
-  </div>
-  <p class="small mute" style="max-width:44em">Platforms, honestly: the web app is what I use daily. The Android app was built and the iPhone app opened in a simulator on the build server on 14 November 2026. Neither has been re-run on the current app or tried on a real phone, and neither is in an app store. Mac and PC are planned.</p>
-
-  <h3 style="margin-top:44px">Try one idea from it</h3>
-  <p class="mute" style="max-width:40em">Fretlands is private while it's in testing, so this is a small sketch of one exercise, made for this page. Pick a key, press play, or tap any dot. The shaded box is one position; the blue dots are the root.</p>
-  <div class="demo">
-    <div class="ctrls">
-      <label for="key">Key <select id="key"></select></label>
-      <label for="scale">Scale <select id="scale"><option value="minor">Minor pentatonic</option><option value="major">Major pentatonic</option></select></label>
-      <button class="btn" id="play" type="button">Play the box ▸</button>
-    </div>
-    <div class="neck" id="neck"></div>
-    <p class="small mute" id="demo-out" aria-live="polite" style="margin:10px 0 0"></p>
-  </div>
+<section>
+  <p class="lbl">Method</p>
+  <ol class="loop">
+    <li class="own"><small>I decide</small><b>Brief</b><span>What I want, by voice or by hand</span></li>
+    <li><small>Agents build</small><b>Spec, build, test</b><span>Pass/fail rows first · up to eight builders · a tester who never sees their notes · fixes</span></li>
+    <li class="m"><small>A machine checks</small><b>CI, then merge</b><span>Two required checks · no bypass · every green merge tagged and logged</span></li>
+    <li class="own"><small>I decide</small><b>Use it</b><span>My feedback is the next brief</span></li>
+  </ol>
 </section>
 
-<!-- 8. TIMELINE -->
-<section id="timeline">
-  <p class="lbl">8 · Timeline</p>
-  <div class="duo">
-    <div>
-      <h2>46 days, each step by its name.</h2>
-      <p class="mute">It started as a single-page practice app for my own playing. On 18 October the rebuild began, story by story, with 185 tests on day one. A team in roles followed within two days, then the daily overnight loop, eight stories in one day, a 28-agent overnight run, and the reorganization that locked the name.</p>
-      <p class="mute">The last week was about structure: continuous integration on 30 November, a 172-ticket black-box run on 1 December, a protected main line on the 2nd, and the gate on the 3rd.</p>
-      <p class="small mute"><b>Continuous integration</b>: every change is merged and tested together, often, instead of in big batches.</p>
-    </div>
-    <figure class="flfig"><svg id="svg-fretlands-timeline" class="flsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1352" width="100%" role="img" aria-labelledby="svg-fretlands-timeline-t svg-fretlands-timeline-d" style="max-width:720px;height:auto" xmlns:c2pa="http://c2pa.org/manifest">
-<title id="svg-fretlands-timeline-t">Fretlands in 46 days</title>
-<desc id="svg-fretlands-timeline-d">A timeline from 18 October to 3 December 2026 with eleven named milestones. The number of automated tests grows from 185 to 4,934.</desc>
-<defs><style>#svg-fretlands-timeline .bg{fill:var(--fl-bg,#faf8f3)}
-#svg-fretlands-timeline .panel{fill:var(--fl-panel,#ffffff);stroke:var(--fl-line,#d6cfbf);stroke-width:1.5}
-#svg-fretlands-timeline .soft{fill:var(--fl-bg,#faf8f3);stroke:var(--fl-line,#d6cfbf);stroke-width:1.5}
-#svg-fretlands-timeline .dash{fill:none;stroke:var(--fl-muted,#6b675f);stroke-width:1.5;stroke-dasharray:6 6}
-#svg-fretlands-timeline .hot{fill:var(--fl-accent,#e2b33c);stroke:var(--fl-ink,#1c1b19);stroke-width:1.5}
-#svg-fretlands-timeline .dark{fill:var(--fl-ink,#1c1b19)}
-#svg-fretlands-timeline .ink{fill:var(--fl-ink,#1c1b19)}
-#svg-fretlands-timeline .muted{fill:var(--fl-muted,#6b675f)}
-#svg-fretlands-timeline .onhot{fill:#1c1b19}
-#svg-fretlands-timeline .ondark{fill:var(--fl-bg,#faf8f3)}
-#svg-fretlands-timeline .line{stroke:var(--fl-ink,#1c1b19);stroke-width:2;fill:none}
-#svg-fretlands-timeline .thin{stroke:var(--fl-line,#d6cfbf);stroke-width:1.5;fill:none}
-#svg-fretlands-timeline .acc{stroke:var(--fl-accent,#e2b33c);stroke-width:4;fill:none}
-#svg-fretlands-timeline .accfill{fill:var(--fl-accent,#e2b33c)}
-#svg-fretlands-timeline text{font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
-#svg-fretlands-timeline .h{font-size:30px;font-weight:700}
-#svg-fretlands-timeline .t{font-size:23px;font-weight:650}
-#svg-fretlands-timeline .s{font-size:19px}
-#svg-fretlands-timeline .k{font-size:15px;font-weight:700;letter-spacing:1.2px}
-#svg-fretlands-timeline .n{font-size:22px;font-weight:700}</style><marker id="svg-fretlands-timeline-ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--fl-ink,#1c1b19)"/></marker></defs>
-<rect class="bg" x="0" y="0" width="720" height="1352" rx="18"/>
-<text class="h ink" x="36" y="58" text-anchor="start">46 days</text>
-<text class="s muted" x="36" y="90" text-anchor="start">18 October to 3 December 2026 · bars show automated tests, all passing</text>
-<path class="line" d="M128 124 L128 1280"/>
-<circle cx="128" cy="142" r="9" class="dark"/>
-<text class="s ink" x="106" y="149" text-anchor="end">18 Oct</text>
-<text class="t ink" x="156" y="149" text-anchor="start">The rebuild starts</text>
-<text class="s muted" x="156" y="175" text-anchor="start">One contract every tool follows</text>
-<rect class="dark" x="156" y="188" width="15.441913254965545" height="16" rx="4"/>
-<text class="s ink" x="181.44191325496556" y="202" text-anchor="start">185 tests</text>
-<circle cx="128" cy="254" r="9" class="dark"/>
-<text class="s ink" x="106" y="261" text-anchor="end">12 Nov</text>
-<text class="t ink" x="156" y="261" text-anchor="start">The daily loop</text>
-<text class="s muted" x="156" y="287" text-anchor="start">Five builders, QA and a fix pass, overnight</text>
-<rect class="dark" x="156" y="300" width="211.09512768544792" height="16" rx="4"/>
-<text class="s ink" x="377.0951276854479" y="314" text-anchor="start">2,529 tests</text>
-<circle cx="128" cy="366" r="9" class="dark"/>
-<text class="s ink" x="106" y="373" text-anchor="end">14 Nov</text>
-<text class="t ink" x="156" y="373" text-anchor="start">The free toolbox</text>
-<text class="s muted" x="156" y="399" text-anchor="start">Finder, Tuner, the phone app shell</text>
-<circle cx="128" cy="478" r="9" class="dark"/>
-<text class="s ink" x="106" y="485" text-anchor="end">20 Nov</text>
-<text class="t ink" x="156" y="485" text-anchor="start">The overnight run</text>
-<text class="s muted" x="156" y="511" text-anchor="start">28 agents, three releases</text>
-<rect class="dark" x="156" y="524" width="306.91845966761247" height="16" rx="4"/>
-<text class="s ink" x="472.91845966761247" y="538" text-anchor="start">3,677 tests</text>
-<circle cx="128" cy="590" r="9" class="dark"/>
-<text class="s ink" x="106" y="597" text-anchor="end">21 Nov</text>
-<text class="t ink" x="156" y="597" text-anchor="start">The reorganization</text>
-<text class="s muted" x="156" y="623" text-anchor="start">Goal, routine, skill. The name is locked</text>
-<rect class="dark" x="156" y="636" width="330.1230644507499" height="16" rx="4"/>
-<text class="s ink" x="496.1230644507499" y="650" text-anchor="start">3,955 tests</text>
-<circle cx="128" cy="702" r="9" class="dark"/>
-<text class="s ink" x="106" y="709" text-anchor="end">25 Nov</text>
-<text class="t ink" x="156" y="709" text-anchor="start">One practice page</text>
-<text class="s muted" x="156" y="735" text-anchor="start">The logo and six looks</text>
-<rect class="dark" x="156" y="748" width="345.9823267126064" height="16" rx="4"/>
-<text class="s ink" x="511.9823267126064" y="762" text-anchor="start">4,145 tests</text>
-<circle cx="128" cy="814" r="9" class="dark"/>
-<text class="s ink" x="106" y="821" text-anchor="end">29 Nov</text>
-<text class="t ink" x="156" y="821" text-anchor="start">Learn the changes</text>
-<text class="s muted" x="156" y="847" text-anchor="start">Part one: brief to live in 3 h 14 min</text>
-<rect class="dark" x="156" y="860" width="385.7139521686259" height="16" rx="4"/>
-<text class="s ink" x="551.7139521686258" y="874" text-anchor="start">4,621 tests</text>
-<circle cx="128" cy="926" r="9" class="dark"/>
-<text class="s ink" x="106" y="933" text-anchor="end">30 Nov</text>
-<text class="t ink" x="156" y="933" text-anchor="start">The band, Riffs</text>
-<text class="s muted" x="156" y="959" text-anchor="start">Recorded instruments. CI starts</text>
-<circle cx="128" cy="1038" r="9" class="dark"/>
-<text class="s ink" x="106" y="1045" text-anchor="end">1 Dec</text>
-<text class="t ink" x="156" y="1045" text-anchor="start">Black-box test run</text>
-<text class="s muted" x="156" y="1071" text-anchor="start">172 tickets filed. Fix pass overnight</text>
-<circle cx="128" cy="1150" r="9" class="dark"/>
-<text class="s ink" x="106" y="1157" text-anchor="end">2 Dec</text>
-<text class="t ink" x="156" y="1157" text-anchor="start">Main line protected</text>
-<text class="s muted" x="156" y="1183" text-anchor="start">Pull requests and required checks only</text>
-<circle cx="128" cy="1262" r="9" class="hot"/>
-<text class="s ink" x="106" y="1269" text-anchor="end">3 Dec</text>
-<text class="t ink" x="156" y="1269" text-anchor="start">The gate, tags, a ledger</text>
-<text class="s muted" x="156" y="1295" text-anchor="start">First pull request through the gate</text>
-<rect class="hot" x="156" y="1308" width="411.84000000000003" height="16" rx="4"/>
-<text class="s ink" x="577.84" y="1322" text-anchor="start">4,934 tests</text>
-<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo4M2Y2Y2QyZS0yNjQzLTQ3NjYtYTFmNy03MDRhMDVhMTg5MjYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaLWUucIlc5JyYWpJpB04e+4AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiYTBhMDRhZS02YTRkLTRiNTYtOGE5Mi02MjJkM2FlOTQ1NWFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo5zFah6gNs0FRzcHwJUo4aQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggXDTVuBQb2caZbVG867VrQlKHNYEWsUcZ+4ce+nG5RKGkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaD3q8cBAnrWN8NpL7ILKYmYAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIDKMMUFFshABUWQQcEKY/tuz48TwuGF9UgiMWwEEC7w/ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GRk+Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjgzZjZjZDJlLTI2NDMtNDc2Ni1hMWY3LTcwNGEwNWExODkyNi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmIxNWJjZjgwLTY3ZWMtNDA0NS04NDk3LWNiNzc2NTA4M2EwYnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBcNNW4FBvZxpltUbzrtWtCUoc1gRaxRxn7hx76cblEoaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggwmjkm7mkBCCPN1BiBTp1PNK+viffZrTYKcfvaH0bH4WiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggMQcJVeBantdxQVgli1DfVvIaI1jr0MB9PyxpGR9SvUd0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQEhi+mw3siiuMtvWbbKLv1VwaN8ndSAM2UG7nGVEQSVHjEYtvnigGl5G2aGzf773rh4f46zzCe3DGW94QGb0yYs=</c2pa:manifest></metadata></svg><figcaption>46 days, 18 October to 3 December 2026.</figcaption></figure>
-  </div>
+<figure class="full" style="margin-top:var(--gap)"><img src="assets/shots/finder-d.jpg" alt="Finder on a laptop: Cmaj7 across the whole neck, with its shapes" width="1600" height="1000"><figcaption>Finder</figcaption></figure>
+
+<section class="credits">
+  <p class="lbl">Credits</p>
+  <dl>
+    <dt>Direction</dt><dd>Sidharth Subramanian</dd>
+    <dt>Specs and coordination</dt><dd>Coordinator agent</dd>
+    <dt>Build</dt><dd>Two to eight builder agents, one integrator</dd>
+    <dt>Testing</dt><dd>An independent tester agent; five persona testers: Maya, Daniel, Chris, Priya, Erik</dd>
+    <dt>Gate</dt><dd>CI, two required checks, no bypass</dd>
+    <dt>Record</dt><dd><a href="dashboard.html">The build, in numbers</a></dd>
+  </dl>
 </section>
 
-<!-- 9. NEXT -->
-<section id="next">
-  <p class="lbl">9 · What's next</p>
-  <h2>Finish level 4, then put it in front of real players.</h2>
-  <div class="duo">
-    <div>
-      <h3>The build system, in order</h3>
-      <ol class="steps">
-        <li><b>The first product change through the gate,</b> with an independent re-test of its fixes first.</li>
-        <li><b>The tester's verdict as a required check.</b> Zero blockers or it can't merge. A fix changes the change, so the old verdict expires.</li>
-        <li><b>Layout checks as a third required check,</b> and the phone builds re-run on the current app.</li>
-        <li><b>Protected rule files.</b> The music rules, guard tests and name list change only with my approval.</li>
-        <li><b>A public web address.</b></li>
-        <li><b>Five guitarists use it,</b> with no new code: the cheapest evidence it works for someone who isn't me.</li>
-        <li><b>A feedback button, then consented, anonymous usage data.</b></li>
-        <li><b>A weekly job that turns behaviour into a ranked backlog.</b> I audit samples instead of every build.</li>
-      </ol>
-      <p class="small mute">Steps 1 to 4 finish level 4. Steps 5 to 8 are level 5.</p>
-    </div>
-    <div>
-      <h3>The product roadmap</h3>
-      <ol class="steps">
-        <li>Solid ground</li>
-        <li>Accounts and sync on the web</li>
-        <li>Store apps, free</li>
-        <li>A paid tier</li>
-        <li>Social: shared practice logs</li>
-        <li>A marketplace where teachers sell routines</li>
-      </ol>
-      <div class="card" style="margin-top:22px">
-        <h3>New on 3 December: other languages</h3>
-        <p class="mute" style="margin-bottom:0">Planned, not built. A language setting that follows the device by default; one word list per language, with a test that fails if a screen shows a word that isn't in it; and note names as their own setting (C D E or Do Re Mi), because guitarists differ within one language. It lands before the store apps, so no screen gets touched twice.</p>
-      </div>
-    </div>
-  </div>
+<section id="dash" class="dash-wrap">
+  <p class="kicker">The dashboard</p>
+  <div class="dash" data-dash>
+    <div class="dash-top"><b>Fretlands · build</b><span data-k="window"></span></div>
+    <ul class="dash-kpis" data-k="kpis"></ul>
 
-  <div class="duo" style="margin-top:44px">
-    <div class="prose">
-      <h3>Data and privacy</h3>
-      <p class="mute">Today the app collects no analytics and sends nothing to a server of its own. Before strangers use it: private by default, consent before any usage data, account deletion and export, and a lawyer's review.</p>
+    <div class="dash-sec"><h4>Functional testing <span data-k="qa1title"></span></h4></div>
+    <div class="dash-row r3">
+      <div class="dash-card"><h5>Tickets by severity</h5><ul class="sev" data-k="sev"></ul><p class="cap2" data-k="fixed"></p></div>
+      <div class="dash-card"><h5>Functions tested, by area <em data-k="fn"></em></h5><div class="hbars" data-k="cov"></div></div>
+      <div class="dash-card"><h5>Where the tickets were <em>top five areas</em></h5><div class="hbars warm" data-k="tix"></div></div>
     </div>
-    <div class="prose">
-      <h3>What this page won't claim</h3>
-      <p class="mute">No users, customers, revenue or launch yet. Not in any app store. Not "fully autonomous": I direct, agents write, and a machine holds the gate.</p>
+
+    <div class="dash-sec"><h4>User testing <span data-k="ptitle"></span></h4></div>
+    <div class="dash-row r2w">
+      <div class="dash-card"><h5>Findings by tester <span class="key"><i class="b"></i>Broken<i class="c"></i>Confusing<i class="o"></i>Opinion</span></h5><ul class="ptab" data-k="prows"></ul><p class="cap2" data-k="pnote"></p></div>
+      <div class="dash-card"><h5>By device</h5><ul class="ptab dev" data-k="devs"></ul></div>
     </div>
+
+    <div class="dash-row">
+      <div class="dash-card"><h5>Testing layers <em>criteria for every layer set by me</em></h5><ol class="pyr" data-k="pyr"></ol></div>
+      <div class="dash-card"><h5>Tester verdicts, by version</h5><ul class="verdicts" data-k="verdicts"></ul></div>
+    </div>
+
+    <div class="dash-sec"><h4>Development</h4></div>
+    <ul class="dash-kpis dev" data-k="dev"></ul>
+    <div class="dash-row r3">
+      <div class="dash-card"><h5>Unit tests in CI</h5><div class="growth" data-k="growth"></div></div>
+      <div class="dash-card"><h5>Platforms <em>one codebase</em></h5><ul class="plat" data-k="plat"></ul></div>
+      <div class="dash-card"><h5>Work by model</h5><div class="routing" data-k="routing"></div><ul class="rkey" data-k="rkey"></ul></div>
+    </div>
+
+    <!-- Forecast (alpha · beta · GA) hidden until the scope of each phase is set -->
+    <p class="dash-src" data-k="src"></p>
   </div>
 </section>
+<script type="application/json" class="dash-data">{
+ "_readme": "Every figure on the dashboard page comes from this file. Swap values here and run build.py. Keep 'source' honest; set a value to null to show it as not yet measured.",
+ "project": "Fretlands",
+ "window": "18 October to 3 December 2026",
+ "asOf": "3 December 2026",
+ "source": "Fretlands repository, CI ledger, QA reports and the 3 Dec persona bug bash; earlier rows from the 30 Nov build scorecard",
+ "kpis": [
+  {
+   "value": "3 h 14 m",
+   "label": "brief to live",
+   "note": "Learn the changes, 28 Nov",
+   "tone": "lilac"
+  },
+  {
+   "value": "135 of 172",
+   "label": "bugs fixed in one night",
+   "note": "black-box run, 1 Dec",
+   "tone": "mint"
+  },
+  {
+   "value": "5",
+   "label": "failures caught by CI on day one",
+   "note": "the agents' own run said green",
+   "tone": "peach"
+  },
+  {
+   "value": "13",
+   "label": "broken flows found by persona testers",
+   "note": "19 of 19 missions, 3 Dec",
+   "tone": "sky"
+  },
+  {
+   "value": "2 of 7",
+   "label": "early builds sent back by the tester",
+   "note": "November",
+   "tone": "butter"
+  },
+  {
+   "value": "4,934",
+   "label": "unit tests, all passing in CI",
+   "note": "plus 496 browser tests, 16 min",
+   "tone": "lilac"
+  }
+ ],
+ "unitTests": [
+  {
+   "label": "18 Oct",
+   "v": 185
+  },
+  {
+   "label": "V50 · 12 Nov",
+   "v": 2529
+  },
+  {
+   "label": "V59 · 20 Nov",
+   "v": 3677
+  },
+  {
+   "label": "V60 · 21 Nov",
+   "v": 3955
+  },
+  {
+   "label": "V62 · 25 Nov",
+   "v": 4145
+  },
+  {
+   "label": "V64 · 28 Nov",
+   "v": 4300
+  },
+  {
+   "label": "V65 · 29 Nov",
+   "v": 4621
+  },
+  {
+   "label": "Gate · 3 Dec",
+   "v": 4934
+  }
+ ],
+ "browserTests": "Run by CI on every pull request since 3 Dec, with 496 browser tests. The next build, on staging, has 5,059.",
+ "functionalQA": [
+  {
+   "build": "Version 47",
+   "verdict": "Not ready",
+   "blockers": 1,
+   "shouldFix": 8,
+   "minor": null,
+   "rows": "13 passed, 3 failed",
+   "chip": "1 blocker",
+   "what": ""
+  },
+  {
+   "build": "Version 49",
+   "verdict": "Ready",
+   "blockers": 0,
+   "shouldFix": 6,
+   "minor": 12,
+   "rows": null,
+   "chip": "0 blockers",
+   "what": ""
+  },
+  {
+   "build": "Version 50",
+   "verdict": "Not ready",
+   "blockers": 2,
+   "shouldFix": null,
+   "minor": null,
+   "rows": null,
+   "chip": "2 blockers",
+   "what": "The daily loop"
+  },
+  {
+   "build": "Version 57, wave 2B",
+   "verdict": "Ready",
+   "blockers": 0,
+   "shouldFix": null,
+   "minor": null,
+   "rows": null,
+   "chip": "0 blockers",
+   "what": ""
+  },
+  {
+   "build": "Version 59, wave 3A",
+   "verdict": "Ready",
+   "blockers": 0,
+   "shouldFix": null,
+   "minor": null,
+   "rows": "50 passed, 0 failed, 13 could not test",
+   "chip": "0 blockers",
+   "what": "The overnight run, 28 agents"
+  },
+  {
+   "build": "Version 60",
+   "verdict": "Ready",
+   "blockers": 0,
+   "shouldFix": 3,
+   "minor": 8,
+   "rows": null,
+   "chip": "0 blockers",
+   "what": "The reorganization"
+  },
+  {
+   "build": "Version 64",
+   "verdict": "Ready",
+   "blockers": 0,
+   "shouldFix": null,
+   "minor": null,
+   "rows": "12 findings, all fixed in one pass",
+   "chip": "0 blockers",
+   "what": "Learn the changes"
+  },
+  {
+   "build": "Black-box run, 1 Dec",
+   "verdict": "Fixed overnight",
+   "blockers": 2,
+   "shouldFix": 36,
+   "minor": 97,
+   "rows": "172 tickets, including 37 polish; blockers and majors re-tested in two rounds",
+   "chip": "172 tickets",
+   "what": "Every function, Version 67"
+  },
+  {
+   "build": "Persona bug bash, 69",
+   "verdict": "Not ready",
+   "blockers": 13,
+   "shouldFix": null,
+   "minor": null,
+   "rows": "13 broken, 55 confusing, 24 opinion",
+   "chip": "13 broken",
+   "what": "Memorize a scale"
+  }
+ ],
+ "timeline": {
+  "_note": "Hours on a 24-hour clock, same day. Each row is one piece of work, start to finish. Add rows as the ledger records them.",
+  "start": 1.5,
+  "end": 8.5,
+  "rows": [
+   {
+    "name": "Black-box fix pass",
+    "date": "1 Dec",
+    "segments": [
+     {
+      "from": 1.75,
+      "to": 6.0,
+      "kind": "qa",
+      "label": "Five fixers in parallel, 1:45 → 6:00; both blockers and most majors fixed, then re-tested"
+     }
+    ]
+   },
+   {
+    "name": "Learn the changes (V64)",
+    "date": "28 Nov",
+    "segments": [
+     {
+      "from": 3.6,
+      "to": 6.83,
+      "kind": "build",
+      "label": "Brief 3:36 → live 6:50"
+     },
+     {
+      "from": 6.83,
+      "to": 7.98,
+      "kind": "qa",
+      "label": "Functional QA and fix pass, live 7:59"
+     }
+    ]
+   },
+   {
+    "name": "Changes, part two (V64.1)",
+    "date": "29 Nov",
+    "segments": [
+     {
+      "from": 4.6,
+      "to": 6.25,
+      "kind": "build",
+      "label": "Go-ahead 4:36 → live about 6:15"
+     },
+     {
+      "from": 6.25,
+      "to": 6.25,
+      "kind": "skipped",
+      "label": "No functional QA run"
+     }
+    ]
+   }
+  ]
+ },
+ "cadence": [
+  {
+   "day": 1,
+   "label": "Rebuild starts",
+   "date": "18 Oct"
+  },
+  {
+   "day": 12,
+   "label": "First UX council",
+   "date": "29 Oct"
+  },
+  {
+   "day": 18,
+   "label": "Private repo",
+   "date": "4 Nov"
+  },
+  {
+   "day": 26,
+   "label": "Daily loop",
+   "date": "12 Nov"
+  },
+  {
+   "day": 28,
+   "label": "Phone builds",
+   "date": "14 Nov"
+  },
+  {
+   "day": 30,
+   "label": "8 stories in a day",
+   "date": "16 Nov"
+  },
+  {
+   "day": 34,
+   "label": "28 agents overnight",
+   "date": "20 Nov"
+  },
+  {
+   "day": 35,
+   "label": "Reorganization",
+   "date": "21 Nov"
+  },
+  {
+   "day": 39,
+   "label": "One practice page",
+   "date": "25 Nov"
+  },
+  {
+   "day": 42,
+   "label": "Learn the changes",
+   "date": "28 Nov"
+  },
+  {
+   "day": 44,
+   "label": "Band; CI starts",
+   "date": "30 Nov"
+  },
+  {
+   "day": 45,
+   "label": "172-ticket test run",
+   "date": "1 Dec"
+  },
+  {
+   "day": 46,
+   "label": "Main line protected",
+   "date": "2 Dec"
+  },
+  {
+   "day": 47,
+   "label": "The gate goes live",
+   "date": "3 Dec"
+  }
+ ],
+ "routing": [
+  {
+   "model": "Opus 5.5",
+   "n": 306,
+   "tone": "lilac"
+  },
+  {
+   "model": "Fable 5.2",
+   "n": 291,
+   "tone": "mint"
+  },
+  {
+   "model": "Fable 5.1",
+   "n": 15,
+   "tone": "sky"
+  },
+  {
+   "model": "Sonnet 5.5",
+   "n": 1,
+   "tone": "peach"
+  }
+ ],
+ "notYet": "Cost per build, my minutes per build, escaped bugs and rework rate. The CI ledger already has cost and minutes columns.",
+ "cadenceAxis": [
+  {
+   "day": 1,
+   "label": "18 Oct"
+  },
+  {
+   "day": 15,
+   "label": "1 Nov"
+  },
+  {
+   "day": 29,
+   "label": "15 Nov"
+  },
+  {
+   "day": 47,
+   "label": "3 Dec"
+  }
+ ],
+ "cadenceDays": 47,
+ "qaNote": "1 Dec run: 2 blockers, 36 major, 97 minor, 37 polish. Persona bug bash: five AI testers, one persona each.",
+ "shipped": [
+  [
+   "60",
+   "The reorganization",
+   "Goal, routine, skill; nothing removed",
+   "Live"
+  ],
+  [
+   "62",
+   "One practice page",
+   "Every exercise on one page shape",
+   "Live"
+  ],
+  [
+   "64",
+   "Learn the changes",
+   "Learn one progression: chords, scales, the change coming",
+   "Live"
+  ],
+  [
+   "64.2",
+   "Recorded instruments and the band",
+   "Real instrument sounds, four band styles",
+   "Live"
+  ],
+  [
+   "65",
+   "Ear, rhythm, phrasing",
+   "Every skill uses the one page",
+   "Live"
+  ],
+  [
+   "66",
+   "Session voicings",
+   "The band plays richer chords",
+   "Live"
+  ],
+  [
+   "67",
+   "Riffs",
+   "Record a riff, get tab, theory and a Guitar Pro file",
+   "Live"
+  ],
+  [
+   "67.1",
+   "Every page fits",
+   "The page measures itself and changes view",
+   "On main"
+  ],
+  [
+   "68",
+   "QA fix pass",
+   "135 of 172 bugs fixed in one night",
+   "On main"
+  ],
+  [
+   "69",
+   "Memorize a scale",
+   "Memorize any scale or change",
+   "Staging"
+  ]
+ ],
+ "layers": [
+  {
+   "n": 8,
+   "name": "Real players",
+   "who": "None yet",
+   "blocks": "—",
+   "s": "no"
+  },
+  {
+   "n": 7,
+   "name": "Real phone and by ear",
+   "who": "Me, 10-minute checklist per release",
+   "blocks": "Not yet on record",
+   "s": "no"
+  },
+  {
+   "n": 6,
+   "name": "Persona bug bash",
+   "who": "Five guitarist agents",
+   "blocks": "Broken findings block, by rule",
+   "s": "mid"
+  },
+  {
+   "n": 5,
+   "name": "Whole-app sweep and music oracle",
+   "who": "1,179 music states checked against formulas",
+   "blocks": "On demand",
+   "s": "mid"
+  },
+  {
+   "n": 4,
+   "name": "Spec tester, black box",
+   "who": "An agent with only the story and the page",
+   "blocks": "By rule; required check next",
+   "s": "mid"
+  },
+  {
+   "n": 3,
+   "name": "Layout checks",
+   "who": "Every page at many window sizes",
+   "blocks": "Reports only",
+   "s": "mid"
+  },
+  {
+   "n": 2,
+   "name": "Browser tests",
+   "who": "496, in CI",
+   "blocks": "Blocks",
+   "s": "ok"
+  },
+  {
+   "n": 1,
+   "name": "Unit tests",
+   "who": "4,934, in CI, every pull request",
+   "blocks": "Blocks",
+   "s": "ok"
+  }
+ ],
+ "qa1": {
+  "title": "Black-box run on Version 67, 1 Dec 2026",
+  "functions": 141,
+  "deep": 86,
+  "twoWays": 55,
+  "openedOnly": 0,
+  "severity": [
+   [
+    "Blocker",
+    2,
+    "peach"
+   ],
+   [
+    "Major",
+    36,
+    "butter"
+   ],
+   [
+    "Minor",
+    97,
+    "sky"
+   ],
+   [
+    "Polish",
+    37,
+    "lilac"
+   ]
+  ],
+  "coverage": [
+   [
+    "Scale mastery",
+    38
+   ],
+   [
+    "Tools inside skills",
+    27
+   ],
+   [
+    "App screens",
+    17
+   ],
+   [
+    "Chord mastery",
+    12
+   ],
+   [
+    "Games",
+    10
+   ],
+   [
+    "Rhythm",
+    10
+   ],
+   [
+    "Visualization",
+    8
+   ],
+   [
+    "Key tools",
+    6
+   ],
+   [
+    "Phrasing",
+    6
+   ],
+   [
+    "Ear training",
+    4
+   ],
+   [
+    "Changes",
+    3
+   ]
+  ],
+  "ticketsTop": [
+   [
+    "Older tools",
+    34
+   ],
+   [
+    "Scale mastery",
+    16
+   ],
+   [
+    "Routines",
+    11
+   ],
+   [
+    "Own routines",
+    7
+   ],
+   [
+    "Log",
+    5
+   ]
+  ],
+  "fixed": "135 of 172 fixed overnight by five fixers in parallel; blockers and majors re-tested in two rounds"
+ },
+ "personas": {
+  "title": "Five AI guitarists on 69 · Memorize a scale, 3 Dec 2026",
+  "missions": "19 of 19",
+  "rows": [
+   [
+    "Maya",
+    "Working pro",
+    "Phone",
+    3,
+    10,
+    5
+   ],
+   [
+    "Daniel",
+    "Music-school student",
+    "Laptop",
+    2,
+    7,
+    4
+   ],
+   [
+    "Chris",
+    "Self-taught, on a plateau",
+    "Phone",
+    1,
+    16,
+    4
+   ],
+   [
+    "Priya",
+    "Jazz improviser",
+    "Tablet",
+    5,
+    12,
+    5
+   ],
+   [
+    "Erik",
+    "Metal, 7-string",
+    "Desktop",
+    2,
+    10,
+    6
+   ]
+  ],
+  "note": "Every broken finding reproduced twice from a fresh start. None of the 13 is in the new page; all are in parts already live."
+ },
+ "pyramid": [
+  {
+   "name": "Me",
+   "what": "Final check: real phone, by ear",
+   "who": "Sidharth",
+   "n": "10 steps per release"
+  },
+  {
+   "name": "User testing",
+   "what": "Five AI guitarist personas",
+   "who": "Agents",
+   "n": "19 missions"
+  },
+  {
+   "name": "Bug bash",
+   "what": "Black-box functional run",
+   "who": "Agents",
+   "n": "141 functions"
+  },
+  {
+   "name": "Functional, in the browser",
+   "what": "Browser tests in CI",
+   "who": "Agents write, CI runs",
+   "n": "496"
+  },
+  {
+   "name": "Unit tests",
+   "what": "Every pull request, in CI",
+   "who": "Agents write, CI runs",
+   "n": "4,934"
+  }
+ ],
+ "dev": [
+  [
+   "951",
+   "changes on the main line"
+  ],
+  [
+   "153",
+   "branches"
+  ],
+  [
+   "21",
+   "versions in 27 days"
+  ],
+  [
+   "146",
+   "changes on the busiest day"
+  ],
+  [
+   "43 · 81 · 17",
+   "tools · exercises · screens"
+  ],
+  [
+   "220 + 235",
+   "unit and browser test files"
+  ],
+  [
+   "343",
+   "specs, briefs and design files"
+  ],
+  [
+   "11",
+   "decision records"
+  ]
+ ],
+ "platforms": [
+  [
+   "web",
+   "Web",
+   "Working, private",
+   "ok"
+  ],
+  [
+   "play",
+   "Google Play",
+   "Android app built on CI, 14 Nov. Not listed yet",
+   "mid"
+  ],
+  [
+   "appstore",
+   "App Store",
+   "iPhone and iPad app opens in the simulator, 14 Nov. Not listed yet",
+   "mid"
+  ],
+  [
+   "mac",
+   "Mac and PC",
+   "Installable web app, planned",
+   "no"
+  ]
+ ],
+ "forecast": {
+  "inputs": [
+   [
+    "21",
+    "versions in 27 days"
+   ],
+   [
+    "146",
+    "changes on the busiest day"
+   ],
+   [
+    "3 h 14 m",
+    "fastest brief to live"
+   ]
+  ],
+  "missing": [
+   "What is in alpha, beta and GA: the stories for each",
+   "Your definition of done for each phase"
+  ]
+ }
+}</script>
+<script>
+(() => {
+  const root = document.querySelector('[data-dash]'); if (!root) return;
+  const d = JSON.parse(document.querySelector('.dash-data').textContent);
+  const $ = k => root.querySelector(`[data-k="${k}"]`), set = (k, h) => { const e = $(k); if (e) e.innerHTML = h; };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const bars = (rows, mx) => rows.map(([n, v]) => `<div class="hb"><span>${esc(n)}</span><i style="--w:${(v / mx * 100).toFixed(1)}%"></i><b>${v}</b></div>`).join('');
+  set('window', esc(d.window));
+  set('kpis', d.kpis.map(k => `<li style="--c:var(--${k.tone})"><b>${esc(k.value)}</b><span>${esc(k.label)}</span></li>`).join(''));
+  const q = d.qa1;
+  set('qa1title', esc(q.title)); set('fn', q.functions + ' functions');
+  set('sev', q.severity.map(([n, v, t]) => `<li style="--c:var(--${t})"><b>${v}</b><span>${n}</span></li>`).join(''));
+  set('fixed', esc(q.fixed));
+  set('cov', bars(q.coverage, Math.max(...q.coverage.map(r => r[1]))));
+  set('tix', bars(q.ticketsTop, Math.max(...q.ticketsTop.map(r => r[1]))));
+  const P = d.personas, mxp = Math.max(...P.rows.map(r => r[3] + r[4] + r[5]));
+  const stack = (b, c, o, mx) => `<span class="stk" style="--t:${((b + c + o) / mx * 100).toFixed(1)}%"><i class="b" style="flex:${b}">${b}</i><i class="c" style="flex:${c}">${c}</i><i class="o" style="flex:${o}">${o}</i></span>`;
+  set('ptitle', esc(P.title));
+  set('prows', P.rows.map(([n, r, dv, b, c, o]) => `<li><span class="who"><b>${n}</b><em>${esc(r)} · ${dv}</em></span>${stack(b, c, o, mxp)}<span class="vd">Not ready</span></li>`).join(''));
+  set('pnote', esc(P.missions + ' missions done. ' + P.note));
+  const dev = {}; P.rows.forEach(([, , dv, b, c, o]) => { const k = dv === 'Laptop' || dv === 'Desktop' ? 'Laptop and desktop' : dv; dev[k] = dev[k] || [0, 0, 0]; dev[k][0] += b; dev[k][1] += c; dev[k][2] += o; });
+  const mxd = Math.max(...Object.values(dev).map(a => a[0] + a[1] + a[2]));
+  set('devs', Object.entries(dev).map(([k, [b, c, o]]) => `<li><span class="who"><b>${k}</b></span>${stack(b, c, o, mxd)}</li>`).join(''));
+  set('pyr', d.pyramid.map((l, i) => `<li style="--i:${i}" class="${l.who === 'Sidharth' ? 'mine' : ''}"><div><b>${esc(l.name)}</b><span>${esc(l.what)} · ${esc(l.n)}</span></div><em>${esc(l.who)}</em></li>`).join(''));
+  set('verdicts', d.functionalQA.map(v => `<li class="${/not/i.test(v.verdict) ? 'no' : 'ok'}"><span>${esc(v.build)}${v.what ? `<em>${esc(v.what)}</em>` : ''}</span><b>${esc(v.verdict)}</b></li>`).join(''));
+  set('dev', d.dev.map(([v, l]) => `<li><b>${esc(v)}</b><span>${esc(l)}</span></li>`).join(''));
+  const mx = Math.max(...d.unitTests.map(u => u.v));
+  set('growth', d.unitTests.map(u => `<div class="gb" title="${esc(u.label)}: ${u.v.toLocaleString('en')}"><i style="--h:${(u.v / mx * 100).toFixed(1)}%"></i><span>${esc(u.label.split(' · ').pop())}</span></div>`).join(''));
+  const ICO = {web:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/>',play:'<path d="M6 3.8v16.4L20 12z"/><path d="M6 3.8l9.3 10.6M6 20.2l9.3-10.6"/>',appstore:'<rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><path d="M9.6 16.6l4.6-9.4M14.6 16.6L10 7.2M7.4 13.6h9.2"/>',mac:'<path class="fill" d="M16.4 12.6c0-2.2 1.8-3.2 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.8-.8-1.5 0-2.8.9-3.6 2.2-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.2s1.5-.7 2.8-.7 1.7.7 2.8.7c1.2 0 1.9-1.1 2.6-2.1.8-1.2 1.2-2.4 1.2-2.4s-2.2-.9-2.2-3.5zM14.2 6.1c.6-.7 1-1.7.9-2.6-.9 0-1.9.6-2.5 1.3-.6.6-1 1.6-.9 2.5.9.1 1.9-.5 2.5-1.2z"/>'};
+  set('plat', d.platforms.map(([k, n, s, st]) => `<li class="${st}"><svg viewBox="0 0 24 24">${ICO[k]}</svg><span><b>${esc(n)}</b><em>${esc(s)}</em></span></li>`).join(''));
+  const tot = d.routing.reduce((a, r) => a + r.n, 0);
+  set('routing', d.routing.map(r => `<i style="flex:${r.n};background:var(--${r.tone})" title="${esc(r.model)}: ${r.n}"></i>`).join(''));
+  set('rkey', d.routing.map(r => `<li><i style="background:var(--${r.tone})"></i>${esc(r.model)} <b>${r.n / tot < .005 ? '&lt;1' : Math.round(r.n / tot * 100)}%</b></li>`).join(''));
+  set('fcin', d.forecast.inputs.map(([v, l]) => `<li><b>${esc(v)}</b><span>${esc(l)}</span></li>`).join(''));
+  set('fcmiss', d.forecast.missing.map(esc).join('. ') + '.');
+  set('src', 'As of ' + esc(d.asOf) + '. Source: ' + esc(d.source) + '; QA1 coverage and tickets; persona bug bash 1. Lines of code and story counts are not measured yet.');
+})();
+</script>
 
-<footer><span>Sidharth Subramanian · planned, written and built with AI agents, checked by me</span><span style="display:flex;gap:18px"><a href="how-i-build.html">How I build</a></span></footer>
+
+<section>
+  <a class="next" href="how-i-build.html"><b>How I build</b><span>The teams behind it →</span></a>
+</section>
+
+<footer><span class="contact"><a href="https://linkedin.com/in/sid-sub">LinkedIn</a><a href="mailto:sidharth.subramanian@gmail.com">Email</a></span><span>© 2026 Sidharth Subramanian</span></footer>
 </div>
 <script src="site.js"></script>
 </body>

@@ -136,41 +136,29 @@ if (toc){
   secs.forEach(s => s && io.observe(s));
 }
 
-/* ---------- build dashboard: everything comes from #dash-data ---------- */
+/* ---------- build record: everything comes from #dash-data ---------- */
 const dashEl = $('#dash-data');
 if (dashEl){
   const D = JSON.parse(dashEl.textContent);
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const dash = v => v === null || v === undefined ? '<span class="mute">not counted</span>' : esc(v);
-  $('#d-project').textContent = D.project;
-  $('#d-window').textContent = D.window;
-  $('#d-source').textContent = 'As of ' + D.asOf + '. Source: ' + D.source + '.';
-  $('#d-browser').textContent = D.browserTests;
-  $('#d-kpis').innerHTML = D.kpis.map(k => `<li style="--t:var(--${esc(k.tone)})"><b>${esc(k.value)}</b><span>${esc(k.label)}</span><small>${esc(k.note)}</small></li>`).join('');
-  $('#d-qa').innerHTML = '<thead><tr><th>Build</th><th>Verdict</th><th class="n">Blockers</th><th class="n">Should fix</th><th class="n">Minor</th><th>Spec rows</th></tr></thead><tbody>' +
-    D.functionalQA.map(r => `<tr><td data-l="Build">${esc(r.build)}</td><td data-l="Verdict"><span class="pill ${r.verdict === 'Ready' ? 'ok' : r.verdict === 'Not ready' ? 'no' : 'mid'}">${esc(r.verdict)}</span></td><td data-l="Blockers" class="n">${dash(r.blockers)}</td><td data-l="Should fix" class="n">${dash(r.shouldFix)}</td><td data-l="Minor" class="n">${dash(r.minor)}</td><td data-l="Spec rows">${r.rows ? esc(r.rows) : '<span class="mute">not stated</span>'}</td></tr>`).join('') + '</tbody>';
+  const set = (id, h) => { const el = $(id); if (el) el.innerHTML = h; };
+  set('#d-window', esc(D.window));
+  set('#d-source', 'As of ' + esc(D.asOf) + '. Source: ' + esc(D.source) + '.');
+  set('#d-browser', esc(D.browserTests));
+  set('#d-kpis', D.kpis.map(k => `<li><b>${esc(k.value)}</b><span>${esc(k.label)}</span><small>${esc(k.note)}</small></li>`).join(''));
+  set('#d-shipped', '<thead><tr><th>#</th><th>Name</th><th>What changed for the player</th><th>Status</th></tr></thead><tbody>' +
+    D.shipped.map(r => `<tr><td data-l="#" class="n">${esc(r[0])}</td><td data-l="Name">${esc(r[1])}</td><td data-l="Change" class="mute">${esc(r[2])}</td><td data-l="Status"><span class="dot ${r[3] === 'Live' ? '' : 'mid'}"></span>${esc(r[3])}</td></tr>`).join('') + '</tbody>');
+  const dc = s => s === 'ok' ? '' : s === 'mid' ? 'half' : 'no';
+  set('#d-layers', '<thead><tr><th>#</th><th>Layer</th><th>Who runs it</th><th>Blocks a release?</th></tr></thead><tbody>' +
+    D.layers.map(l => `<tr><td data-l="#" class="n">${l.n}</td><td data-l="Layer">${esc(l.name)}</td><td data-l="Who" class="mute">${esc(l.who)}</td><td data-l="Blocks"><span class="dot ${dc(l.s)}"></span>${esc(l.blocks)}</td></tr>`).join('') + '</tbody>');
   const T = D.timeline, span = T.end - T.start, pct = h => ((h - T.start) / span * 100).toFixed(2);
-  const hh = h => { const H = Math.floor(h), M = Math.round((h - H) * 60); return H + ':' + String(M).padStart(2, '0'); };
   let ticks = ''; for (let h = Math.ceil(T.start); h <= Math.floor(T.end); h++) ticks += `<span style="left:${pct(h)}%">${h}:00</span>`;
-  $('#d-gantt').innerHTML = `<div class="g-axis"><div></div><div class="g-track">${ticks}</div></div>` + T.rows.map(r => {
+  set('#d-gantt', `<div class="g-axis"><div></div><div class="g-track">${ticks}</div></div>` + T.rows.map(r => {
     const total = r.segments.reduce((a, s) => Math.max(a, s.to), 0) - r.segments[0].from;
-    const segs = r.segments.map(s => s.kind === 'skipped'
-      ? `<i class="seg skipped" style="left:${pct(s.from)}%" title="${esc(s.label)}"></i>`
+    const segs = r.segments.map(s => s.kind === 'skipped' ? `<i class="seg skipped" style="left:${pct(s.from)}%" title="${esc(s.label)}"></i>`
       : `<i class="seg ${esc(s.kind)}" style="left:${pct(s.from)}%;width:${(pct(s.to) - pct(s.from)).toFixed(2)}%" title="${esc(s.label)}"></i>`).join('');
-    const labels = r.segments.map(s => esc(s.label)).join(' · ');
-    return `<div class="g-row"><div class="g-name"><b>${esc(r.name)}</b><span>${esc(r.date)} · ${Math.floor(total)} h ${Math.round((total % 1) * 60)} m</span></div><div class="g-track">${segs}</div><div></div><p class="g-note">${labels}</p></div>`;
-  }).join('');
-  const days = D.cadenceDays || 30, at = d => ((d - 1) / (days - 1) * 100).toFixed(2);
-  const axis = D.cadenceAxis || [{day:1,label:'1 Nov'},{day:15,label:'15 Nov'},{day:30,label:'30 Nov'}];
-  $('#d-cadence').innerHTML = '<div class="c-line">' + Array.from({length: days}, (_, i) => `<span class="c-tick${axis.some(a => a.day === i + 1) ? ' w' : ''}" style="left:${at(i + 1)}%"></span>`).join('') +
-    D.cadence.map((c, i, a) => { const dup = a.slice(0, i).filter(x => x.day === c.day).length; return `<span class="c-dot${dup ? ' up' : ''}" style="left:${at(c.day)}%"><em>${esc(c.label)}</em></span>`; }).join('') +
-    '</div><div class="c-axis">' + axis.map((a, i) => `<span style="left:${at(a.day)}%"${i === axis.length - 1 ? ' class="end"' : i === 0 ? ' class="start"' : ''}>${esc(a.label)}</span>`).join('') + '</div>' +
-    '<ul class="c-list">' + D.cadence.map(c => `<li><b>${esc(c.date || c.day + ' Nov')}</b> ${esc(c.label)}</li>`).join('') + '</ul>';
-  const tot = D.routing.reduce((a, r) => a + r.n, 0);
-  $('#d-route').innerHTML = '<div class="r-bar">' + D.routing.map(r => `<i style="width:${(r.n / tot * 100).toFixed(2)}%;background:var(--${esc(r.tone)})"></i>`).join('') + '</div><ul class="r-key">' +
-    D.routing.map(r => `<li><i style="background:var(--${esc(r.tone)})"></i>${esc(r.model)}<b>${r.n}</b><span>${(r.n / tot * 100).toFixed(1)}%</span></li>`).join('') + '</ul>';
-  $('#d-gates').innerHTML = D.gates.map(g => `<li class="${g.ok ? 'ok' : 'no'}"><span>${esc(g.gate)}</span><b>${esc(g.status)}</b></li>`).join('');
-  $('#d-notyet').innerHTML = D.notYet.map(n => `<div class="plan"><p><span class="tbd">Not yet measured</span> <b>${esc(n.metric)}</b></p><p class="mute small">Plan: ${esc(n.plan)}</p></div>`).join('');
+    return `<div class="g-row"><div class="g-name"><b>${esc(r.name)}</b><span>${esc(r.date)} · ${Math.floor(total)} h ${Math.round((total % 1) * 60)} m</span></div><div class="g-track">${segs}</div></div>`;
+  }).join(''));
 }
 
 /* ---------- chart: test suite growth (data lives in the HTML) ---------- */
