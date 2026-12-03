@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sidharth Subramanian</title>
+<meta name="description" content="Sidharth Subramanian: a product manager who builds. He runs a team of AI agents end to end and owns what ships.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="top" aria-label="Main"><a class="me" href="./">Sidharth Subramanian</a><div class="menu"><a href="how-i-build.html" aria-label="How I build"><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1"><rect x="1.5" y="6.5" width="4" height="5" rx="1"/><rect x="7" y="6.5" width="4" height="5" rx="1"/><rect x="12.5" y="6.5" width="4" height="5" rx="1"/><path d="M5.5 9H7M11 9h1.5" stroke="var(--acc)"/></svg></span><span class="t">How I build</span></a><a href="dashboard.html" aria-label="Dashboard"><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1"><path d="M2.5 15.5h13"/><rect x="3.5" y="9" width="2.6" height="6" rx=".6"/><rect x="7.7" y="5.5" width="2.6" height="9.5" rx=".6" fill="var(--acc)" stroke="none"/><rect x="11.9" y="3" width="2.6" height="12" rx=".6"/></svg></span><span class="t">Dashboard</span></a><a href="fretlands.html" aria-label="Fretlands"><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 5h14M2 9h14M2 13h14M7 3v12M12 3v12"/><circle cx="9.5" cy="9" r="1.7" fill="var(--acc)" stroke="none"/></svg></span><span class="t">Fretlands</span></a><a href="listen/" aria-label="Music"><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 9c2-5 3 5 5 0s3-5 5 0 3 5 6 0"/><circle cx="11" cy="9" r="1.3" fill="var(--acc)" stroke="none"/></svg></span><span class="t">Music</span></a><a href="about.html" aria-label="About"><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M9 2.5c3.6 0 6 1.6 6 4.4 0 3.4-3.4 7.6-6 8.6-2.6-1-6-5.2-6-8.6 0-2.8 2.4-4.4 6-4.4z"/><circle cx="9" cy="7.5" r="1.3" fill="var(--acc)" stroke="none"/></svg></span><span class="t">About</span></a></div></nav>
+<header class="hero" id="top">
+  <h1 data-drift="-0.05">I'm a product manager who builds. I run a team of AI <em>agents</em>, and I own what ships.</h1>
+  <p class="lede">Thirteen years leading products at enterprise scale. Since March 2026 I've built AI products hands-on, end to end: agents do the team's work, and I set the intent, the rules and the bar.</p>
+  <div class="strings" id="strings" data-drift="0.07" aria-label="Six guitar strings that ring when you move across them"><canvas></canvas></div>
+  <div class="cap"><span>Run your cursor across the strings, or tap one to hear it</span><span id="strnote">E A D G B E</span></div>
+</header>
+
+<section id="now">
+  <p class="lbl">Fretlands, in numbers</p>
+  <h2>One guitar app, built by agents in 46 days. A machine now holds the gate.</h2>
+  <ul class="figs">
+    <li><b>951</b><span>changes on the main line in 46 days</span></li>
+    <li><b>4,934</b><span>fast tests, all passing on a build server no agent controls</span></li>
+    <li><b>43 · 81</b><span>tools and practice exercises</span></li>
+    <li><b>172</b><span>tickets from one black-box test run, fixed overnight</span></li>
+  </ul>
+  <p class="src">From the Fretlands repository and build ledger, 18 October to 3 December 2026. <a href="dashboard.html">See the build dashboard →</a></p>
+</section>
+
+<section id="how">
+  <p class="lbl">How I build</p>
+  <div class="duo">
+    <div>
+      <h2>Agents do the work. I design the system that checks it.</h2>
+      <p class="mute">A written spec before any code. Builders in parallel. A blind tester that plays the customer. A design council that argues first. And a build server, not an agent, holding the gate.</p>
+      <p><a href="how-i-build.html">My stack, patterns and philosophy →</a></p>
+    </div>
+    <div class="stack4" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div style="--t:var(--lilac)"><span class="role">Product office</span><h3>Claude</h3></div>
+      <div style="--t:var(--mint)"><span class="role">Engineering team</span><h3>Claude Code</h3></div>
+      <div style="--t:var(--peach)"><span class="role">The desk</span><h3>Cowork</h3></div>
+      <div style="--t:var(--sky)"><span class="role">Control room</span><h3>Dashboards</h3></div>
+    </div>
+  </div>
+</section>
+
+<section id="explore">
+  <p class="lbl">Explore</p>
+  <div class="split">
+    <div class="cloud" id="cloud" aria-label="Topics: pick one"></div>
+    <div class="note" id="detail" aria-live="polite"></div>
+  </div>
+  <script type="application/json" id="cloud-data">[
+    {"word":"Fretlands","size":"l","title":"Fretlands: the flagship","text":"A guitar practice app built by a team of agents: builders, an integrator, a design council and a tester who never sees the builders' notes.","link":"Read the case study","href":"fretlands.html"},
+    {"word":"Agents","size":"s","title":"Agents: the team","text":"Builders, an integrator, a design council and a blind tester. Here is how they work together, and where I step in.","link":"How I build","href":"how-i-build.html#patterns"},
+    {"word":"Evals","size":"m","title":"Evals: how I know it works","text":"Tests, an independent tester and my own use of every build. What is measured, and what is not yet.","link":"See the evals","href":"fretlands.html#evals"},
+    {"word":"Guitar","size":"s","title":"Guitar: where it started","text":"I play, so I build for players like me. I am Fretlands' first player and its most demanding reviewer.","link":"About me","href":"about.html"},
+    {"word":"Music tech","size":"m","title":"Music tech: the background","text":"A master's in music technology: signal processing and machine learning, and studio audio engineering.","link":"About me","href":"about.html"},
+    {"word":"Dashboard","size":"l","title":"Dashboard: the control room","text":"What shipped, what the unit tests and the functional tester found, and how long each build took.","link":"Open the dashboard","href":"dashboard.html"},
+    {"word":"Cost","size":"m","title":"Cost: unit economics","text":"What a version costs on a flat plan, what it would cost per token, and which model does which work.","link":"See the numbers","href":"fretlands.html#economics"},
+    {"word":"Gates","size":"m","title":"Gates: where a person decides","text":"Which checks are held by a machine and which are only an instruction. Today, most are instructions.","link":"See the gates","href":"fretlands.html#governance"},
+    {"word":"Five levels","size":"s","title":"Five levels of building with AI","text":"My scale for AI building, ranked by who checks the work: you, a written spec, another agent, a machine, real use. Fretlands has the core of level 4.","link":"See the levels","href":"how-i-build.html#levels"},
+    {"word":"Product","size":"s","title":"Product: thirteen years","text":"Enterprise product work, most recently on AI workflow orchestration. Described at a high level only.","link":"About me","href":"about.html"},
+    {"word":"Music","size":"m","title":"Music: playing and writing","text":"Pieces I've written, solos and tone tests. Press play and watch them right on the page.","link":"Go to Music","href":"listen/"}
+  ]</script>
+</section>
+
+<section id="work">
+  <p class="lbl">Work</p>
+  <div class="list">
+    <a class="proj" href="fretlands.html">
+      <div class="thumb"><svg viewBox="0 0 120 90" aria-hidden="true"><g stroke="var(--line)" stroke-width="2"><line x1="30" y1="14" x2="30" y2="76"/><line x1="58" y1="14" x2="58" y2="76"/><line x1="84" y1="14" x2="84" y2="76"/></g><g stroke="var(--mute)" stroke-width=".7"><line x1="8" y1="20" x2="112" y2="20"/><line x1="8" y1="30" x2="112" y2="30"/><line x1="8" y1="40" x2="112" y2="40"/><line x1="8" y1="50" x2="112" y2="50"/><line x1="8" y1="60" x2="112" y2="60"/><line x1="8" y1="70" x2="112" y2="70"/></g><g fill="var(--acc)"><circle cx="44" cy="30" r="3.5"/><circle cx="71" cy="40" r="3.5"/><circle cx="71" cy="50" r="3.5"/></g></svg></div>
+      <div><h3>Fretlands</h3><p>A multi-platform guitar practice app built by an agent team I run like a product team. The case study is mostly about how it's built: who checks the work, and how that became a machine.</p></div>
+      <span class="go">Case study →</span>
+    </a>
+    <a class="proj" href="taste-lab.html">
+      <div class="thumb"><svg viewBox="0 0 120 90" aria-hidden="true"><g fill="none" stroke="var(--mute)" stroke-width=".9"><circle cx="46" cy="45" r="16"/><circle cx="74" cy="45" r="16"/></g><circle cx="60" cy="45" r="3.5" fill="var(--acc)"/></svg></div>
+      <div><h3>Taste Lab</h3><p>Write-up in progress.</p></div>
+      <span class="go">Project →</span>
+    </a>
+    <a class="proj" href="how-i-build.html#this-site">
+      <div class="thumb"><svg viewBox="0 0 120 90" aria-hidden="true"><g fill="none" stroke="var(--mute)" stroke-width=".9"><rect x="10" y="35" width="24" height="20" rx="4"/><rect x="48" y="35" width="24" height="20" rx="4"/><rect x="86" y="35" width="24" height="20" rx="4"/></g><g stroke="var(--acc)" stroke-width="1.2"><line x1="34" y1="45" x2="48" y2="45"/><line x1="72" y1="45" x2="86" y2="45"/></g></svg></div>
+      <div><h3>This site</h3><p>Planned, written, built and checked by an agent from my brief, with my review at each gate.</p></div>
+      <span class="go">How →</span>
+    </a>
+    <a class="proj" href="listen/">
+      <div class="thumb"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M8 45c10-22 16 22 26 0s16-22 26 0 16 22 26 0 16-22 26 0" fill="none" stroke="var(--mute)" stroke-width="1"/><circle cx="60" cy="45" r="3.5" fill="var(--acc)"/></svg></div>
+      <div><h3>Music</h3><p>Pieces, solos and tone experiments, in a mosaic you watch in place.</p></div>
+      <span class="go">Music →</span>
+    </a>
+  </div>
+  <p class="src">More projects join this list one at a time.</p>
+</section>
+
+<section id="about-teaser" class="about">
+  <p class="lbl">About</p>
+  <h2 data-drift="0.03">Product manager by trade, guitarist by habit. I'm happiest when the two meet.</h2>
+  <p><a href="about.html">A little more about me →</a></p>
+</section>
+
+<footer><span>Sidharth Subramanian · planned, written and built with AI agents, checked by me</span><span style="display:flex;gap:18px"><a href="how-i-build.html">How I build</a></span></footer>
+</div>
+<script src="site.js"></script>
+</body>
+</html>

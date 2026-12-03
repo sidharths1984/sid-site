@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Build dashboard</title>
+<meta name="description" content="The build dashboard Sidharth uses to run Fretlands: versions, unit tests, functional QA, time to completion and model routing.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="top" aria-label="Main"><a class="me" href="./">Sidharth Subramanian</a><div class="menu"><a href="how-i-build.html" aria-label="How I build"><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1"><rect x="1.5" y="6.5" width="4" height="5" rx="1"/><rect x="7" y="6.5" width="4" height="5" rx="1"/><rect x="12.5" y="6.5" width="4" height="5" rx="1"/><path d="M5.5 9H7M11 9h1.5" stroke="var(--acc)"/></svg></span><span class="t">How I build</span></a><a href="dashboard.html" aria-label="Dashboard" aria-current=page><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1"><path d="M2.5 15.5h13"/><rect x="3.5" y="9" width="2.6" height="6" rx=".6"/><rect x="7.7" y="5.5" width="2.6" height="9.5" rx=".6" fill="var(--acc)" stroke="none"/><rect x="11.9" y="3" width="2.6" height="12" rx=".6"/></svg></span><span class="t">Dashboard</span></a><a href="fretlands.html" aria-label="Fretlands"><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 5h14M2 9h14M2 13h14M7 3v12M12 3v12"/><circle cx="9.5" cy="9" r="1.7" fill="var(--acc)" stroke="none"/></svg></span><span class="t">Fretlands</span></a><a href="listen/" aria-label="Music"><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 9c2-5 3 5 5 0s3-5 5 0 3 5 6 0"/><circle cx="11" cy="9" r="1.3" fill="var(--acc)" stroke="none"/></svg></span><span class="t">Music</span></a><a href="about.html" aria-label="About"><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M9 2.5c3.6 0 6 1.6 6 4.4 0 3.4-3.4 7.6-6 8.6-2.6-1-6-5.2-6-8.6 0-2.8 2.4-4.4 6-4.4z"/><circle cx="9" cy="7.5" r="1.3" fill="var(--acc)" stroke="none"/></svg></span><span class="t">About</span></a></div></nav>
+<header class="hero">
+  <p class="lbl">Build dashboard · <span id="d-project"></span></p>
+  <h1 data-drift="-0.04">How I run a product team made of agents: what shipped, what was tested, how long it took.</h1>
+  <p class="lede">One snapshot of the Fretlands build, <span id="d-window"></span>. Since 3 December a build server that no agent controls holds the gate. Numbers like these tell me whether to trust a build before I open it.</p>
+</header>
+
+<section style="padding-top:8vh">
+  <ul class="kpis" id="d-kpis"></ul>
+  <p class="src" id="d-source"></p>
+</section>
+
+<section>
+  <p class="lbl">Unit test QA</p>
+  <div class="duo">
+    <div>
+      <h2>The safety net grows with the product.</h2>
+      <p class="mute" style="max-width:30em">Every version adds tests for what it changed. <b>Unit tests</b>: small automatic checks that each piece of code still does what it should. They run in seconds, so the agents run them on every change.</p>
+      <p class="small mute" id="d-browser"></p>
+    </div>
+    <div class="fig" id="growth" data-from="d-unit"></div>
+  </div>
+</section>
+
+<section>
+  <p class="lbl">Functional QA</p>
+  <h2>A tester agent plays the customer. It never sees how the build was made.</h2>
+  <p class="mute" style="max-width:40em">It gets the written spec and the finished app, nothing else, and says ready or not ready. Since 1 December it also runs full black-box test runs, and on 3 December a bug-bash kit of five personas was added, so testing can take several customers' points of view until real players arrive. <b>Functional QA</b>: checking the product does what the spec promised, the way a user would, on phone and computer sizes.</p>
+  <div class="scroll"><table class="stack" id="d-qa"></table></div>
+</section>
+
+<section>
+  <p class="lbl">Time to completion</p>
+  <h2>From my brief to a live build, measured to the minute.</h2>
+  <div class="gantt" id="d-gantt"></div>
+  <div class="legend"><span><i class="sw build"></i>Agents building</span><span><i class="sw qa"></i>Functional QA and fixes</span><span><i class="sw skipped"></i>QA skipped</span></div>
+  <h3 style="margin-top:44px">46 days, by milestone</h3>
+  <div class="cadence" id="d-cadence"></div>
+  <p class="src">Named milestones, 18 October to 3 December 2026. Versions shipped in between.</p>
+</section>
+
+<section>
+  <div class="duo">
+    <div>
+      <p class="lbl">Model routing</p>
+      <h2>Big work to one model, small work to another.</h2>
+      <div class="route" id="d-route"></div>
+      <p class="small mute">Changes that name the model that wrote them. <b>Model routing</b>: sending each job to the model that fits its size and cost.</p>
+    </div>
+    <div>
+      <p class="lbl">Gates</p>
+      <h2>What is guaranteed, and what is still a promise.</h2>
+      <ul class="gates" id="d-gates"></ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="lbl">Not yet measured</p>
+  <h2>What this dashboard can't show yet, and how it will.</h2>
+  <div id="d-notyet"></div>
+</section>
+
+<script type="application/json" id="dash-data">{
+  "_readme": "Every figure on the dashboard page comes from this file. Swap values here and run build.py. Keep 'source' honest; set a value to null to show it as not yet measured.",
+  "project": "Fretlands",
+  "window": "18 October to 3 December 2026",
+  "asOf": "3 December 2026",
+  "source": "Fretlands website hand-off of 3 Dec 2026, read from the code repository, GitHub's own records and the build ledger; earlier rows from the build scorecard of 30 Nov",
+  "kpis": [
+    {
+      "value": "951",
+      "label": "changes on the main line",
+      "note": "in 46 days, 18 Oct to 3 Dec",
+      "tone": "lilac"
+    },
+    {
+      "value": "4,934",
+      "label": "fast tests, all passing",
+      "note": "run by an independent build server, 3 Dec",
+      "tone": "mint"
+    },
+    {
+      "value": "496",
+      "label": "browser tests in the gate",
+      "note": "0 failed; the full gate ran in 16 minutes",
+      "tone": "sky"
+    },
+    {
+      "value": "172",
+      "label": "tickets from one black-box test run",
+      "note": "2 blockers, 36 major; fixed overnight, 1 Dec",
+      "tone": "peach"
+    },
+    {
+      "value": "2 of 7",
+      "label": "early builds sent back by the tester",
+      "note": "as not ready, in November",
+      "tone": "butter"
+    },
+    {
+      "value": "3 h 14 m",
+      "label": "brief to live",
+      "note": "\"Learn the changes\", 28 Nov",
+      "tone": "lilac"
+    }
+  ],
+  "unitTests": [
+    {
+      "label": "18 Oct",
+      "v": 185
+    },
+    {
+      "label": "V50 · 12 Nov",
+      "v": 2529
+    },
+    {
+      "label": "V59 · 20 Nov",
+      "v": 3677
+    },
+    {
+      "label": "V60 · 21 Nov",
+      "v": 3955
+    },
+    {
+      "label": "V62 · 25 Nov",
+      "v": 4145
+    },
+    {
+      "label": "V64 · 28 Nov",
+      "v": 4300
+    },
+    {
+      "label": "V65 · 29 Nov",
+      "v": 4621
+    },
+    {
+      "label": "Gate · 3 Dec",
+      "v": 4934
+    }
+  ],
+  "browserTests": "Since 3 Dec the build server, not the agents, runs the tests: 4,934 of 4,934 fast tests and 496 browser tests, 0 failed. 220 fast and 235 browser test files. The next change, on staging, has 5,059 fast tests.",
+  "functionalQA": [
+    {
+      "build": "Version 47",
+      "verdict": "Not ready",
+      "blockers": 1,
+      "shouldFix": 8,
+      "minor": null,
+      "rows": "13 passed, 3 failed"
+    },
+    {
+      "build": "Version 49",
+      "verdict": "Ready",
+      "blockers": 0,
+      "shouldFix": 6,
+      "minor": 12,
+      "rows": null
+    },
+    {
+      "build": "Version 50",
+      "verdict": "Not ready",
+      "blockers": 2,
+      "shouldFix": null,
+      "minor": null,
+      "rows": null
+    },
+    {
+      "build": "Version 57, wave 2B",
+      "verdict": "Ready",
+      "blockers": 0,
+      "shouldFix": null,
+      "minor": null,
+      "rows": null
+    },
+    {
+      "build": "Version 59, wave 3A",
+      "verdict": "Ready",
+      "blockers": 0,
+      "shouldFix": null,
+      "minor": null,
+      "rows": "50 passed, 0 failed, 13 could not test"
+    },
+    {
+      "build": "Version 60",
+      "verdict": "Ready",
+      "blockers": 0,
+      "shouldFix": 3,
+      "minor": 8,
+      "rows": null
+    },
+    {
+      "build": "Version 64",
+      "verdict": "Ready",
+      "blockers": 0,
+      "shouldFix": null,
+      "minor": null,
+      "rows": "12 findings, all fixed in one pass"
+    },
+    {
+      "build": "Black-box run, 1 Dec",
+      "verdict": "Fixed overnight",
+      "blockers": 2,
+      "shouldFix": 36,
+      "minor": 97,
+      "rows": "172 tickets, including 37 polish; blockers and majors re-tested in two rounds"
+    }
+  ],
+  "timeline": {
+    "_note": "Hours on a 24-hour clock, same day. Each row is one piece of work, start to finish. Add rows as the ledger records them.",
+    "start": 1.5,
+    "end": 8.5,
+    "rows": [
+      {
+        "name": "Black-box fix pass",
+        "date": "1 Dec",
+        "segments": [
+          {
+            "from": 1.75,
+            "to": 6.0,
+            "kind": "qa",
+            "label": "Five fixers in parallel, 1:45 → 6:00; both blockers and most majors fixed, then re-tested"
+          }
+        ]
+      },
+      {
+        "name": "Learn the changes (V64)",
+        "date": "28 Nov",
+        "segments": [
+          {
+            "from": 3.6,
+            "to": 6.83,
+            "kind": "build",
+            "label": "Brief 3:36 → live 6:50"
+          },
+          {
+            "from": 6.83,
+            "to": 7.98,
+            "kind": "qa",
+            "label": "Functional QA and fix pass, live 7:59"
+          }
+        ]
+      },
+      {
+        "name": "Changes, part two (V64.1)",
+        "date": "29 Nov",
+        "segments": [
+          {
+            "from": 4.6,
+            "to": 6.25,
+            "kind": "build",
+            "label": "Go-ahead 4:36 → live about 6:15"
+          },
+          {
+            "from": 6.25,
+            "to": 6.25,
+            "kind": "skipped",
+            "label": "No functional QA run"
+          }
+        ]
+      }
+    ]
+  },
+  "cadence": [
+    {
+      "day": 1,
+      "label": "Rebuild starts",
+      "date": "18 Oct"
+    },
+    {
+      "day": 12,
+      "label": "First UX council",
+      "date": "29 Oct"
+    },
+    {
+      "day": 18,
+      "label": "Private repo",
+      "date": "4 Nov"
+    },
+    {
+      "day": 26,
+      "label": "Daily loop",
+      "date": "12 Nov"
+    },
+    {
+      "day": 28,
+      "label": "Phone builds",
+      "date": "14 Nov"
+    },
+    {
+      "day": 30,
+      "label": "8 stories in a day",
+      "date": "16 Nov"
+    },
+    {
+      "day": 34,
+      "label": "28 agents overnight",
+      "date": "20 Nov"
+    },
+    {
+      "day": 35,
+      "label": "Reorganization",
+      "date": "21 Nov"
+    },
+    {
+      "day": 39,
+      "label": "One practice page",
+      "date": "25 Nov"
+    },
+    {
+      "day": 42,
+      "label": "Learn the changes",
+      "date": "28 Nov"
+    },
+    {
+      "day": 44,
+      "label": "Band; CI starts",
+      "date": "30 Nov"
+    },
+    {
+      "day": 45,
+      "label": "172-ticket test run",
+      "date": "1 Dec"
+    },
+    {
+      "day": 46,
+      "label": "Main line protected",
+      "date": "2 Dec"
+    },
+    {
+      "day": 47,
+      "label": "The gate goes live",
+      "date": "3 Dec"
+    }
+  ],
+  "routing": [
+    {
+      "model": "Opus 5.5",
+      "n": 306,
+      "tone": "lilac"
+    },
+    {
+      "model": "Fable 5.2",
+      "n": 291,
+      "tone": "mint"
+    },
+    {
+      "model": "Fable 5.1",
+      "n": 15,
+      "tone": "sky"
+    },
+    {
+      "model": "Sonnet 5.5",
+      "n": 1,
+      "tone": "peach"
+    }
+  ],
+  "gates": [
+    {
+      "gate": "A build server runs the tests on every pull request",
+      "status": "Live since 3 Dec; 4,934 fast and 496 browser tests",
+      "ok": true
+    },
+    {
+      "gate": "Main line protected: pull requests only, two required checks",
+      "status": "Live since 2 Dec; nobody on the bypass list",
+      "ok": true
+    },
+    {
+      "gate": "Every green merge tagged and written to a ledger",
+      "status": "Live; cost and owner-minute columns still empty",
+      "ok": true
+    },
+    {
+      "gate": "The independent tester's verdict as a required check",
+      "status": "Designed, not built; the tester can still be skipped",
+      "ok": false
+    },
+    {
+      "gate": "Real phone and by-ear check with every release",
+      "status": "Ten-minute check ships with each release; none completed on record",
+      "ok": false
+    },
+    {
+      "gate": "Real players",
+      "status": "None yet; the biggest gap",
+      "ok": false
+    }
+  ],
+  "notYet": [
+    {
+      "metric": "Cost per build at API prices",
+      "plan": "The ledger has a cost column; fill it from each session's token use, priced at published rates."
+    },
+    {
+      "metric": "My minutes per build",
+      "plan": "The ledger has an owner-minutes column; log time on the brief, on using the build and on feedback."
+    },
+    {
+      "metric": "Bugs that reached me after QA passed",
+      "plan": "Tag my feedback as bug, design or new idea; escape rate = my bugs ÷ all bugs."
+    },
+    {
+      "metric": "Rework rate",
+      "plan": "Count changes that undo or redo a merged change, from the ledger."
+    },
+    {
+      "metric": "Time to completion for every feature",
+      "plan": "Each ledger row records what merged and how long the gate took; adding the brief time per story fills this chart."
+    }
+  ],
+  "cadenceAxis": [
+    {
+      "day": 1,
+      "label": "18 Oct"
+    },
+    {
+      "day": 15,
+      "label": "1 Nov"
+    },
+    {
+      "day": 29,
+      "label": "15 Nov"
+    },
+    {
+      "day": 47,
+      "label": "3 Dec"
+    }
+  ],
+  "cadenceDays": 47
+}</script>
+
+<footer><span>Sidharth Subramanian · planned, written and built with AI agents, checked by me</span><span style="display:flex;gap:18px"><a href="how-i-build.html">How I build</a></span></footer>
+</div>
+<script src="site.js"></script>
+</body>
+</html>
