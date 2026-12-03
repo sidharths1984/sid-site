@@ -55,6 +55,7 @@ h1{font:400 clamp(40px,5vw,60px)/1.05 "Bodoni Moda",serif;letter-spacing:-.02em;
 .grid.flat .t{grid-column:auto;grid-row:auto}
 .t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 1.1s cubic-bezier(.2,.7,.2,1),filter .6s}
 .t:hover img{transform:scale(1.07) translateX(-1.5%)}
+.t img.zf{transform:scale(1.36)}.t:hover img.zf{transform:scale(1.42)}
 /* tinted fallback when a thumbnail can't load */
 .t[data-c=p] .ph{background:color-mix(in srgb,var(--lilac) 35%,var(--bg))}.t[data-c=s] .ph{background:color-mix(in srgb,var(--peach) 35%,var(--bg))}.t[data-c=t] .ph{background:color-mix(in srgb,var(--mint) 35%,var(--bg))}
 .t .ph{position:absolute;inset:0;display:none;place-items:center;padding:20px;text-align:center;font:italic 400 clamp(20px,2.4vw,30px)/1.2 "Bodoni Moda",serif;color:var(--mute)}
@@ -172,7 +173,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const L='../assets/solos/',Y=id=>`https://i.ytimg.com/vi/${id}/`;
 const V=[
  {id:'iqcOpeBk90Y',c:'p',t:'Heaven',dur:'5:33',img:Y('iqcOpeBk90Y')+'maxresdefault.jpg',g:[0,0,12]},
- {id:'UCl38TlvJSQ',c:'p',t:'Swansong',dur:'3:22',img:Y('UCl38TlvJSQ')+'sddefault.jpg',g:[12,0,12]},
+ {id:'UCl38TlvJSQ',c:'p',t:'Swansong',dur:'3:22',img:Y('UCl38TlvJSQ')+'sddefault.jpg',zf:1,g:[12,0,12]},
  {id:'qvrPQ5kA1xg',c:'s',t:'Never Look Back',dur:'1:13',img:L+'never-look-back.jpg',g:[0,0,9]},
  {id:'kcTWC-EB718',c:'s',t:'Jam of the Month, June ’22',dur:'0:37',img:L+'jam-june-22.jpg',g:[9,0,9]},
  {id:'X7uGXtS7E-U',c:'s',t:'Closer',dur:'1:33',img:L+'closer.jpg',g:[0,9,9]},
@@ -184,7 +185,7 @@ const V=[
 const SECT=[['p','Juilliard compositions'],['s','Guitar solos']];
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const grid=document.getElementById('grid');
-const tileHTML=v=>`<img src="${v.img}" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><div class="ph">${esc(v.t)}</div><div class="lab"><span class="chip"><span class="pl"><svg viewBox="0 0 7 8"><path d="M0 0l7 4-7 4z"/></svg></span><span class="nm">${esc(v.t)}</span><span class="du">${v.dur}</span></span></div>`;
+const tileHTML=v=>`<img src="${v.img}"${v.zf?' class="zf"':''} alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><div class="ph">${esc(v.t)}</div><div class="lab"><span class="chip"><span class="pl"><svg viewBox="0 0 7 8"><path d="M0 0l7 4-7 4z"/></svg></span><span class="nm">${esc(v.t)}</span><span class="du">${v.dur}</span></span></div>`;
 grid.innerHTML=SECT.map(([k,l])=>`<section class="sec"><div class="sh"><h2>${l}</h2></div><div class="grid g">${V.map((v,i)=>v.c!==k?'':`<div class="t${v.g[2]>=9?' big':''}" style="--gc:${v.g[0]+1} / span ${v.g[2]};--gr:${v.g[1]+1} / span ${v.g[2]}" data-i="${i}" data-c="${v.c}" role="button" tabindex="0" aria-label="Play ${esc(v.t)}, ${v.dur}">${tileHTML(v)}</div>`).join('')}</div></section>`).join('');
 const tiles=[...grid.querySelectorAll('.t')];
 
