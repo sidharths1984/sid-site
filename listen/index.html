@@ -76,20 +76,13 @@ footer .ch{display:flex;flex-wrap:wrap;gap:20px}footer a{color:var(--ink)}footer
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.t.wide{grid-column:auto}.notes{grid-template-columns:minmax(0,1fr);gap:24px}header{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.me{font-size:17px;white-space:nowrap}.grid{grid-template-columns:minmax(0,1fr);--g:12px}.t.big{grid-column:auto;grid-row:auto}.menu{gap:12px}.menu .tx{display:none}.ico{width:34px;height:34px}nav{padding-block:26px}.now{flex-direction:column;gap:2px}}
 @media(prefers-reduced-motion:reduce){h1,.strings{transform:none!important}.t img,.lab{transition:none}}
+nav.top{gap:16px}.menu{flex-wrap:wrap;justify-content:flex-end;gap:20px}.menu a[aria-current=page] .ico{box-shadow:inset 0 0 0 1px var(--acc)}.ico{width:28px;height:28px;border-radius:7px}.ico svg{width:19px;height:19px}@media(max-width:600px){.menu{gap:10px}.ico{width:36px;height:36px}}
 </style>
 </head>
 <body>
 <i id="accref" hidden style="color:var(--acc)"></i>
 <div class="wrap">
-<nav>
-  <a class="me" href="../">Sidharth Subramanian</a>
-  <div class="menu">
-    <a href="../#work" aria-label="Work"><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 5h14M2 9h14M2 13h14"/></svg></span><span class="tx">Work</span></a>
-    <a href="./" aria-current="page" aria-label="Listen"><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 9c2-5 3 5 5 0s3-5 5 0 3 5 6 0"/><circle cx="9" cy="9" r="1.6" fill="var(--acc)" stroke="none"/></svg></span><span class="tx">Listen</span></a>
-    <a href="../#about" aria-label="About"><span class="ico"><svg viewBox="0 0 18 18" fill="currentColor"><circle cx="9" cy="6.5" r="2.6"/><path d="M3.5 15c.8-3 3-4.4 5.5-4.4s4.7 1.4 5.5 4.4z"/></svg></span><span class="tx">About</span></a>
-    <a href="../#contact" aria-label="Contact"><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.1"><rect x="2.5" y="4.5" width="13" height="9" rx="1.5"/><path d="M3 5l6 5 6-5"/></svg></span><span class="tx">Contact</span></a>
-  </div>
-</nav>
+<nav class="top" aria-label="Main"><a class="me" href="../">Sidharth Subramanian</a><div class="menu"><a href="../how-i-build.html" aria-label="How I build"><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1"><rect x="1.5" y="6.5" width="4" height="5" rx="1"/><rect x="7" y="6.5" width="4" height="5" rx="1"/><rect x="12.5" y="6.5" width="4" height="5" rx="1"/><path d="M5.5 9H7M11 9h1.5" stroke="var(--acc)"/></svg></span><span class="tx">How I build</span></a><a href="../dashboard.html" aria-label="Dashboard"><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1"><path d="M2.5 15.5h13"/><rect x="3.5" y="9" width="2.6" height="6" rx=".6"/><rect x="7.7" y="5.5" width="2.6" height="9.5" rx=".6" fill="var(--acc)" stroke="none"/><rect x="11.9" y="3" width="2.6" height="12" rx=".6"/></svg></span><span class="tx">Dashboard</span></a><a href="../fretlands.html" aria-label="Fretlands"><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 5h14M2 9h14M2 13h14M7 3v12M12 3v12"/><circle cx="9.5" cy="9" r="1.7" fill="var(--acc)" stroke="none"/></svg></span><span class="tx">Fretlands</span></a><a href="../listen/" aria-label="Music" aria-current=page><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M1 9c2-5 3 5 5 0s3-5 5 0 3 5 6 0"/><circle cx="11" cy="9" r="1.3" fill="var(--acc)" stroke="none"/></svg></span><span class="tx">Music</span></a><a href="../about.html" aria-label="About"><span class="ico"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M9 2.5c3.6 0 6 1.6 6 4.4 0 3.4-3.4 7.6-6 8.6-2.6-1-6-5.2-6-8.6 0-2.8 2.4-4.4 6-4.4z"/><circle cx="9" cy="7.5" r="1.3" fill="var(--acc)" stroke="none"/></svg></span><span class="tx">About</span></a></div></nav>
 
 <header>
   <div>
